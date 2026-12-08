@@ -123,6 +123,23 @@
       left: 44px;
       z-index: 20;
     }
+    .sticky-corner-no {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 35;
+    }
+    .sticky-corner-store {
+      position: sticky;
+      top: 0;
+      left: 44px;
+      z-index: 35;
+    }
+    .sticky-top-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
 
     @media print {
       header, nav, .no-print {
@@ -1001,6 +1018,10 @@
           <p id="kpiAchievementPct" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</p>
           <p id="kpiAchievementSub" class="text-[11px] text-slate-600 mt-0.5">Realisasi vs Min Target</p>
         </div>
+        <div class="col-span-2 sm:col-span-3 lg:col-span-7 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-emerald-50 border border-amber-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-extrabold text-slate-800">Ringkasan Target Jam Bulanan (Min vs Max Ideal):</span>
+          <span id="kpiTargetRangeSummary" class="font-extrabold text-amber-900">Min: 0 Jam • Max Ideal: 0 Jam</span>
+        </div>
       </div>
 
       <!-- Store & Trainer Operational Recap Table -->
@@ -1008,24 +1029,25 @@
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Rekapitulasi Per Store &amp; Store Trainer</h3>
-            <p class="text-xs text-slate-500">Batas Min Target / Bulan per Store = <code>ROUNDUP(3 + ((Total Employee - 1) × 1,5), 0)</code></p>
+            <p class="text-xs text-slate-500">Min Target = <code>ROUNDUP(3 + ((Emp - 1) × 1,5), 0)</code> • Max Ideal = kelipatan sesi 3 jam di atas Min Target</p>
           </div>
           <span id="summaryStoreTrainerCountBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">
             0 Toko dengan Store Trainer
           </span>
         </div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto max-h-[520px] overflow-y-auto rounded-2xl border border-sky-100">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-sky-50 border-b-2 border-sky-200 text-slate-800">
-                <th class="py-2.5 px-3 font-extrabold">Lokasi Store</th>
-                <th class="py-2.5 px-3 font-extrabold">Store Trainer</th>
-                <th class="py-2.5 px-3 font-extrabold text-center">Emp</th>
-                <th class="py-2.5 px-3 font-extrabold text-center">Total Sesi</th>
-                <th class="py-2.5 px-3 font-extrabold text-center">Mandatory / Other / Roleplay</th>
-                <th class="py-2.5 px-3 font-extrabold text-center">Total Hours</th>
-                <th class="py-2.5 px-3 font-extrabold text-center">Min Target / Mo</th>
-                <th class="py-2.5 px-3 font-extrabold text-center">Achievement</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold">Lokasi Store</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold">Store Trainer</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Emp</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Total Sesi</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Mandatory / Other / Roleplay</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Total Hours</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Min Target / Mo</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Max Target / Mo</th>
+                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Achievement</th>
               </tr>
             </thead>
             <tbody id="summaryStoreRecapBody" class="divide-y divide-slate-100"></tbody>
@@ -1034,7 +1056,7 @@
       </div>
 
       <!-- Training Manager Audit Panel -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="rounded-3xl bg-white/95 border-2 border-orange-200 p-5 shadow-md space-y-2.5">
           <h3 class="text-sm sm:text-base font-extrabold text-orange-900">Sesi Berstatus Planning (Belum Realisasi Delivered)</h3>
           <div id="auditPendingPlanningList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
@@ -1042,6 +1064,13 @@
         <div class="rounded-3xl bg-white/95 border-2 border-emerald-200 p-5 shadow-md space-y-2.5">
           <h3 class="text-sm sm:text-base font-extrabold text-emerald-900">Store dengan Store Trainer Tanpa Aktivitas Pada Periode Ini</h3>
           <div id="auditZeroActivityList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
+        </div>
+        <div class="rounded-3xl bg-white/95 border-2 border-pink-300 p-5 shadow-md space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-pink-900">Toko Belum Memiliki Store Trainer</h3>
+            <span id="auditNoTrainerCountBadge" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold shrink-0">0 Toko</span>
+          </div>
+          <div id="auditNoTrainerList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
         </div>
       </div>
     </section>
@@ -1071,7 +1100,7 @@
       </div>
 
       <!-- Discipline Filters -->
-      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         <div>
           <label for="disciplineFilterMonth" class="block text-xs font-extrabold text-slate-700 mb-1">Periode Bulan (Otomatis)</label>
           <select id="disciplineFilterMonth" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold"></select>
@@ -1080,6 +1109,14 @@
           <label for="disciplineFilterTrainerRegion" class="block text-xs font-extrabold text-slate-700 mb-1">Trainer Region</label>
           <select id="disciplineFilterTrainerRegion" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
             <option value="ALL">Semua Trainer Region</option>
+          </select>
+        </div>
+        <div>
+          <label for="disciplineFilterTrainerStatus" class="block text-xs font-extrabold text-slate-700 mb-1">Status Store Trainer</label>
+          <select id="disciplineFilterTrainerStatus" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+            <option value="ALL">Semua Store</option>
+            <option value="NO_TRAINER">Belum Ada Store Trainer</option>
+            <option value="HAS_TRAINER">Sudah Ada Store Trainer</option>
           </select>
         </div>
         <div>
@@ -1113,7 +1150,7 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
           <table class="w-full border-collapse text-xs">
             <thead id="disciplineMatrixHead"></thead>
             <tbody id="disciplineMatrixBody" class="divide-y divide-slate-200"></tbody>
@@ -1277,8 +1314,8 @@
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyEXOBdKIbC-J-9yGMv6oVl176AQaPDgZJBTPdmJy3juDgRsbGEdNLLMBdabW5jg813UQ/exec';
     const STORAGE_KEYS = {
-      RECORDS: 'pnr2027_records_rebuild_v10',
-      EMPLOYEES: 'pnr2027_employees_rebuild_v10'
+      RECORDS: 'pnr2027_records_rebuild_v11',
+      EMPLOYEES: 'pnr2027_employees_rebuild_v11'
     };
 
     const FALLBACK_EMPLOYEES = [
@@ -1444,7 +1481,6 @@
       return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
 
-    // Extract leading store code (e.g., "M121", "S045", "D012") from store name/string
     function extractStoreCode(val) {
       const raw = String(val || '').trim().toUpperCase();
       if (!raw) return '';
@@ -1475,12 +1511,10 @@
       return { monthIdx: idx >= 0 ? idx : new Date().getMonth(), year: yr };
     }
 
-    // Robust timestamp parser supporting DD/MM/YYYY, MM/DD/YYYY, YYYY-MM-DD, ISO, serial numbers, and text dates
     function extractDatePartsFromRecord(rec) {
       const rawTs = rec && rec.timestamp !== undefined && rec.timestamp !== null ? rec.timestamp : '';
       const ts = String(rawTs).trim();
 
-      // 0. Numeric Google Sheets / Excel serial date (days since 1899-12-30)
       if (/^\d{5}(\.\d+)?$/.test(ts)) {
         const serialNum = parseFloat(ts);
         const utcMs = Date.UTC(1899, 11, 30) + serialNum * 86400000;
@@ -1490,7 +1524,6 @@
         }
       }
 
-      // 1. ISO YYYY-MM-DD (e.g. 2026-12-08 or 2026-12-08T14:30:00.000Z)
       const isoMatch = ts.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
       if (isoMatch) {
         const year = parseInt(isoMatch[1], 10);
@@ -1501,7 +1534,6 @@
         }
       }
 
-      // 2. Slash/dash date with optional time (supports DD/MM/YYYY, MM/DD/YYYY, and 2-digit year)
       const dmyMatch = ts.match(/^\s*(\d{1,2})\s*[\/\-]\s*(\d{1,2})\s*[\/\-]\s*(\d{2,4})(?:[,\s]+(\d{1,2})[:.](\d{1,2})(?:[:.](\d{1,2}))?\s*(AM|PM)?)?/i);
       if (dmyMatch) {
         const p1 = parseInt(dmyMatch[1], 10);
@@ -1509,7 +1541,6 @@
         let year = parseInt(dmyMatch[3], 10);
         if (year < 100) year += 2000;
 
-        // Default to Indonesian/international DD/MM/YYYY format (e.g., 01/12/2026 -> day 1, month 12/December)
         let day = p1;
         let monthIdx = p2 - 1;
 
@@ -1526,7 +1557,6 @@
         }
       }
 
-      // 3. Text month e.g. "08 Des 2026", "8 December 2026", or "Dec 8, 2026"
       const monthNamesShort = ['jan', 'feb', 'mar', 'apr', 'mei', 'jun', 'jul', 'agu', 'sep', 'okt', 'nov', 'des'];
       const monthNamesEng = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
       const textMonthMatch = ts.toLowerCase().match(/(\d{1,2})\s+([a-z]{3,}),?\s+(\d{4})/);
@@ -1553,7 +1583,6 @@
         }
       }
 
-      // 4. Fallback native Date parser
       const parsed = new Date(ts);
       if (!isNaN(parsed.getTime())) {
         return { day: parsed.getDate(), monthIdx: parsed.getMonth(), year: parsed.getFullYear() };
@@ -1690,7 +1719,6 @@
         if (!entry.storeCode && code) entry.storeCode = code;
         entry.headcount += 1;
 
-        // Strictly take Store Trainer names from Master Karyawan Positions column
         if (isStoreTrainerPosition(emp)) {
           const trainerFullName = emp.nama;
           if (trainerFullName && !entry.storeTrainers.some((t) => normalizeKeyText(t) === normalizeKeyText(trainerFullName))) {
@@ -1725,17 +1753,14 @@
       return storeMap;
     }
 
-    // Store-code-first matching so daily discipline calendar matches accurately by store code
     function doesRecordMatchStoreEntry(rec, storeInfo) {
       const targetCode = String(storeInfo.storeCode || extractStoreCode(storeInfo.store) || '').trim().toUpperCase();
       const recCode = String(rec.storeCode || extractStoreCode(rec.store) || '').trim().toUpperCase();
 
-      // Primary match: exact store code (e.g. M121 == M121)
       if (targetCode) {
         return Boolean(recCode && recCode === targetCode);
       }
 
-      // Fallback only when store has no alphanumeric store code
       const recStore = normalizeKeyText(rec.store);
       const targetStore = normalizeKeyText(storeInfo.store);
       return Boolean(recStore && targetStore && recStore === targetStore);
@@ -1884,7 +1909,6 @@
       };
     }
 
-    // Unified Sync Progress Bar (0% -> 100% + Elapsed Seconds, auto-hides after 100%)
     function startSyncProgressBar() {
       const fillEl = document.getElementById('syncProgressFill');
       const badgeEl = document.getElementById('syncProgressBadge');
@@ -2064,7 +2088,6 @@
       if (m) m.textContent = photoCount;
     }
 
-    // SEED Registered Email Auto-Suggest & Auto-Lock Store/Trainer/Roster
     function handleEmailInput() {
       const input = document.getElementById('trainerEmailInput');
       const dropdown = document.getElementById('emailSuggestDropdown');
@@ -2606,9 +2629,6 @@
       if (notify) showBanner('info', 'Formulir Direset', 'Semua kolom dikembalikan ke keadaan semula.');
     }
 
-    // =========================================================================
-    // GALERI DOKUMENTASI (ONLY RECORDS WITH REAL UPLOADED PHOTOS)
-    // =========================================================================
     function populateGalleryFilters() {
       const photoRecords = getPhotoRecords();
       const currentMonth = getCurrentCalendarMonthLabel();
@@ -2880,9 +2900,6 @@
       });
     }
 
-    // =========================================================================
-    // RINGKASAN KINERJA & EXPORT DASHBOARD
-    // =========================================================================
     function populateSummaryFilters() {
       const currentMonth = getCurrentCalendarMonthLabel();
       const monthSel = document.getElementById('summaryFilterMonth');
@@ -2941,6 +2958,13 @@
       return Math.max(0, Math.ceil(rawHours - 1e-9));
     }
 
+    function calculateStoreMaxTargetHours(totalEmployee) {
+      const b8 = Number(totalEmployee) || 0;
+      if (b8 <= 0) return 0;
+      const minHours = calculateStoreMinTargetHours(b8);
+      return Math.max(minHours, Math.ceil(minHours / 3) * 3);
+    }
+
     function renderSummaryDashboard() {
       const records = getFilteredSummaryRecords();
       const delivered = records.filter((r) => r.status === 'Delivered');
@@ -2983,25 +3007,32 @@
       });
 
       let totalMinTargetHours = 0;
+      let totalMaxTargetHours = 0;
       let totalScopedEmployees = 0;
 
       scopedStoresWithTrainer.forEach((s) => {
         const latestRec = records.find((r) => doesRecordMatchStoreEntry(r, s) && Number(r.totalEmployee) > 0);
         const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
         const minTarget = calculateStoreMinTargetHours(empCount);
+        const maxTarget = calculateStoreMaxTargetHours(empCount);
         totalScopedEmployees += empCount;
         totalMinTargetHours += minTarget;
+        totalMaxTargetHours += maxTarget;
       });
 
       const storeTrainerStoreCount = scopedStoresWithTrainer.length;
       document.getElementById('kpiMinTargetHours').textContent = `${totalMinTargetHours} Jam`;
-      document.getElementById('kpiMinTargetHoursSub').textContent = `${storeTrainerStoreCount} Store (${totalScopedEmployees} Emp)`;
+      document.getElementById('kpiMinTargetHoursSub').textContent = `${storeTrainerStoreCount} Store (${totalScopedEmployees} Emp) • Max ${totalMaxTargetHours}j`;
+      const rangeSummaryEl = document.getElementById('kpiTargetRangeSummary');
+      if (rangeSummaryEl) {
+        rangeSummaryEl.textContent = `Min Target: ${totalMinTargetHours} Jam • Max Ideal Target: ${totalMaxTargetHours} Jam (${storeTrainerStoreCount} Store Trainer • ${totalScopedEmployees} Karyawan)`;
+      }
 
       const achievementPct = totalMinTargetHours > 0
         ? Math.round((totalHours / totalMinTargetHours) * 100)
         : 0;
       document.getElementById('kpiAchievementPct').textContent = `${achievementPct}%`;
-      document.getElementById('kpiAchievementSub').textContent = `${totalHours} / ${totalMinTargetHours} Jam Min Target`;
+      document.getElementById('kpiAchievementSub').textContent = `${totalHours} / ${totalMinTargetHours}j Min (Max ${totalMaxTargetHours}j)`;
       document.getElementById('summaryStoreTrainerCountBadge').textContent = `${storeTrainerStoreCount} Store dengan Store Trainer`;
 
       const recapRows = [];
@@ -3014,6 +3045,7 @@
         const latestRec = matchedRecs.find((r) => Number(r.totalEmployee) > 0);
         const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
         const minTarget = calculateStoreMinTargetHours(empCount);
+        const maxTarget = calculateStoreMaxTargetHours(empCount);
 
         let mandatoryCount = 0;
         let otherTrainCount = 0;
@@ -3037,7 +3069,8 @@
           otherTrainCount,
           roleplayCount,
           hours,
-          minTargetHours: minTarget
+          minTargetHours: minTarget,
+          maxTargetHours: maxTarget
         });
       });
 
@@ -3055,7 +3088,8 @@
             otherTrainCount: 0,
             roleplayCount: 0,
             hours: 0,
-            minTargetHours: 0
+            minTargetHours: 0,
+            maxTargetHours: 0
           });
         }
         const entry = extraMap.get(key);
@@ -3071,7 +3105,7 @@
       const tbody = document.getElementById('summaryStoreRecapBody');
       recapRows.sort((a, b) => b.hours - a.hours || a.store.localeCompare(b.store));
       if (!recapRows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
       } else {
         tbody.innerHTML = recapRows.map((row) => {
           const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
@@ -3091,6 +3125,7 @@
               </td>
               <td class="py-2.5 px-3 text-center font-extrabold text-orange-700">${row.hours} Jam</td>
               <td class="py-2.5 px-3 text-center font-extrabold text-amber-800">${row.minTargetHours} Jam</td>
+              <td class="py-2.5 px-3 text-center font-extrabold text-sky-800">${row.maxTargetHours} Jam</td>
               <td class="py-2.5 px-3 text-center">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${achBadgeClass}">${ach}%</span>
               </td>
@@ -3109,6 +3144,38 @@
       zeroListEl.innerHTML = zeroStores.length
         ? zeroStores.map((s) => `<div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 font-semibold">${escapeHtml(s.store)} <span class="text-slate-500 font-normal">(${escapeHtml(s.storeTrainers.join(', '))})</span></div>`).join('')
         : `<p class="text-slate-500 italic">Seluruh Store dengan Store Trainer telah memiliki aktivitas.</p>`;
+
+      const storesWithoutTrainer = Array.from(storeDir.values()).filter((s) => {
+        if (s.storeTrainers.length > 0) return false;
+        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
+        return true;
+      }).sort((a, b) => b.headcount - a.headcount || a.store.localeCompare(b.store));
+
+      const noTrainerBadge = document.getElementById('auditNoTrainerCountBadge');
+      const noTrainerListEl = document.getElementById('auditNoTrainerList');
+      if (noTrainerBadge) {
+        noTrainerBadge.textContent = `${storesWithoutTrainer.length} Toko`;
+      }
+      if (noTrainerListEl) {
+        noTrainerListEl.innerHTML = storesWithoutTrainer.length
+          ? storesWithoutTrainer.map((s) => {
+              const matchedNoTrainerRecs = records.filter((r) => doesRecordMatchStoreEntry(r, s));
+              const recSummary = matchedNoTrainerRecs.length > 0
+                ? `<span class="text-[10px] font-bold text-pink-700">${matchedNoTrainerRecs.length} sesi</span>`
+                : `<span class="text-[10px] font-semibold text-slate-400">0 sesi</span>`;
+              return `
+                <div class="p-2 rounded-xl bg-pink-50/80 border border-pink-200 flex items-center justify-between gap-2 font-semibold">
+                  <div class="min-w-0">
+                    <div class="truncate text-slate-900">${escapeHtml(s.store)}</div>
+                    <div class="text-[10px] text-slate-500 font-normal truncate">Region: ${escapeHtml(s.trainerRegion || 'Unassigned')} • ${recSummary}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md bg-white border border-pink-200 text-pink-800 text-[11px] font-extrabold shrink-0">${s.headcount} Emp</span>
+                </div>
+              `;
+            }).join('')
+          : `<p class="text-slate-500 italic">Semua toko pada cakupan filter ini sudah memiliki Store Trainer.</p>`;
+      }
     }
 
     function exportSummaryExcelMatrix() {
@@ -3300,9 +3367,6 @@
       showBanner('success', 'Export PPT Presentasi Berhasil', `Deck presentasi <strong>${escapeHtml(filename)}</strong> telah diunduh dan siap dibuka di PowerPoint.`);
     }
 
-    // =========================================================================
-    // KEDISIPLINAN PELATIHAN (DAILY MATRIX 01 - 31)
-    // =========================================================================
     function populateDisciplineFilters() {
       const currentMonth = getCurrentCalendarMonthLabel();
       const monthSel = document.getElementById('disciplineFilterMonth');
@@ -3327,6 +3391,7 @@
     function renderDisciplineMatrix() {
       const selectedMonth = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
       const trRegVal = document.getElementById('disciplineFilterTrainerRegion').value;
+      const trainerStatusVal = document.getElementById('disciplineFilterTrainerStatus')?.value || 'ALL';
       const actFilter = document.getElementById('disciplineFilterActivityType').value;
       const searchQ = (document.getElementById('disciplineSearchStore').value || '').trim().toLowerCase();
 
@@ -3337,14 +3402,14 @@
       const dayHeaders = [];
       for (let d = 1; d <= daysInMonth; d++) {
         const dd = String(d).padStart(2, '0');
-        dayHeaders.push(`<th class="py-3 px-2 text-center font-extrabold text-sky-900 border-l border-sky-200 min-w-[38px]">${dd}</th>`);
+        dayHeaders.push(`<th class="sticky-top-header bg-sky-100 py-3 px-2 text-center font-extrabold text-sky-900 border-l border-sky-200 min-w-[38px]">${dd}</th>`);
       }
 
       document.getElementById('disciplineMatrixHead').innerHTML = `
         <tr class="bg-sky-100/90 border-b-2 border-sky-300 text-sky-950">
-          <th class="sticky-col-no bg-sky-100 py-3 px-2.5 text-center font-extrabold w-[44px]">NO</th>
-          <th class="sticky-col-store bg-sky-100 py-3 px-3 text-left font-extrabold min-w-[230px] border-r border-sky-200">KODE / NAMA STORE</th>
-          <th class="py-3 px-3 text-center font-extrabold min-w-[92px] bg-sky-100/90">TOTAL SESI</th>
+          <th class="sticky-corner-no bg-sky-100 py-3 px-2.5 text-center font-extrabold w-[44px]">NO</th>
+          <th class="sticky-corner-store bg-sky-100 py-3 px-3 text-left font-extrabold min-w-[230px] border-r border-sky-200">KODE / NAMA STORE</th>
+          <th class="sticky-top-header bg-sky-100 py-3 px-3 text-center font-extrabold min-w-[92px]">TOTAL SESI</th>
           ${dayHeaders.join('')}
         </tr>
       `;
@@ -3353,8 +3418,11 @@
       const scopedStores = Array.from(storeDir.values())
         .filter((s) => {
           if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+          if (trainerStatusVal === 'NO_TRAINER' && s.storeTrainers.length > 0) return false;
+          if (trainerStatusVal === 'HAS_TRAINER' && s.storeTrainers.length === 0) return false;
           if (searchQ) {
-            const hay = `${s.storeCode || ''} ${s.store} ${s.storeTrainers.join(' ')} ${s.trainerRegion}`.toLowerCase();
+            const trainerLabel = s.storeTrainers.length > 0 ? s.storeTrainers.join(' ') : 'belum ada store trainer';
+            const hay = `${s.storeCode || ''} ${s.store} ${trainerLabel} ${s.trainerRegion}`.toLowerCase();
             if (!hay.includes(searchQ)) return false;
           }
           return true;
@@ -3534,7 +3602,6 @@
       }
     }
 
-    // Bind all events cleanly
     function bindAllEvents() {
       document.querySelectorAll('.nav-view-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
@@ -3699,7 +3766,7 @@
         });
       }
 
-      ['disciplineFilterMonth', 'disciplineFilterTrainerRegion', 'disciplineFilterActivityType'].forEach((id) => {
+      ['disciplineFilterMonth', 'disciplineFilterTrainerRegion', 'disciplineFilterTrainerStatus', 'disciplineFilterActivityType'].forEach((id) => {
         document.getElementById(id).addEventListener('change', () => {
           closeDisciplinePopupModal();
           renderDisciplineMatrix();
@@ -3722,7 +3789,6 @@
       });
     }
 
-    // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       masterEmployees = loadCachedEmployees();
       pnrRecords = loadCachedRecords();
@@ -3734,7 +3800,6 @@
       refreshAllDynamicViews();
       refreshNeonHighlights();
 
-      // Sync runs only on page load/reload or manual Sync button click
       syncWithGasBackend('init');
     });
   </script>
