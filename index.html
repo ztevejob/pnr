@@ -21,6 +21,7 @@
     };
   </script>
   <style>
+    /* Fresh green & sky-blue gradient canvas */
     body {
       font-family: 'Inter', sans-serif;
       background:
@@ -37,6 +38,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
+    /* Orange-styled form controls */
     .pnr-orange-field {
       background-color: #fff7ed;
       border: 2px solid #f97316;
@@ -56,6 +58,7 @@
       box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
     }
 
+    /* Locked auto-filled fields */
     .pnr-locked-box {
       background: linear-gradient(135deg, #fff1e6 0%, #ffe4cc 100%);
       border: 2px solid #ea580c;
@@ -157,31 +160,29 @@
           </button>
         </nav>
 
-        <!-- Unified Sync Button + Progress Bar (0% -> 100% + Waktu Load) -->
+        <!-- Unified Sync Button + Progress Bar (0% -> 100% + Elapsed Seconds, auto-hide after 100%) -->
         <button
           id="btnSyncNowUnified"
           type="button"
           title="Klik untuk sinkronisasi data dengan Google Spreadsheet"
-          class="relative overflow-hidden px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer min-w-[152px] sm:min-w-[172px] text-left shadow-2xs select-none">
+          class="relative overflow-hidden px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer min-w-[115px] text-center shadow-2xs select-none">
           <div
             id="syncProgressFill"
-            class="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-200/85 via-sky-200/85 to-orange-200/85 transition-all duration-150 pointer-events-none"
-            style="width: 100%;">
+            class="hidden absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-200/85 via-sky-200/85 to-orange-200/85 transition-all duration-150 pointer-events-none"
+            style="width: 0%;">
           </div>
           <div class="relative z-10 pointer-events-none">
-            <div class="flex items-center justify-between gap-1.5 text-xs font-extrabold">
-              <span class="flex items-center gap-1">
-                <svg id="syncBtnIcon" class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                <span>Sync</span>
-              </span>
-              <span class="text-[11px] font-extrabold text-orange-700 tabular-nums">
-                <span id="syncProgressPercent">100%</span> • <span id="syncProgressTimer">0.0s</span>
+            <div class="flex items-center justify-center gap-1.5 text-xs font-extrabold">
+              <svg id="syncBtnIcon" class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Sync</span>
+              <span id="syncProgressBadge" class="hidden text-[11px] font-extrabold text-orange-700 tabular-nums">
+                (<span id="syncProgressPercent">0%</span> • <span id="syncProgressTimer">0.0s</span>)
               </span>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-200/90 overflow-hidden mt-1">
-              <div id="syncProgressBarLine" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-orange-500 transition-all duration-150" style="width: 100%;"></div>
+            <div id="syncProgressTrack" class="hidden w-full h-1.5 rounded-full bg-slate-200/90 overflow-hidden mt-1">
+              <div id="syncProgressBarLine" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-orange-500 transition-all duration-150" style="width: 0%;"></div>
             </div>
           </div>
         </button>
@@ -750,8 +751,13 @@
 
         <!-- Submit Action Bar -->
         <div class="rounded-3xl bg-white/95 border-2 border-emerald-300 p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="text-xs sm:text-sm text-slate-600 text-center sm:text-left">
-            Data tersimpan ke Google Spreadsheet <strong>Submit</strong> dan otomatis tampil di <strong>Galeri Kolase</strong> &amp; <strong>Summary &amp; Export</strong>.
+          <div class="text-xs sm:text-sm text-slate-600 text-center sm:text-left space-y-1">
+            <p>
+              Data tersimpan ke Google Spreadsheet <strong>Submit</strong> dan otomatis tampil di <strong>Galeri Kolase</strong> &amp; <strong>Summary &amp; Export</strong>.
+            </p>
+            <p class="text-[11px] sm:text-xs font-semibold text-orange-800 bg-orange-50 border border-orange-200 rounded-xl px-3 py-1.5 inline-block">
+              ℹ️ Jika terjadi kesalahan penginputan/submit, segera hubungi <strong>Trainer Region</strong> masing-masing untuk melakukan revisi data.
+            </p>
           </div>
           <div class="flex items-center gap-2.5 w-full sm:w-auto">
             <button
@@ -868,33 +874,35 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 no-print">
-          <button
-            id="btnExportPptx"
-            type="button"
-            class="px-4 py-2.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
-            📊 Export PPT Presentasi
-          </button>
-          <button
-            id="btnExportCsvSummary"
-            type="button"
-            class="px-4 py-2.5 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-900 text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
-            📑 Export CSV Rekap
-          </button>
-          <button
-            id="btnPrintSummaryPdf"
-            type="button"
-            class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
-            🖨 Cetak / PDF
-          </button>
+          <div class="relative">
+            <label for="summaryExportDropdown" class="sr-only">Pilih Format Export Laporan</label>
+            <select
+              id="summaryExportDropdown"
+              class="pnr-orange-field px-4 py-2.5 pr-9 text-xs sm:text-sm font-extrabold text-slate-900 shadow-md cursor-pointer">
+              <option value="" selected>⬇ Export Laporan...</option>
+              <option value="excel_matrix">📗 Export Excel Matrix Recap (.xls)</option>
+              <option value="ppt">📊 Export PPT Presentasi (.ppt)</option>
+              <option value="pdf">🖨 Cetak / PDF</option>
+            </select>
+          </div>
         </div>
       </div>
 
       <!-- Summary Filters -->
-      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 no-print">
+      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 no-print">
         <div>
           <label for="summaryFilterMonth" class="block text-xs font-extrabold text-slate-700 mb-1">Periode Bulan</label>
           <select id="summaryFilterMonth" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
             <option value="ALL">Semua Periode</option>
+          </select>
+        </div>
+        <div>
+          <label for="summaryQuarterSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Kuartal Excel Matrix</label>
+          <select id="summaryQuarterSelect" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+            <option value="Q1">Q1 (January - March)</option>
+            <option value="Q2">Q2 (April - June)</option>
+            <option value="Q3">Q3 (July - September)</option>
+            <option value="Q4" selected>Q4 (October - December)</option>
           </select>
         </div>
         <div>
@@ -992,7 +1000,7 @@
       Concept &amp; Curation by <span class="text-emerald-700 font-extrabold">Novi Riyanto</span> | Developed in collaboration with <span class="text-sky-700 font-extrabold">Gemini AI</span>
     </p>
     <p class="text-[11px] text-slate-500 mt-1">
-      Plan And Result • Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
+      Plan And Result • Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel • Kesalahan submit? Hubungi <strong>Trainer Region</strong> masing-masing untuk revisi.
     </p>
   </footer>
 
@@ -1083,6 +1091,10 @@
           <p class="font-extrabold text-slate-900">3. Kerahasiaan Data Internal</p>
           <p>Data karyawan, nilai evaluasi, dan dokumentasi toko bersifat internal dan digunakan untuk keperluan pembinaan, evaluasi, serta pelaporan resmi.</p>
         </div>
+        <div>
+          <p class="font-extrabold text-slate-900">4. Prosedur Revisi Kesalahan Penginputan</p>
+          <p>Apabila terjadi kesalahan penginputan atau pengiriman (submit) data, pengguna wajib segera menghubungi <strong>Trainer Region</strong> masing-masing untuk proses verifikasi dan revisi pada basis data.</p>
+        </div>
       </div>
       <div class="flex justify-end pt-2 border-t border-slate-100">
         <button id="btnAcceptTncModal" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
@@ -1095,8 +1107,8 @@
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyEXOBdKIbC-J-9yGMv6oVl176AQaPDgZJBTPdmJy3juDgRsbGEdNLLMBdabW5jg813UQ/exec';
     const STORAGE_KEYS = {
-      RECORDS: 'pnr2027_records_clean_v1',
-      EMPLOYEES: 'pnr2027_employees_clean_v1'
+      RECORDS: 'pnr2027_records_rebuild_v2',
+      EMPLOYEES: 'pnr2027_employees_rebuild_v2'
     };
 
     const FALLBACK_EMPLOYEES = [
@@ -1198,18 +1210,116 @@
       }
     ];
 
-    let masterEmployees = [...FALLBACK_EMPLOYEES];
-    let pnrRecords = [...INITIAL_PNR_RECORDS];
+    let masterEmployees = [];
+    let pnrRecords = [];
     const uploadedEvidences = {
       training: { base64: '', name: '', mime: 'image/jpeg' },
       pre: { base64: '', name: '', mime: 'image/jpeg' },
       post: { base64: '', name: '', mime: 'image/jpeg' }
     };
 
-    const AUTO_SYNC_SECONDS = 45;
-    let countdownRemaining = AUTO_SYNC_SECONDS;
     let syncProgressTimerId = null;
+    let syncHideTimeoutId = null;
     let isSyncActive = false;
+
+    const INDONESIAN_MONTHS = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const ENGLISH_MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const QUARTER_MONTH_MAP = {
+      Q1: [0, 1, 2],
+      Q2: [3, 4, 5],
+      Q3: [6, 7, 8],
+      Q4: [9, 10, 11]
+    };
+
+    const MATRIX_MANDATORY_TOPICS = [
+      { topic: 'Mac Whats New', defaultType: 'In-Store' },
+      { topic: 'Mac Starter Guide Workshop', defaultType: 'Online' },
+      { topic: 'TIPP2026 Effective Trade-in Engagement with Customers', defaultType: 'In-Store' }
+    ];
+
+    const MATRIX_OTHER_TOPICS = [
+      { topic: 'Apple Customer Experience', defaultType: 'In-Store' },
+      { topic: 'iPhone Family (New staff)', defaultType: 'In-Store' },
+      { topic: 'iPad Family (New staff)', defaultType: 'In-Store' },
+      { topic: 'iOS & iPadOS (New staff)', defaultType: 'In-Store' },
+      { topic: 'Basic Technology (New staff)', defaultType: 'Online' },
+      { topic: 'Mac Family (New staff)', defaultType: 'In-Store' },
+      { topic: 'macOS (New staff)', defaultType: 'In-Store' },
+      { topic: 'Apple Watch & watchOS (New staff)', defaultType: 'In-Store' },
+      { topic: 'Accesories Workshop (New staff)', defaultType: 'In-Store' },
+      { topic: 'Digicares 1 (New staff)', defaultType: 'In-Store' },
+      { topic: 'Digicares 2 (New staff)', defaultType: 'In-Store' },
+      { topic: 'Digicares 3 (New staff)', defaultType: 'In-Store' },
+      { topic: 'Digicares Experience Behavior', defaultType: 'In-Store' },
+      { topic: 'Digicares Energize Brieffing', defaultType: 'In-Store' },
+      { topic: 'DigiX', defaultType: 'In-Store' },
+      { topic: 'Bersama Lebih Hebat', defaultType: 'In-Store' },
+      { topic: 'AirPods Family Workshop', defaultType: 'In-Store' },
+      { topic: 'Master the Experience', defaultType: 'In-Store' },
+      { topic: 'iPhone - What’s New', defaultType: 'In-Store' },
+      { topic: 'iPad - What’s New', defaultType: 'In-Store' },
+      { topic: 'Apple Watch - What’s New', defaultType: 'In-Store' },
+      { topic: 'AirPods - What’s New', defaultType: 'In-Store' },
+      { topic: 'AirTag - What’s New', defaultType: 'In-Store' },
+      { topic: 'MacBook Pro M5', defaultType: 'In-Store' },
+      { topic: 'MacBook Air M5', defaultType: 'In-Store' },
+      { topic: 'Mac Mini M4', defaultType: 'In-Store' },
+      { topic: 'Mac Studio M2', defaultType: 'In-Store' },
+      { topic: 'Studio Display', defaultType: 'In-Store' },
+      { topic: 'NPI Reinforcement - iPhone', defaultType: 'In-Store' },
+      { topic: 'NPI Reinforcement - iPad', defaultType: 'In-Store' },
+      { topic: 'NPI Reinforcement - Mac', defaultType: 'In-Store' },
+      { topic: 'iOS 26 whats new', defaultType: 'In-Store' },
+      { topic: 'iPadOS 26 whats new', defaultType: 'In-Store' },
+      { topic: 'macOS Tahoe whats new', defaultType: 'In-Store' },
+      { topic: 'watchOS 26 whats new', defaultType: 'In-Store' },
+      { topic: 'Selling Skill Roleplay How to Sell Apple Watch', defaultType: 'In-Store' },
+      { topic: 'Selling Skill Roleplay How to Sell iPad', defaultType: 'In-Store' },
+      { topic: 'Selling Skill Roleplay How to Sell iPhone', defaultType: 'In-Store' },
+      { topic: 'Selling Skill Roleplay How to Sell Mac', defaultType: 'In-Store' },
+      { topic: 'Selling Skill Roleplay How to Sell Airpods', defaultType: 'In-Store' },
+      { topic: 'Selling Skill Roleplay How to Sell Accesories', defaultType: 'In-Store' },
+      { topic: 'Selling Skill Roleplay Apple Customer Experience', defaultType: 'In-Store' },
+      { topic: 'Roleplay Open Studio', defaultType: 'In-Store' },
+      { topic: 'Roleplay Try On Airpods', defaultType: 'In-Store' },
+      { topic: 'Roleplay Try On Apple Watch', defaultType: 'In-Store' },
+      { topic: 'Roleplay Try On iPad', defaultType: 'In-Store' },
+      { topic: 'Roleplay Try On iPhone', defaultType: 'In-Store' },
+      { topic: 'Roleplay Try On Mac', defaultType: 'In-Store' }
+    ];
+
+    function getCurrentCalendarMonthLabel() {
+      const now = new Date();
+      return `${INDONESIAN_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
+    function getCurrentQuarterKey() {
+      const m = new Date().getMonth();
+      if (m <= 2) return 'Q1';
+      if (m <= 5) return 'Q2';
+      if (m <= 8) return 'Q3';
+      return 'Q4';
+    }
+
+    function extractMonthIndexFromRecord(rec) {
+      const ts = String(rec.timestamp || '').trim();
+      const dmyMatch = ts.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmyMatch) {
+        const idx = parseInt(dmyMatch[2], 10) - 1;
+        if (idx >= 0 && idx < 12) return idx;
+      }
+      const parsed = new Date(ts);
+      if (!isNaN(parsed.getTime())) return parsed.getMonth();
+      return new Date().getMonth();
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1223,8 +1333,18 @@
       return escapeHtml(str);
     }
 
-    function escapeJsSingleQuote(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }, 1500);
     }
 
     function createSampleSvgDataUrl(title, subtitle, accentColor, bgColor, badgeText) {
@@ -1332,9 +1452,11 @@
       };
     }
 
-    // Unified Sync Progress Bar (0% -> 100% + Elapsed Seconds)
+    // Unified Sync Progress Bar (0% -> 100% + Elapsed Seconds, auto-hides after 100%)
     function startSyncProgressBar() {
       const fillEl = document.getElementById('syncProgressFill');
+      const badgeEl = document.getElementById('syncProgressBadge');
+      const trackEl = document.getElementById('syncProgressTrack');
       const barLineEl = document.getElementById('syncProgressBarLine');
       const pctEl = document.getElementById('syncProgressPercent');
       const timerEl = document.getElementById('syncProgressTimer');
@@ -1342,9 +1464,16 @@
       const startTime = performance.now();
       let pct = 10;
 
+      if (syncHideTimeoutId) {
+        clearTimeout(syncHideTimeoutId);
+        syncHideTimeoutId = null;
+      }
       if (syncProgressTimerId) clearInterval(syncProgressTimerId);
+
+      if (fillEl) { fillEl.classList.remove('hidden'); fillEl.style.width = `${pct}%`; }
+      if (badgeEl) badgeEl.classList.remove('hidden');
+      if (trackEl) trackEl.classList.remove('hidden');
       if (iconEl) iconEl.classList.add('animate-spin');
-      if (fillEl) fillEl.style.width = `${pct}%`;
       if (barLineEl) barLineEl.style.width = `${pct}%`;
       if (pctEl) pctEl.textContent = `${pct}%`;
       if (timerEl) timerEl.textContent = '0.0s';
@@ -1365,6 +1494,8 @@
 
     function finishSyncProgressBar(startTime) {
       const fillEl = document.getElementById('syncProgressFill');
+      const badgeEl = document.getElementById('syncProgressBadge');
+      const trackEl = document.getElementById('syncProgressTrack');
       const barLineEl = document.getElementById('syncProgressBarLine');
       const pctEl = document.getElementById('syncProgressPercent');
       const timerEl = document.getElementById('syncProgressTimer');
@@ -1381,6 +1512,13 @@
       if (barLineEl) barLineEl.style.width = '100%';
       if (pctEl) pctEl.textContent = '100%';
       if (timerEl) timerEl.textContent = `${elapsed}s`;
+
+      syncHideTimeoutId = setTimeout(() => {
+        if (fillEl) { fillEl.classList.add('hidden'); fillEl.style.width = '0%'; }
+        if (badgeEl) badgeEl.classList.add('hidden');
+        if (trackEl) trackEl.classList.add('hidden');
+        if (barLineEl) barLineEl.style.width = '0%';
+      }, 650);
     }
 
     async function syncWithGasBackend(source = 'auto') {
@@ -1419,7 +1557,6 @@
           showBanner('info', 'Sinkronisasi Selesai (100%)', `Menampilkan data tersimpan dalam ${document.getElementById('syncProgressTimer').textContent}.`);
         }
       } finally {
-        countdownRemaining = AUTO_SYNC_SECONDS;
         isSyncActive = false;
       }
     }
@@ -1945,7 +2082,11 @@
       finishSyncProgressBar(startTime);
       resetFormState(false);
       refreshAllDynamicViews();
-      showBanner('success', 'Data Berhasil Disimpan', `Status ${status} untuk ${store} (${hours} Jam) telah dicatat.`);
+      showBanner(
+        'success',
+        'Data Berhasil Disimpan',
+        `Status <strong>${escapeHtml(status)}</strong> untuk <strong>${escapeHtml(store)}</strong> (${hours} Jam) telah dicatat. Jika terdapat kesalahan submit, segera hubungi <strong>Trainer Region</strong> masing-masing untuk revisi.`
+      );
       switchView('gallery');
     }
 
@@ -1956,168 +2097,197 @@
       document.getElementById('rosterTotalEmployeeRef').value = '';
       document.getElementById('participantsGrid').innerHTML = '';
       document.getElementById('participantsEmptyState').classList.remove('hidden');
+      document.getElementById('customTopicWrapper').classList.add('hidden');
+      document.getElementById('preScoreCustomInput').classList.add('hidden');
+      document.getElementById('postScoreCustomInput').classList.add('hidden');
       document.getElementById('autoFillBadge').classList.add('hidden');
       clearUploadedPhoto('training');
       clearUploadedPhoto('pre');
       clearUploadedPhoto('post');
       handleModuleChange();
-      calculateHoursFormula();
       handleStatusChange();
+      calculateHoursFormula();
       syncCheckedParticipants();
       updateScoreGainPreview();
-      if (notify) showBanner('info', 'Formulir Direset', 'Semua isian formulir telah dikosongkan.');
+      refreshNeonHighlights();
+      if (notify) showBanner('info', 'Formulir Direset', 'Semua kolom dikembalikan ke keadaan semula.');
     }
 
-    // Gallery Filtering & Rendering
-    function extractMonthKey(ts) {
-      const m = String(ts || '').match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})/);
-      if (m) {
-        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-        const idx = Math.max(0, Math.min(11, parseInt(m[2], 10) - 1));
-        return `${months[idx]} ${m[3]}`;
+    // Parse timestamp into month label ("Desember 2026")
+    function extractMonthLabelFromRecord(rec) {
+      const ts = String(rec.timestamp || '').trim();
+      const dmyMatch = ts.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmyMatch) {
+        const monthIdx = parseInt(dmyMatch[2], 10) - 1;
+        const year = dmyMatch[3];
+        if (monthIdx >= 0 && monthIdx < 12) {
+          return `${INDONESIAN_MONTHS[monthIdx]} ${year}`;
+        }
       }
-      return 'Desember 2026';
+      const parsed = new Date(ts);
+      if (!isNaN(parsed.getTime())) {
+        return `${INDONESIAN_MONTHS[parsed.getMonth()]} ${parsed.getFullYear()}`;
+      }
+      return getCurrentCalendarMonthLabel();
     }
 
+    function extractTimestampMs(rec) {
+      const ts = String(rec.timestamp || '').trim();
+      const m = ts.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+      if (m) {
+        return new Date(
+          Number(m[3]),
+          Number(m[2]) - 1,
+          Number(m[1]),
+          Number(m[4] || 0),
+          Number(m[5] || 0),
+          Number(m[6] || 0)
+        ).getTime();
+      }
+      const d = new Date(ts);
+      return isNaN(d.getTime()) ? 0 : d.getTime();
+    }
+
+    // Gallery Filters & Rendering
     function populateGalleryFilters() {
+      const currentMonth = getCurrentCalendarMonthLabel();
       const monthSel = document.getElementById('galleryFilterMonth');
+      const prevMonth = monthSel.value;
+
+      const monthsSet = new Set([currentMonth, ...pnrRecords.map(extractMonthLabelFromRecord)]);
+      monthSel.innerHTML = `<option value="ALL">Semua Periode Bulan</option>` +
+        Array.from(monthsSet).map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      monthSel.value = (prevMonth && Array.from(monthsSet).includes(prevMonth)) || prevMonth === 'ALL' ? prevMonth : currentMonth;
+
       const modTopicSel = document.getElementById('galleryFilterModuleTopic');
-      const storeSel = document.getElementById('galleryFilterStore');
-
-      const curMonth = monthSel.value || 'ALL';
-      const curModTopic = modTopicSel.value || 'ALL';
-      const curStore = storeSel.value || 'ALL';
-
-      const months = new Set(['Desember 2026']);
-      const topics = new Set();
-      const stores = new Set(masterEmployees.map((e) => e.store).filter(Boolean));
-
-      pnrRecords.forEach((r) => {
-        months.add(extractMonthKey(r.timestamp));
-        if (r.topic) topics.add(r.topic);
-        if (r.store) stores.add(r.store);
-      });
-
-      monthSel.innerHTML = '<option value="ALL">Semua Periode Bulan</option>' +
-        Array.from(months).map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-      if ([...monthSel.options].some((o) => o.value === curMonth)) monthSel.value = curMonth;
-
+      const prevModTopic = modTopicSel.value || 'ALL';
+      const uniqueTopics = Array.from(new Set(pnrRecords.map((r) => r.topic).filter(Boolean))).sort();
       modTopicSel.innerHTML = `
         <option value="ALL">Semua Modul &amp; Topik</option>
         <option value="MOD:Mandatory">Kategori: Mandatory</option>
         <option value="MOD:Other">Kategori: Other</option>
-        ${Array.from(topics).sort().map((t) => `<option value="TOP:${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
+        ${uniqueTopics.map((t) => `<option value="TOPIC:${escapeHtml(t)}">Topik: ${escapeHtml(t)}</option>`).join('')}
       `;
-      if ([...modTopicSel.options].some((o) => o.value === curModTopic)) modTopicSel.value = curModTopic;
+      if (Array.from(modTopicSel.options).some((o) => o.value === prevModTopic)) {
+        modTopicSel.value = prevModTopic;
+      }
 
-      const sortedStores = Array.from(stores).sort();
-      storeSel.innerHTML = `<option value="ALL">Semua Toko (${sortedStores.length})</option>` +
-        sortedStores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-      if ([...storeSel.options].some((o) => o.value === curStore)) storeSel.value = curStore;
+      const storeSel = document.getElementById('galleryFilterStore');
+      const prevStore = storeSel.value || 'ALL';
+      const stores = Array.from(new Set([
+        ...masterEmployees.map((e) => e.store).filter(Boolean),
+        ...pnrRecords.map((r) => r.store).filter(Boolean)
+      ])).sort();
+      storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
+        stores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (Array.from(storeSel.options).some((o) => o.value === prevStore)) {
+        storeSel.value = prevStore;
+      }
     }
 
-    function getCardPhotos(rec) {
+    function getCardDisplayPhotos(rec) {
       return {
-        trainingImg: resolveEvidenceDisplayUrl(rec.evidenceTrainingRaw, rec.store, rec.topic, '#10b981', '#d1fae5', '1. DOKUMENTASI'),
-        preImg: resolveEvidenceDisplayUrl(rec.evidencePreRaw, `Pre: ${rec.preScore}`, rec.store, '#0ea5e9', '#e0f2fe', '2. PRE-TEST'),
-        postImg: resolveEvidenceDisplayUrl(rec.evidencePostRaw, `Post: ${rec.postScore}`, rec.status, '#f97316', '#ffedd5', '3. POST-TEST')
+        trainingImg: resolveEvidenceDisplayUrl(rec.evidenceTrainingRaw, rec.store, `${rec.trainerName} • ${rec.topic}`, '#10b981', '#d1fae5', '1. EVIDENCE TRAINING'),
+        preImg: resolveEvidenceDisplayUrl(rec.evidencePreRaw, `Pre Score: ${rec.preScore}`, rec.store, '#0ea5e9', '#e0f2fe', '2. EVIDENCE PRE'),
+        postImg: resolveEvidenceDisplayUrl(rec.evidencePostRaw, `Post Score: ${rec.postScore}`, `Status: ${rec.status}`, '#f97316', '#ffedd5', '3. EVIDENCE POST')
       };
     }
 
     function renderCollageGallery() {
-      const mVal = document.getElementById('galleryFilterMonth').value;
-      const mtVal = document.getElementById('galleryFilterModuleTopic').value;
-      const stVal = document.getElementById('galleryFilterStore').value;
-      const statusVal = document.getElementById('galleryFilterStatus').value;
-      const sortVal = document.getElementById('gallerySortOrder').value;
+      const monthFilter = document.getElementById('galleryFilterMonth').value;
+      const modTopicFilter = document.getElementById('galleryFilterModuleTopic').value;
+      const storeFilter = document.getElementById('galleryFilterStore').value;
+      const sortOrder = document.getElementById('gallerySortOrder').value;
+      const statusFilter = document.getElementById('galleryFilterStatus').value;
       const q = (document.getElementById('gallerySearchInput').value || '').trim().toLowerCase();
 
-      let list = pnrRecords.filter((rec) => {
-        if (mVal !== 'ALL' && extractMonthKey(rec.timestamp) !== mVal) return false;
-        if (mtVal.startsWith('MOD:') && rec.modules !== mtVal.slice(4)) return false;
-        if (mtVal.startsWith('TOP:') && rec.topic !== mtVal.slice(4)) return false;
-        if (stVal !== 'ALL' && rec.store !== stVal) return false;
-        if (statusVal !== 'ALL' && rec.status !== statusVal) return false;
+      let filtered = pnrRecords.filter((rec) => {
+        if (monthFilter !== 'ALL' && extractMonthLabelFromRecord(rec) !== monthFilter) return false;
+        if (modTopicFilter.startsWith('MOD:') && rec.modules !== modTopicFilter.slice(4)) return false;
+        if (modTopicFilter.startsWith('TOPIC:') && rec.topic !== modTopicFilter.slice(6)) return false;
+        if (storeFilter !== 'ALL' && rec.store !== storeFilter) return false;
+        if (statusFilter !== 'ALL' && rec.status !== statusFilter) return false;
         if (q) {
-          const hay = [rec.trainerName, rec.store, rec.topic, ...(rec.participants || [])].join(' ').toLowerCase();
+          const hay = [rec.trainerName, rec.store, rec.topic, rec.modules, ...(rec.participants || [])].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      if (sortVal === 'OLDEST') list = [...list].reverse();
+      filtered.sort((a, b) => {
+        const diff = extractTimestampMs(b) - extractTimestampMs(a);
+        return sortOrder === 'OLDEST' ? -diff : diff;
+      });
 
-      document.getElementById('galleryResultCount').textContent = `${list.length} Kolase Ditampilkan`;
+      document.getElementById('galleryResultCount').textContent = `${filtered.length} Kolase Ditampilkan`;
       const grid = document.getElementById('collageGalleryGrid');
       const empty = document.getElementById('galleryEmptyState');
 
-      if (!list.length) {
+      if (!filtered.length) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
         return;
       }
-      empty.classList.add('hidden');
 
-      grid.innerHTML = list.map((rec) => {
-        const photos = getCardPhotos(rec);
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((rec) => {
+        const photos = getCardDisplayPhotos(rec);
         const isDelivered = rec.status === 'Delivered';
+        const gain = Number(((rec.postScore || 0) - (rec.preScore || 0)).toFixed(1));
         return `
-          <article class="rounded-3xl bg-white/95 border-2 border-sky-200 hover:border-orange-400 shadow-md overflow-hidden flex flex-col justify-between">
+          <article class="rounded-3xl bg-white/95 border-2 border-sky-200 hover:border-orange-400 shadow-md transition-all overflow-hidden flex flex-col justify-between">
             <div class="p-4 sm:p-5 bg-gradient-to-r from-emerald-50 via-white to-sky-50 border-b border-slate-100">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isDelivered ? 'bg-emerald-500 text-white' : 'bg-orange-500 text-white'}">${escapeHtml(rec.status)}</span>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">${escapeHtml(rec.modules)}</span>
-                    <span class="text-[11px] font-bold text-slate-500">${escapeHtml(rec.timestamp || '')}</span>
+                    <span class="text-[11px] font-bold text-slate-500">${escapeHtml(rec.timestamp)}</span>
                   </div>
                   <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">${escapeHtml(rec.topic)}</h3>
                   <p class="text-xs font-bold text-emerald-700">${escapeHtml(rec.store)}</p>
                 </div>
                 <span class="text-[11px] font-extrabold text-orange-700 bg-orange-100 border border-orange-300 px-2.5 py-1 rounded-xl shrink-0">
-                  ${escapeHtml(String(rec.hours))} Jam
+                  ${escapeHtml(String(rec.hours))} Jam (${escapeHtml(String(rec.session))}s)
                 </span>
               </div>
             </div>
 
             <div class="p-4 sm:p-5 space-y-3">
               <div class="rounded-2xl border-2 border-orange-400 bg-orange-50/50 p-2.5 space-y-2">
+                <div class="flex items-center justify-between px-1 text-[11px] font-extrabold">
+                  <span class="text-orange-900">KOLASE 3 BUKTI (TRAINING + PRE + POST)</span>
+                  <span class="text-emerald-700">Pre ${rec.preScore} → Post ${rec.postScore} (${gain >= 0 ? '+' + gain : gain})</span>
+                </div>
                 <div class="rounded-xl overflow-hidden border border-emerald-300 bg-white">
-                  <div class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] font-extrabold flex justify-between">
-                    <span>1. DOKUMENTASI KEGIATAN PELATIHAN</span>
-                    <span>${escapeHtml(rec.trainingType)}</span>
-                  </div>
-                  <img src="${photos.trainingImg}" alt="Dokumentasi Kegiatan Pelatihan" class="w-full h-44 object-cover" />
+                  <div class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] font-extrabold">1. DOKUMENTASI KEGIATAN PELATIHAN</div>
+                  <img src="${photos.trainingImg}" alt="Dokumentasi Pelatihan" class="w-full h-44 object-cover" />
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <div class="rounded-xl overflow-hidden border border-sky-300 bg-white">
-                    <div class="px-2 py-1 bg-sky-600 text-white text-[10px] font-extrabold flex justify-between">
-                      <span>2. PRE-TEST</span>
-                      <span>Avg: ${escapeHtml(String(rec.preScore))}</span>
-                    </div>
+                    <div class="px-2 py-1 bg-sky-600 text-white text-[10px] font-extrabold">2. BUKTI PRE-TEST (${rec.preScore})</div>
                     <img src="${photos.preImg}" alt="Bukti Pre-Test" class="w-full h-32 object-cover" />
                   </div>
                   <div class="rounded-xl overflow-hidden border border-orange-300 bg-white">
-                    <div class="px-2 py-1 bg-orange-500 text-white text-[10px] font-extrabold flex justify-between">
-                      <span>3. POST-TEST</span>
-                      <span>Avg: ${escapeHtml(String(rec.postScore))}</span>
-                    </div>
+                    <div class="px-2 py-1 bg-orange-500 text-white text-[10px] font-extrabold">3. BUKTI POST-TEST (${rec.postScore})</div>
                     <img src="${photos.postImg}" alt="Bukti Post-Test" class="w-full h-32 object-cover" />
                   </div>
                 </div>
               </div>
 
-              <div class="text-xs text-slate-700">
-                <strong>Trainer:</strong> ${escapeHtml(rec.trainerName)} • <strong>Peserta (${escapeHtml(String(rec.totalStaffTrained))}/${escapeHtml(String(rec.totalEmployee))}):</strong> ${escapeHtml((rec.participants || []).join(', ') || '-')}
+              <div class="rounded-xl bg-sky-50/80 border border-sky-200 p-2.5 text-xs">
+                <span class="font-extrabold text-sky-900">Trainer:</span> ${escapeHtml(rec.trainerName)} •
+                <span class="font-extrabold text-sky-900">Peserta (${rec.totalStaffTrained}/${rec.totalEmployee}):</span>
+                <span>${escapeHtml((rec.participants || []).join(', ') || '-')}</span>
               </div>
               ${rec.comment ? `<p class="text-xs text-slate-600 bg-orange-50/70 border-l-4 border-orange-500 px-3 py-2 rounded-r-xl">“${escapeHtml(rec.comment)}”</p>` : ''}
             </div>
 
             <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button type="button" data-lightbox-id="${escapeHtml(rec.id)}" class="btn-open-lightbox px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-xs font-extrabold transition cursor-pointer">
+              <button type="button" data-open-lightbox="${escapeHtml(rec.id)}" class="btn-open-lightbox px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-xs font-extrabold cursor-pointer">
                 🔍 Perbesar Kolase
               </button>
-              <button type="button" data-download-id="${escapeHtml(rec.id)}" class="btn-download-collage px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+              <button type="button" data-download-png="${escapeHtml(rec.id)}" class="btn-download-png px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs font-extrabold cursor-pointer">
                 ⬇ Simpan PNG
               </button>
             </div>
@@ -2126,43 +2296,42 @@
       }).join('');
     }
 
-    function openLightbox(id) {
-      const rec = pnrRecords.find((r) => r.id === id);
+    function openCollageLightbox(recordId) {
+      const rec = pnrRecords.find((r) => r.id === recordId);
       if (!rec) return;
-      const photos = getCardPhotos(rec);
+      const photos = getCardDisplayPhotos(rec);
       document.getElementById('lightboxTitle').textContent = `${rec.topic} — ${rec.store}`;
-      document.getElementById('lightboxSubtitle').textContent = `Trainer: ${rec.trainerName} • Status: ${rec.status} • ${rec.timestamp || ''}`;
+      document.getElementById('lightboxSubtitle').textContent = `Trainer: ${rec.trainerName} • ${rec.timestamp} • Status: ${rec.status}`;
       document.getElementById('lightboxTrainingImg').src = photos.trainingImg;
       document.getElementById('lightboxPreImg').src = photos.preImg;
       document.getElementById('lightboxPostImg').src = photos.postImg;
       document.getElementById('lightboxMeta').innerHTML = `
-        <div><strong>Kategori &amp; Metode:</strong> ${escapeHtml(rec.modules)} • ${escapeHtml(rec.trainingType)} • ${escapeHtml(String(rec.hours))} Jam</div>
-        <div><strong>Skor Pre / Post:</strong> ${escapeHtml(String(rec.preScore))} → ${escapeHtml(String(rec.postScore))}</div>
-        <div><strong>Peserta:</strong> ${escapeHtml((rec.participants || []).join(', ') || '-')}</div>
+        <div><strong>Kategori &amp; Metode:</strong> ${escapeHtml(rec.modules)} (${escapeHtml(rec.topic)}) • ${escapeHtml(rec.trainingType)} • ${rec.session} sesi (${rec.hours} Jam)</div>
+        <div><strong>Peserta (${rec.totalStaffTrained}/${rec.totalEmployee}):</strong> ${escapeHtml((rec.participants || []).join(', ') || '-')}</div>
+        ${rec.comment ? `<div><strong>Catatan:</strong> ${escapeHtml(rec.comment)}</div>` : ''}
       `;
-      document.getElementById('lightboxDownloadBtn').setAttribute('data-download-id', rec.id);
+      document.getElementById('lightboxDownloadBtn').onclick = () => downloadCollageAsPng(rec.id);
       document.getElementById('collageLightboxModal').classList.remove('hidden');
     }
 
-    function downloadCollagePng(id) {
-      const rec = pnrRecords.find((r) => r.id === id);
+    function downloadCollageAsPng(recordId) {
+      const rec = pnrRecords.find((r) => r.id === recordId);
       if (!rec) return;
-      const photos = getCardPhotos(rec);
+      const photos = getCardDisplayPhotos(rec);
       const canvas = document.createElement('canvas');
       canvas.width = 1400;
       canvas.height = 860;
       const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#f0fdf4';
+      ctx.fillStyle = '#ecfdf5';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(32, 28, 1336, 100);
+      ctx.fillRect(30, 24, 1340, 100);
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 26px Inter, Arial, sans-serif';
-      ctx.fillText(`${rec.topic} — ${rec.store}`, 56, 70);
+      ctx.font = '800 24px Inter, Arial, sans-serif';
+      ctx.fillText(`Plan And Result • ${rec.store}`, 56, 66);
       ctx.fillStyle = '#fdba74';
-      ctx.font = '700 17px Inter, Arial, sans-serif';
-      ctx.fillText(`Trainer: ${rec.trainerName} | Status: ${rec.status} | Durasi: ${rec.hours} Jam`, 56, 104);
+      ctx.font = '700 16px Inter, Arial, sans-serif';
+      ctx.fillText(`Trainer: ${rec.trainerName} | ${rec.topic} | Status: ${rec.status} | ${rec.hours} Jam`, 56, 100);
 
       const loadImg = (src) => new Promise((resolve) => {
         const img = new Image();
@@ -2172,239 +2341,376 @@
         img.src = src;
       });
 
-      Promise.all([loadImg(photos.trainingImg), loadImg(photos.preImg), loadImg(photos.postImg)]).then(([a, b, c]) => {
-        if (a) ctx.drawImage(a, 32, 150, 660, 660);
-        if (b) ctx.drawImage(b, 712, 150, 656, 320);
-        if (c) ctx.drawImage(c, 712, 490, 656, 320);
+      Promise.all([loadImg(photos.trainingImg), loadImg(photos.preImg), loadImg(photos.postImg)]).then(([i1, i2, i3]) => {
+        if (i1) ctx.drawImage(i1, 30, 146, 680, 680);
+        if (i2) ctx.drawImage(i2, 730, 146, 640, 330);
+        if (i3) ctx.drawImage(i3, 730, 496, 640, 330);
         try {
-          const link = document.createElement('a');
-          link.download = `${rec.id}_Kolase.png`;
-          link.href = canvas.toDataURL('image/png');
-          link.click();
+          const a = document.createElement('a');
+          a.download = `${rec.id}_PlanAndResult_Kolase.png`;
+          a.href = canvas.toDataURL('image/png');
+          a.click();
         } catch (err) {
-          showBanner('info', 'Export PNG Terbatas', 'Gunakan Perbesar Kolase untuk melihat gambar secara penuh.');
+          showBanner('info', 'Info Export Gambar', 'Gunakan tampilan Perbesar Kolase untuk menyimpan gambar dari Google Drive.');
         }
       });
     }
 
-    // Summary & Export
+    // =========================================================================
+    // SUMMARY & EXPORT DASHBOARD + EXCEL MATRIX / PPT / CSV / PRINT
+    // =========================================================================
     function populateSummaryFilters() {
-      const mSel = document.getElementById('summaryFilterMonth');
-      const rSel = document.getElementById('summaryFilterRegion');
-      const sSel = document.getElementById('summaryFilterStore');
+      const currentMonth = getCurrentCalendarMonthLabel();
+      const monthSel = document.getElementById('summaryFilterMonth');
+      const prevMonth = monthSel.value;
+      const monthsSet = new Set([currentMonth, ...pnrRecords.map(extractMonthLabelFromRecord)]);
+      monthSel.innerHTML = `<option value="ALL">Semua Periode</option>` +
+        Array.from(monthsSet).map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      monthSel.value = (prevMonth && Array.from(monthsSet).includes(prevMonth)) || prevMonth === 'ALL' ? prevMonth : currentMonth;
 
-      const curM = mSel.value || 'ALL';
-      const curR = rSel.value || 'ALL';
-      const curS = sSel.value || 'ALL';
+      const quarterSel = document.getElementById('summaryQuarterSelect');
+      if (quarterSel && !quarterSel.dataset.initialized) {
+        quarterSel.value = getCurrentQuarterKey();
+        quarterSel.dataset.initialized = '1';
+      }
 
-      const months = new Set(['Desember 2026']);
-      const regions = new Set(masterEmployees.map((e) => e.region).filter(Boolean));
-      const stores = new Set(masterEmployees.map((e) => e.store).filter(Boolean));
-      pnrRecords.forEach((r) => {
-        months.add(extractMonthKey(r.timestamp));
-        if (r.store) stores.add(r.store);
-      });
+      const regionSel = document.getElementById('summaryFilterRegion');
+      const prevRegion = regionSel.value || 'ALL';
+      const regions = Array.from(new Set(masterEmployees.map((e) => e.region).filter(Boolean))).sort();
+      regionSel.innerHTML = `<option value="ALL">Semua Wilayah (${regions.length})</option>` +
+        regions.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+      if (Array.from(regionSel.options).some((o) => o.value === prevRegion)) regionSel.value = prevRegion;
 
-      mSel.innerHTML = '<option value="ALL">Semua Periode</option>' + [...months].map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-      rSel.innerHTML = '<option value="ALL">Semua Wilayah</option>' + [...regions].sort().map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-      sSel.innerHTML = '<option value="ALL">Semua Toko</option>' + [...stores].sort().map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-
-      if ([...mSel.options].some((o) => o.value === curM)) mSel.value = curM;
-      if ([...rSel.options].some((o) => o.value === curR)) rSel.value = curR;
-      if ([...sSel.options].some((o) => o.value === curS)) sSel.value = curS;
+      const storeSel = document.getElementById('summaryFilterStore');
+      const prevStore = storeSel.value || 'ALL';
+      const stores = Array.from(new Set([
+        ...masterEmployees.map((e) => e.store).filter(Boolean),
+        ...pnrRecords.map((r) => r.store).filter(Boolean)
+      ])).sort();
+      storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
+        stores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (Array.from(storeSel.options).some((o) => o.value === prevStore)) storeSel.value = prevStore;
     }
 
-    function getFilteredSummaryData() {
-      const mVal = document.getElementById('summaryFilterMonth').value;
-      const rVal = document.getElementById('summaryFilterRegion').value;
-      const sVal = document.getElementById('summaryFilterStore').value;
+    function getFilteredSummaryRecords() {
+      const monthVal = document.getElementById('summaryFilterMonth').value;
+      const regionVal = document.getElementById('summaryFilterRegion').value;
+      const storeVal = document.getElementById('summaryFilterStore').value;
       const modVal = document.getElementById('summaryFilterModule').value;
 
-      const storeRegionMap = {};
+      const storeToRegion = new Map();
       masterEmployees.forEach((e) => {
-        if (e.store && e.region) storeRegionMap[e.store] = e.region;
+        if (e.store && e.region) storeToRegion.set(e.store.toLowerCase(), e.region);
       });
 
-      const records = pnrRecords.filter((rec) => {
-        if (mVal !== 'ALL' && extractMonthKey(rec.timestamp) !== mVal) return false;
-        if (rVal !== 'ALL' && (storeRegionMap[rec.store] || '') !== rVal) return false;
-        if (sVal !== 'ALL' && rec.store !== sVal) return false;
+      return pnrRecords.filter((rec) => {
+        if (monthVal !== 'ALL' && extractMonthLabelFromRecord(rec) !== monthVal) return false;
+        if (regionVal !== 'ALL' && (storeToRegion.get(rec.store.toLowerCase()) || '') !== regionVal) return false;
+        if (storeVal !== 'ALL' && rec.store !== storeVal) return false;
         if (modVal !== 'ALL' && rec.modules !== modVal) return false;
         return true;
       });
-
-      const masterStores = masterEmployees
-        .filter((e) => rVal === 'ALL' || e.region === rVal)
-        .filter((e) => sVal === 'ALL' || e.store === sVal);
-      const uniqueMasterStores = new Set(masterStores.map((e) => e.store).filter(Boolean));
-
-      return { records, uniqueMasterStores };
     }
 
     function renderSummaryDashboard() {
-      const { records, uniqueMasterStores } = getFilteredSummaryData();
+      const records = getFilteredSummaryRecords();
+      const delivered = records.filter((r) => r.status === 'Delivered');
+      const planned = records.filter((r) => r.status === 'Planning');
 
-      const deliveredCount = records.filter((r) => r.status === 'Delivered').length;
-      const planningCount = records.filter((r) => r.status === 'Planning').length;
-      const completionRate = records.length > 0 ? Math.round((deliveredCount / records.length) * 100) : 0;
+      const totalSessionsCount = records.length;
+      const completionPct = totalSessionsCount > 0 ? Math.round((delivered.length / totalSessionsCount) * 100) : 0;
+      document.getElementById('kpiCompletionRate').textContent = `${completionPct}%`;
+      document.getElementById('kpiCompletionSub').textContent = `${delivered.length} Delivered / ${planned.length} Plan`;
 
-      const totalTrained = records.reduce((acc, r) => acc + (Number(r.totalStaffTrained) || 0), 0);
-      const totalEmp = records.reduce((acc, r) => acc + (Number(r.totalEmployee) || 0), 0);
-      const coverageRate = totalEmp > 0 ? Math.min(100, Math.round((totalTrained / totalEmp) * 100)) : 0;
+      const storeHeadcountMap = new Map();
+      masterEmployees.forEach((e) => {
+        if (!e.store) return;
+        storeHeadcountMap.set(e.store, (storeHeadcountMap.get(e.store) || 0) + 1);
+      });
+      const totalMasterStaff = Array.from(storeHeadcountMap.values()).reduce((a, b) => a + b, 0);
+      const totalStaffTrained = delivered.reduce((a, r) => a + (Number(r.totalStaffTrained) || 0), 0);
+      const coveragePct = totalMasterStaff > 0 ? Math.min(100, Math.round((totalStaffTrained / totalMasterStaff) * 100)) : 0;
+      document.getElementById('kpiStaffCoverage').textContent = `${coveragePct}%`;
+      document.getElementById('kpiStaffCoverageSub').textContent = `${totalStaffTrained} / ${totalMasterStaff} Karyawan`;
 
-      const totalHours = records.reduce((acc, r) => acc + (Number(r.hours) || 0), 0);
-
-      const scored = records.filter((r) => r.modules === 'Mandatory' && r.status === 'Delivered');
-      const avgPre = scored.length ? (scored.reduce((a, b) => a + (Number(b.preScore) || 0), 0) / scored.length).toFixed(1) : '0.0';
-      const avgPost = scored.length ? (scored.reduce((a, b) => a + (Number(b.postScore) || 0), 0) / scored.length).toFixed(1) : '0.0';
-      const gain = (parseFloat(avgPost) - parseFloat(avgPre)).toFixed(1);
-
-      const activeStores = new Set(records.map((r) => r.store).filter(Boolean));
-
-      document.getElementById('kpiCompletionRate').textContent = `${completionRate}%`;
-      document.getElementById('kpiCompletionSub').textContent = `${deliveredCount} Delivered / ${planningCount} Planning`;
-      document.getElementById('kpiStaffCoverage').textContent = `${coverageRate}%`;
-      document.getElementById('kpiStaffCoverageSub').textContent = `${totalTrained} / ${totalEmp} Karyawan`;
+      const totalHours = Number(records.reduce((a, r) => a + (Number(r.hours) || 0), 0).toFixed(1));
       document.getElementById('kpiTotalHours').textContent = `${totalHours} Jam`;
-      document.getElementById('kpiTotalHoursSub').textContent = `${records.length} Sesi Tercatat`;
-      document.getElementById('kpiLearningGain').textContent = `${parseFloat(gain) >= 0 ? '+' : ''}${gain}`;
-      document.getElementById('kpiLearningGainSub').textContent = `Pre ${avgPre} → Post ${avgPost}`;
-      document.getElementById('kpiActiveStores').textContent = `${activeStores.size}`;
-      document.getElementById('kpiActiveStoresSub').textContent = `Dari ${uniqueMasterStores.size || activeStores.size} Toko`;
+      document.getElementById('kpiTotalHoursSub').textContent = `${totalSessionsCount} Sesi Tercatat`;
 
-      // Recap Table per Store + Trainer
-      const grouped = {};
+      const scoredRecs = delivered.filter((r) => Number(r.preScore) > 0 || Number(r.postScore) > 0);
+      const avgPre = scoredRecs.length ? Number((scoredRecs.reduce((a, r) => a + Number(r.preScore || 0), 0) / scoredRecs.length).toFixed(1)) : 0;
+      const avgPost = scoredRecs.length ? Number((scoredRecs.reduce((a, r) => a + Number(r.postScore || 0), 0) / scoredRecs.length).toFixed(1)) : 0;
+      const avgGain = Number((avgPost - avgPre).toFixed(1));
+      document.getElementById('kpiLearningGain').textContent = `${avgGain >= 0 ? '+' + avgGain : avgGain}`;
+      document.getElementById('kpiLearningGainSub').textContent = `Pre ${avgPre} → Post ${avgPost}`;
+
+      const activeStoreSet = new Set(records.map((r) => r.store).filter(Boolean));
+      const totalMasterStores = storeHeadcountMap.size;
+      document.getElementById('kpiActiveStores').textContent = `${activeStoreSet.size}`;
+      document.getElementById('kpiActiveStoresSub').textContent = `Dari ${totalMasterStores} Toko Master`;
+
+      // Store & Trainer Recap Table
+      const recapMap = new Map();
       records.forEach((r) => {
         const key = `${r.store}||${r.trainerName}`;
-        if (!grouped[key]) {
-          grouped[key] = { store: r.store, trainer: r.trainerName, plan: 0, deliv: 0, hours: 0, trained: 0, preSum: 0, postSum: 0, n: 0 };
+        if (!recapMap.has(key)) {
+          recapMap.set(key, {
+            store: r.store,
+            trainerName: r.trainerName,
+            plan: 0,
+            delivered: 0,
+            hours: 0,
+            trained: 0,
+            preSum: 0,
+            postSum: 0,
+            scoreCount: 0
+          });
         }
-        if (r.status === 'Planning') grouped[key].plan += 1;
-        else grouped[key].deliv += 1;
-        grouped[key].hours += Number(r.hours) || 0;
-        grouped[key].trained += Number(r.totalStaffTrained) || 0;
-        grouped[key].preSum += Number(r.preScore) || 0;
-        grouped[key].postSum += Number(r.postScore) || 0;
-        grouped[key].n += 1;
+        const entry = recapMap.get(key);
+        if (r.status === 'Delivered') entry.delivered += 1;
+        else entry.plan += 1;
+        entry.hours = Number((entry.hours + (Number(r.hours) || 0)).toFixed(1));
+        entry.trained += Number(r.totalStaffTrained) || 0;
+        if (Number(r.preScore) > 0 || Number(r.postScore) > 0) {
+          entry.preSum += Number(r.preScore) || 0;
+          entry.postSum += Number(r.postScore) || 0;
+          entry.scoreCount += 1;
+        }
       });
 
       const tbody = document.getElementById('summaryStoreRecapBody');
-      const rows = Object.values(grouped);
-      tbody.innerHTML = rows.length
-        ? rows.map((g) => `
+      const rows = Array.from(recapMap.values());
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map((row) => {
+          const pAvg = row.scoreCount ? Math.round(row.preSum / row.scoreCount) : '-';
+          const poAvg = row.scoreCount ? Math.round(row.postSum / row.scoreCount) : '-';
+          return `
             <tr class="hover:bg-sky-50/50">
-              <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(g.store)}</td>
-              <td class="py-2.5 px-3 text-slate-700">${escapeHtml(g.trainer)}</td>
-              <td class="py-2.5 px-3 font-bold">${g.plan} Plan / ${g.deliv} Delivered</td>
-              <td class="py-2.5 px-3 font-extrabold text-orange-700">${g.hours} Jam</td>
-              <td class="py-2.5 px-3 font-bold text-emerald-700">${g.trained}</td>
-              <td class="py-2.5 px-3 text-slate-700">${(g.preSum / g.n).toFixed(1)} → ${(g.postSum / g.n).toFixed(1)}</td>
+              <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(row.store)}</td>
+              <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(row.trainerName)}</td>
+              <td class="py-2.5 px-3 font-bold"><span class="text-orange-600">${row.plan} Plan</span> / <span class="text-emerald-700">${row.delivered} Deliv</span></td>
+              <td class="py-2.5 px-3 font-extrabold text-sky-800">${row.hours} Jam</td>
+              <td class="py-2.5 px-3 font-bold text-slate-800">${row.trained}</td>
+              <td class="py-2.5 px-3 font-extrabold text-emerald-700">${pAvg} → ${poAvg}</td>
             </tr>
-          `).join('')
-        : `<tr><td colspan="6" class="py-4 text-center text-slate-500">Belum ada data pada filter ini.</td></tr>`;
+          `;
+        }).join('');
+      }
 
-      // Audit lists
-      const pending = records.filter((r) => r.status === 'Planning');
-      document.getElementById('auditPendingPlanningList').innerHTML = pending.length
-        ? pending.map((p) => `<div class="p-2 rounded-xl bg-orange-50 border border-orange-200"><strong>${escapeHtml(p.store)}</strong> — ${escapeHtml(p.topic)} (${escapeHtml(p.trainerName)})</div>`).join('')
-        : '<p class="text-slate-500">Tidak ada Planning yang menunggu pelaporan Delivered.</p>';
+      // Training Manager Audit Lists
+      const pendingListEl = document.getElementById('auditPendingPlanningList');
+      pendingListEl.innerHTML = planned.length
+        ? planned.map((p) => `<div class="p-2 rounded-xl bg-orange-50 border border-orange-200 font-semibold">${escapeHtml(p.store)} • ${escapeHtml(p.topic)} (${escapeHtml(p.trainerName)})</div>`).join('')
+        : `<p class="text-slate-500 italic">Semua sesi pada periode ini sudah berstatus Delivered.</p>`;
 
-      const zeroStores = [...uniqueMasterStores].filter((st) => !activeStores.has(st));
-      document.getElementById('auditZeroActivityList').innerHTML = zeroStores.length
-        ? zeroStores.map((st) => `<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 font-semibold">${escapeHtml(st)}</div>`).join('')
-        : '<p class="text-emerald-700 font-semibold">Seluruh toko pada cakupan filter sudah memiliki aktivitas.</p>';
+      const zeroStores = Array.from(storeHeadcountMap.keys()).filter((s) => !activeStoreSet.has(s));
+      const zeroListEl = document.getElementById('auditZeroActivityList');
+      zeroListEl.innerHTML = zeroStores.length
+        ? zeroStores.map((s) => `<div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 font-semibold">${escapeHtml(s)}</div>`).join('')
+        : `<p class="text-slate-500 italic">Seluruh toko terdaftar telah memiliki aktivitas.</p>`;
     }
 
-    // Export PPTX-compatible presentation & CSV recap
-    function exportSummaryToPptx() {
-      const { records } = getFilteredSummaryData();
+    // Export Excel Matrix Recap (.xls) matching the quarterly Apple Mandatory Training Recap layout
+    function exportSummaryExcelMatrix() {
+      const quarterKey = document.getElementById('summaryQuarterSelect').value || 'Q4';
+      const monthIndices = QUARTER_MONTH_MAP[quarterKey] || [9, 10, 11];
+      const storeVal = document.getElementById('summaryFilterStore').value;
+      const regionVal = document.getElementById('summaryFilterRegion').value;
+
+      const storeToRegion = new Map();
+      masterEmployees.forEach((e) => {
+        if (e.store && e.region) storeToRegion.set(e.store.toLowerCase(), e.region);
+      });
+
+      const scopedRecords = pnrRecords.filter((rec) => {
+        if (regionVal !== 'ALL' && (storeToRegion.get(rec.store.toLowerCase()) || '') !== regionVal) return false;
+        if (storeVal !== 'ALL' && rec.store !== storeVal) return false;
+        return true;
+      });
+
+      const titleScope = storeVal !== 'ALL'
+        ? storeVal
+        : (regionVal !== 'ALL' ? `Region ${regionVal}` : 'All Stores');
+
+      const mandatoryRows = MATRIX_MANDATORY_TOPICS.map((item) => ({ ...item }));
+      const extraMandatory = Array.from(new Set(
+        scopedRecords
+          .filter((r) => r.modules === 'Mandatory' && r.topic)
+          .map((r) => r.topic)
+          .filter((t) => !mandatoryRows.some((m) => m.topic.toLowerCase() === t.toLowerCase()))
+      ));
+      extraMandatory.forEach((t) => mandatoryRows.push({ topic: t, defaultType: 'In-Store' }));
+
+      function buildMatrixRowHtml(rowNum, topicName, defaultType, categoryFilter) {
+        const matchingRecs = scopedRecords.filter(
+          (r) => r.modules === categoryFilter && String(r.topic || '').trim().toLowerCase() === topicName.toLowerCase()
+        );
+        let displayType = defaultType;
+        if (matchingRecs.length > 0 && matchingRecs[0].trainingType) {
+          displayType = matchingRecs[0].trainingType === 'In-Store Coaching' ? 'In-Store' : matchingRecs[0].trainingType;
+        }
+
+        const monthCells = monthIndices.map((mIdx) => {
+          const mRecs = matchingRecs.filter((r) => extractMonthIndexFromRecord(r) === mIdx);
+          const sessSum = Number(mRecs.reduce((a, r) => a + (Number(r.session) || 0), 0).toFixed(2));
+          const staffSum = mRecs.reduce((a, r) => a + (Number(r.totalStaffTrained) || 0), 0);
+          return `
+            <td style="border:1px solid #64748b;text-align:center;padding:4px 6px;">${sessSum > 0 ? sessSum : ''}</td>
+            <td style="border:1px solid #64748b;text-align:center;padding:4px 6px;">${staffSum > 0 ? staffSum : ''}</td>
+          `;
+        }).join('');
+
+        return `
+          <tr>
+            <td style="border:1px solid #64748b;background:#d1d5db;font-weight:bold;text-align:center;padding:4px 6px;">${rowNum}</td>
+            <td style="border:1px solid #64748b;text-align:left;padding:4px 8px;">${escapeHtml(topicName)}</td>
+            <td style="border:1px solid #64748b;text-align:left;padding:4px 8px;">${escapeHtml(displayType)}</td>
+            ${monthCells}
+          </tr>
+        `;
+      }
+
+      const topMonthHeaders = monthIndices.map((mIdx) => `
+        <th colspan="2" style="border:1px solid #475569;background:#a3a3a3;color:#0f172a;font-weight:bold;text-align:center;padding:6px;">
+          ${ENGLISH_MONTHS[mIdx]}
+        </th>
+      `).join('');
+
+      const subMonthHeaders = monthIndices.map(() => `
+        <th style="border:1px solid #475569;background:#a3a3a3;color:#0f172a;font-weight:bold;text-align:center;padding:5px 8px;width:95px;">Total Session</th>
+        <th style="border:1px solid #475569;background:#a3a3a3;color:#0f172a;font-weight:bold;text-align:center;padding:5px 8px;width:115px;">Total Staff Trained</th>
+      `).join('');
+
+      const mandatoryBodyHtml = mandatoryRows
+        .map((item, idx) => buildMatrixRowHtml(idx + 1, item.topic, item.defaultType, 'Mandatory'))
+        .join('');
+
+      const otherBodyHtml = MATRIX_OTHER_TOPICS
+        .map((item, idx) => buildMatrixRowHtml(idx + 1, item.topic, item.defaultType, 'Other'))
+        .join('');
+
+      const excelHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <style>
+            table { border-collapse: collapse; font-family: Arial, Calibri, sans-serif; font-size: 11pt; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <tr>
+              <td colspan="9" style="text-align:center;font-size:13pt;font-weight:bold;padding:8px;">
+                Apple Mandatory Training Recap ${escapeHtml(titleScope)}
+              </td>
+            </tr>
+            <tr>
+              <th rowspan="2" style="border:1px solid #475569;background:#a3a3a3;font-weight:bold;text-align:center;padding:6px;width:45px;">No.</th>
+              <th rowspan="2" style="border:1px solid #475569;background:#a3a3a3;font-weight:bold;text-align:center;padding:6px;width:300px;">Modules</th>
+              <th rowspan="2" style="border:1px solid #475569;background:#a3a3a3;font-weight:bold;text-align:center;padding:6px;width:130px;">Type of Training</th>
+              ${topMonthHeaders}
+            </tr>
+            <tr>
+              ${subMonthHeaders}
+            </tr>
+            ${mandatoryBodyHtml}
+            <tr>
+              <td style="border:1px solid #64748b;background:#d1d5db;font-weight:bold;text-align:center;padding:4px;">${mandatoryRows.length + 1}</td>
+              <td style="border:1px solid #64748b;text-align:right;padding:4px 8px;">0</td>
+              <td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #64748b;background:#d1d5db;height:20px;"></td>
+              <td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #64748b;background:#d1d5db;"></td>
+              <td style="border:1px solid #64748b;font-weight:bold;padding:5px 8px;">Other Topic</td>
+              <td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
+            </tr>
+            ${otherBodyHtml}
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob([excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const filename = `Apple_Mandatory_Training_Recap_${titleScope.replace(/[^a-zA-Z0-9]+/g, '_')}_${quarterKey}.xls`;
+      triggerBlobDownload(blob, filename);
+      showBanner('success', 'Export Excel Matrix Recap Berhasil', `File <strong>${escapeHtml(filename)}</strong> untuk kuartal <strong>${quarterKey}</strong> telah diunduh.`);
+    }
+
+    function exportSummaryPptPresentation() {
+      const records = getFilteredSummaryRecords();
+      const periodLabel = document.getElementById('summaryFilterMonth').value || 'Semua Periode';
       const delivered = records.filter((r) => r.status === 'Delivered').length;
-      const totalHours = records.reduce((a, b) => a + (Number(b.hours) || 0), 0);
-      const totalTrained = records.reduce((a, b) => a + (Number(b.totalStaffTrained) || 0), 0);
+      const planned = records.filter((r) => r.status === 'Planning').length;
+      const totalHours = Number(records.reduce((a, r) => a + (Number(r.hours) || 0), 0).toFixed(1));
+      const totalTrained = records.reduce((a, r) => a + (Number(r.totalStaffTrained) || 0), 0);
 
-      // Generate standalone HTML slide deck (.html / .ppt presentation view) that opens cleanly in browser or presentation tools
-      const htmlSlides = `<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8" />
-<title>Presentasi Plan And Result</title>
-<style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: #0f172a; }
-  .slide { width: 1120px; min-height: 620px; margin: 28px auto; background: linear-gradient(135deg, #ecfdf5, #e0f2fe); border-radius: 24px; padding: 44px; box-sizing: border-box; page-break-after: always; }
-  h1 { margin: 0 0 8px; font-size: 36px; color: #065f46; }
-  h2 { margin: 0 0 18px; font-size: 26px; color: #0369a1; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
-  .card { background: #fff; border: 2px solid #f97316; border-radius: 16px; padding: 22px; }
-  .num { font-size: 32px; font-weight: 800; color: #ea580c; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
-  th, td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
-  th { background: #0284c7; color: #fff; }
-</style>
-</head>
-<body>
-  <div class="slide">
-    <p style="font-weight:700;color:#ea580c;margin:0 0 8px;">EXECUTIVE PRESENTATION • PLAN AND RESULT</p>
-    <h1>Ringkasan Perencanaan &amp; Hasil Pelatihan Ritel</h1>
-    <p style="color:#334155;font-size:18px;">Laporan Kinerja Pelatihan Toko, Durasi Jam, dan Ketercapaian Peserta</p>
-    <div class="grid">
-      <div class="card"><div>Total Sesi Tercatat</div><div class="num">${records.length} Sesi</div><div>${delivered} Delivered</div></div>
-      <div class="card"><div>Total Durasi Pelatihan</div><div class="num">${totalHours} Jam</div><div>Rumus: Sesi × 3</div></div>
-      <div class="card"><div>Total Peserta Terlatih</div><div class="num">${totalTrained} Staff</div><div>Akumulasi Terfilter</div></div>
-    </div>
-  </div>
-  <div class="slide">
-    <h2>Rekap Sesi Pelatihan Per Toko</h2>
-    <table>
-      <thead><tr><th>Lokasi Pelatihan (Store)</th><th>Trainer</th><th>Modul / Topik</th><th>Status</th><th>Jam</th></tr></thead>
-      <tbody>
-        ${records.slice(0, 12).map((r) => `<tr><td>${escapeHtml(r.store)}</td><td>${escapeHtml(r.trainerName)}</td><td>${escapeHtml(r.topic)}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(String(r.hours))}</td></tr>`).join('')}
-      </tbody>
-    </table>
-  </div>
-</body>
-</html>`;
+      const pptHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:p="urn:schemas-microsoft-com:office:powerpoint" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="utf-8"><title>Presentasi Plan And Result - ${escapeHtml(periodLabel)}</title></head>
+        <body style="font-family:Calibri,Arial,sans-serif;color:#0f172a;padding:24px;">
+          <div style="background:#059669;color:#ffffff;padding:28px;border-radius:12px;margin-bottom:24px;">
+            <h1 style="margin:0;font-size:28px;">PLAN AND RESULT — EXECUTIVE TRAINING REPORT</h1>
+            <p style="margin:8px 0 0;font-size:16px;">Periode: ${escapeHtml(periodLabel)} | Total Sesi: ${records.length} | Delivered: ${delivered} | Planning: ${planned}</p>
+          </div>
+          <table border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:24px;">
+            <tr style="background:#e0f2fe;">
+              <th>Total Sesi</th><th>Delivered</th><th>Planning</th><th>Total Durasi (Jam)</th><th>Total Peserta Terlatih</th>
+            </tr>
+            <tr style="text-align:center;font-weight:bold;font-size:18px;">
+              <td>${records.length}</td><td>${delivered}</td><td>${planned}</td><td>${totalHours} Jam</td><td>${totalTrained}</td>
+            </tr>
+          </table>
+          <h2 style="font-size:20px;color:#0369a1;">Detail Pelaksanaan Per Toko &amp; Trainer</h2>
+          <table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:13px;">
+            <tr style="background:#fff7ed;">
+              <th>Lokasi Pelatihan (Store)</th><th>Nama Trainer</th><th>Kategori</th><th>Topik</th><th>Metode</th><th>Jam</th><th>Status</th><th>Pre → Post</th>
+            </tr>
+            ${records.map((r) => `
+              <tr>
+                <td>${escapeHtml(r.store)}</td>
+                <td>${escapeHtml(r.trainerName)}</td>
+                <td>${escapeHtml(r.modules)}</td>
+                <td>${escapeHtml(r.topic)}</td>
+                <td>${escapeHtml(r.trainingType)}</td>
+                <td>${r.hours}</td>
+                <td>${escapeHtml(r.status)}</td>
+                <td>${r.preScore} → ${r.postScore}</td>
+              </tr>
+            `).join('')}
+          </table>
+        </body>
+        </html>
+      `;
 
-      const blob = new Blob([htmlSlides], { type: 'application/vnd.ms-powerpoint' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Presentasi_Plan_And_Result.ppt';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showBanner('success', 'Export PPT Berhasil', 'File Presentasi_Plan_And_Result.ppt siap dibuka dan dipresentasikan.');
+      const blob = new Blob([pptHtml], { type: 'application/vnd.ms-powerpoint;charset=utf-8' });
+      const filename = `PlanAndResult_Presentasi_${periodLabel.replace(/\s+/g, '_')}.ppt`;
+      triggerBlobDownload(blob, filename);
+      showBanner('success', 'Export PPT Presentasi Berhasil', `Deck presentasi <strong>${escapeHtml(filename)}</strong> telah diunduh dan siap dibuka di PowerPoint.`);
     }
 
-    function exportSummaryToCsv() {
-      const { records } = getFilteredSummaryData();
-      const headers = [
-        'Timestamp', 'Location of training', 'Trainer Name', 'Participants name',
-        'Total Employee', 'Total Staff Trained', 'Modules', 'Mandatory', 'Other',
-        'Type of Training', 'Total Session', 'Hours', 'Status', 'Any Comment',
-        'Pre-Session quiz score (AVERAGE)', 'Post-Session quiz score (AVERAGE)'
-      ];
-      const csvLines = [
-        headers.join(','),
-        ...records.map((r) => [
-          r.timestamp, r.store, r.trainerName, (r.participants || []).join('; '),
-          r.totalEmployee, r.totalStaffTrained, r.modules, r.mandatory, r.other,
-          r.trainingType, r.session, r.hours, r.status, r.comment, r.preScore, r.postScore
-        ].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
-      ];
-      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Rekap_Plan_And_Result.csv';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showBanner('success', 'Export CSV Berhasil', 'File Rekap_Plan_And_Result.csv telah diunduh.');
-    }
-
-    function showBanner(type, title, htmlBody) {
+    function showBanner(type, title, htmlMessage) {
       const banner = document.getElementById('statusBanner');
       const icon = document.getElementById('statusBannerIcon');
-      banner.className = 'rounded-2xl p-4 border-2 shadow-md transition-all block no-print';
+      document.getElementById('statusBannerTitle').textContent = title;
+      document.getElementById('statusBannerMessage').innerHTML = htmlMessage;
 
+      banner.className = 'rounded-2xl p-4 border-2 shadow-md transition-all block';
       if (type === 'success') {
         banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
         icon.className = 'w-7 h-7 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
@@ -2418,31 +2724,20 @@
         icon.className = 'w-7 h-7 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
         icon.textContent = 'i';
       }
-
-      document.getElementById('statusBannerTitle').textContent = title;
-      document.getElementById('statusBannerMessage').innerHTML = htmlBody;
     }
 
-    function hideBanner() {
-      document.getElementById('statusBanner').classList.add('hidden');
-    }
-
+    // Bind all events cleanly
     function bindAllEvents() {
-      // Navigation buttons (Desktop & Mobile)
+      // Top & bottom navigation buttons
       document.querySelectorAll('.nav-view-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const v = btn.getAttribute('data-view');
-          if (v) switchView(v);
-        });
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
       });
 
       // Unified Sync button
       const syncBtn = document.getElementById('btnSyncNowUnified');
-      if (syncBtn) {
-        syncBtn.addEventListener('click', () => syncWithGasBackend('manual'));
-      }
+      if (syncBtn) syncBtn.addEventListener('click', () => syncWithGasBackend('manual'));
 
-      // T&C modal open/close
+      // Syarat & Ketentuan modal open/close
       const openTnc = () => document.getElementById('tncModal').classList.remove('hidden');
       const closeTnc = () => document.getElementById('tncModal').classList.add('hidden');
       document.getElementById('btnOpenTncHeader').addEventListener('click', openTnc);
@@ -2455,39 +2750,36 @@
       });
 
       // Banner close
-      document.getElementById('btnCloseBanner').addEventListener('click', hideBanner);
+      document.getElementById('btnCloseBanner').addEventListener('click', () => {
+        document.getElementById('statusBanner').classList.add('hidden');
+      });
 
       // Email auto-suggest
-      const emailInp = document.getElementById('trainerEmailInput');
-      emailInp.addEventListener('input', handleEmailInput);
-      emailInp.addEventListener('focus', handleEmailInput);
-      document.getElementById('btnToggleEmailList').addEventListener('click', (ev) => {
-        ev.stopPropagation();
+      const emailInput = document.getElementById('trainerEmailInput');
+      emailInput.addEventListener('input', () => { handleEmailInput(); refreshNeonHighlights(); });
+      emailInput.addEventListener('focus', handleEmailInput);
+      document.getElementById('btnToggleEmailList').addEventListener('click', () => {
         const dd = document.getElementById('emailSuggestDropdown');
         if (dd.classList.contains('hidden')) handleEmailInput();
         else dd.classList.add('hidden');
       });
-
-      document.addEventListener('click', (ev) => {
-        const item = ev.target.closest('.email-suggest-item');
-        if (item) {
-          applySelectedEmployee(
-            item.getAttribute('data-select-email') || '',
-            item.getAttribute('data-select-nama') || '',
-            item.getAttribute('data-select-store') || ''
-          );
-          return;
-        }
+      document.getElementById('emailSuggestDropdown').addEventListener('click', (e) => {
+        const item = e.target.closest('.email-suggest-item');
+        if (!item) return;
+        applySelectedEmployee(
+          item.getAttribute('data-select-email'),
+          item.getAttribute('data-select-nama'),
+          item.getAttribute('data-select-store')
+        );
+      });
+      document.addEventListener('click', (e) => {
         const dd = document.getElementById('emailSuggestDropdown');
-        if (dd && !dd.contains(ev.target) && ev.target !== emailInp && ev.target.id !== 'btnToggleEmailList') {
+        if (!e.target.closest('#trainerEmailInput') && !e.target.closest('#btnToggleEmailList') && !dd.contains(e.target)) {
           dd.classList.add('hidden');
         }
       });
 
-      // Participants checklist & custom add
-      document.getElementById('participantsGrid').addEventListener('change', (ev) => {
-        if (ev.target.classList.contains('participant-checkbox')) syncCheckedParticipants();
-      });
+      // Participants checklist & custom participant
       document.getElementById('btnSelectAllParticipants').addEventListener('click', () => {
         document.querySelectorAll('.participant-checkbox').forEach((cb) => { cb.checked = true; });
         syncCheckedParticipants();
@@ -2496,90 +2788,86 @@
         document.querySelectorAll('.participant-checkbox').forEach((cb) => { cb.checked = false; });
         syncCheckedParticipants();
       });
-      document.getElementById('btnAddCustomParticipant').addEventListener('click', addCustomParticipant);
-      document.getElementById('customParticipantInput').addEventListener('keydown', (ev) => {
-        if (ev.key === 'Enter') {
-          ev.preventDefault();
-          addCustomParticipant();
-        }
+      document.getElementById('participantsGrid').addEventListener('change', (e) => {
+        if (e.target.classList.contains('participant-checkbox')) syncCheckedParticipants();
       });
-      document.getElementById('participantSearchFilter').addEventListener('input', (ev) => {
-        const q = (ev.target.value || '').trim().toLowerCase();
+      document.getElementById('participantSearchFilter').addEventListener('input', (e) => {
+        const q = (e.target.value || '').trim().toLowerCase();
         document.querySelectorAll('.participant-item-card').forEach((card) => {
           card.classList.toggle('hidden', Boolean(q && !(card.dataset.searchText || '').includes(q)));
         });
       });
+      document.getElementById('btnAddCustomParticipant').addEventListener('click', addCustomParticipant);
+      document.getElementById('customParticipantInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); addCustomParticipant(); }
+      });
 
-      // Modules, Topic, Session, Status, Scores, Comment
+      // Module, topic, session, status, scores & comment
       document.getElementById('modulesSelect').addEventListener('change', handleModuleChange);
       document.getElementById('topicSelect').addEventListener('change', handleTopicChange);
       document.getElementById('totalSessionSelect').addEventListener('change', calculateHoursFormula);
       document.getElementById('statusSelect').addEventListener('change', handleStatusChange);
 
-      ['pre', 'post'].forEach((which) => {
-        const sel = document.getElementById(which === 'pre' ? 'preScoreSelect' : 'postScoreSelect');
-        const cus = document.getElementById(which === 'pre' ? 'preScoreCustomInput' : 'postScoreCustomInput');
-        sel.addEventListener('change', () => {
-          cus.classList.toggle('hidden', sel.value !== 'custom');
-          if (sel.value === 'custom') cus.focus();
+      ['preScoreSelect', 'postScoreSelect'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => {
+          const which = id.startsWith('pre') ? 'pre' : 'post';
+          const cus = document.getElementById(which === 'pre' ? 'preScoreCustomInput' : 'postScoreCustomInput');
+          const isCus = document.getElementById(id).value === 'custom';
+          cus.classList.toggle('hidden', !isCus);
+          if (isCus) cus.focus();
           updateScoreGainPreview();
+          refreshNeonHighlights();
         });
-        cus.addEventListener('input', updateScoreGainPreview);
+      });
+      ['preScoreCustomInput', 'postScoreCustomInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateScoreGainPreview);
+      });
+      ['totalEmployeeManual', 'totalStaffTrainedManual', 'anyCommentInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => refreshNeonHighlights());
       });
 
-      ['totalEmployeeManual', 'totalStaffTrainedManual', 'anyCommentInput', 'customTopicInput', 'tncAgreeCheckbox'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.addEventListener('input', () => refreshNeonHighlights());
-          el.addEventListener('change', () => refreshNeonHighlights());
-        }
-      });
-
-      // 3 Upload slots
+      // Upload triggers & drag/drop
       document.querySelectorAll('[data-trigger-file]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const inp = document.getElementById(btn.getAttribute('data-trigger-file'));
-          if (inp) inp.click();
+          const target = document.getElementById(btn.getAttribute('data-trigger-file'));
+          if (target) target.click();
         });
       });
       document.querySelectorAll('[data-clear-kind]').forEach((btn) => {
         btn.addEventListener('click', () => clearUploadedPhoto(btn.getAttribute('data-clear-kind')));
       });
       [
-        { inputId: 'trainingPhotoInput', zoneId: 'trainingPhotoDropzone', kind: 'training' },
-        { inputId: 'prePhotoInput', zoneId: 'prePhotoDropzone', kind: 'pre' },
-        { inputId: 'postPhotoInput', zoneId: 'postPhotoDropzone', kind: 'post' }
-      ].forEach(({ inputId, zoneId, kind }) => {
-        const inp = document.getElementById(inputId);
-        const zone = document.getElementById(zoneId);
-        inp.addEventListener('change', (ev) => {
-          if (ev.target.files && ev.target.files[0]) handlePhotoSelected(ev.target.files[0], kind);
+        ['trainingPhotoInput', 'training'],
+        ['prePhotoInput', 'pre'],
+        ['postPhotoInput', 'post']
+      ].forEach(([inpId, kind]) => {
+        document.getElementById(inpId).addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) handlePhotoSelected(e.target.files[0], kind);
         });
-        zone.addEventListener('dragover', (ev) => {
-          ev.preventDefault();
-          zone.classList.add('drag-active');
-        });
+      });
+      document.querySelectorAll('.pnr-upload-zone').forEach((zone) => {
+        const kind = zone.getAttribute('data-kind');
+        zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-active'); });
         zone.addEventListener('dragleave', () => zone.classList.remove('drag-active'));
-        zone.addEventListener('drop', (ev) => {
-          ev.preventDefault();
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
           zone.classList.remove('drag-active');
-          if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
-            handlePhotoSelected(ev.dataTransfer.files[0], kind);
-          }
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handlePhotoSelected(file, kind);
         });
       });
 
-      // Form Submit & Reset
+      // Form submit & reset
       document.getElementById('pnrSubmitForm').addEventListener('submit', handleFormSubmit);
       document.getElementById('btnResetForm').addEventListener('click', () => resetFormState(true));
 
-      // Gallery Filters & Lightbox
+      // Gallery filters & delegated card actions
       ['galleryFilterMonth', 'galleryFilterModuleTopic', 'galleryFilterStore', 'gallerySortOrder', 'galleryFilterStatus'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderCollageGallery);
       });
       document.getElementById('gallerySearchInput').addEventListener('input', renderCollageGallery);
       document.getElementById('btnResetGalleryFilters').addEventListener('click', () => {
-        document.getElementById('galleryFilterMonth').value = 'ALL';
+        document.getElementById('galleryFilterMonth').value = getCurrentCalendarMonthLabel();
         document.getElementById('galleryFilterModuleTopic').value = 'ALL';
         document.getElementById('galleryFilterStore').value = 'ALL';
         document.getElementById('gallerySortOrder').value = 'NEWEST';
@@ -2587,52 +2875,46 @@
         document.getElementById('gallerySearchInput').value = '';
         renderCollageGallery();
       });
-
-      document.getElementById('collageGalleryGrid').addEventListener('click', (ev) => {
-        const lbBtn = ev.target.closest('.btn-open-lightbox');
-        if (lbBtn) {
-          openLightbox(lbBtn.getAttribute('data-lightbox-id'));
-          return;
-        }
-        const dlBtn = ev.target.closest('.btn-download-collage');
-        if (dlBtn) {
-          downloadCollagePng(dlBtn.getAttribute('data-download-id'));
-        }
+      document.getElementById('collageGalleryGrid').addEventListener('click', (e) => {
+        const lbBtn = e.target.closest('.btn-open-lightbox');
+        if (lbBtn) { openCollageLightbox(lbBtn.getAttribute('data-open-lightbox')); return; }
+        const dlBtn = e.target.closest('.btn-download-png');
+        if (dlBtn) { downloadCollageAsPng(dlBtn.getAttribute('data-download-png')); }
       });
-
       document.getElementById('btnCloseLightbox').addEventListener('click', () => {
         document.getElementById('collageLightboxModal').classList.add('hidden');
       });
-      document.getElementById('lightboxDownloadBtn').addEventListener('click', function () {
-        const id = this.getAttribute('data-download-id');
-        if (id) downloadCollagePng(id);
-      });
 
-      // Summary Filters & Exports
+      // Summary filters & exports
       ['summaryFilterMonth', 'summaryFilterRegion', 'summaryFilterStore', 'summaryFilterModule'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderSummaryDashboard);
       });
-      document.getElementById('btnExportPptx').addEventListener('click', exportSummaryToPptx);
-      document.getElementById('btnExportCsvSummary').addEventListener('click', exportSummaryToCsv);
-      document.getElementById('btnPrintSummaryPdf').addEventListener('click', () => window.print());
+      const exportDropdown = document.getElementById('summaryExportDropdown');
+      if (exportDropdown) {
+        exportDropdown.addEventListener('change', (e) => {
+          const action = e.target.value;
+          e.target.value = '';
+          if (action === 'excel_matrix') exportSummaryExcelMatrix();
+          else if (action === 'ppt') exportSummaryPptPresentation();
+          else if (action === 'pdf') window.print();
+        });
+      }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
       masterEmployees = loadCachedEmployees();
       pnrRecords = loadCachedRecords();
+
       bindAllEvents();
       calculateHoursFormula();
-      handleStatusChange();
       updateScoreGainPreview();
+      handleStatusChange();
       refreshAllDynamicViews();
       refreshNeonHighlights();
-      syncWithGasBackend('init');
 
-      setInterval(() => {
-        if (isSyncActive) return;
-        countdownRemaining -= 1;
-        if (countdownRemaining <= 0) syncWithGasBackend('auto');
-      }, 1000);
+      // Sync runs only on page load/reload or manual Sync button click
+      syncWithGasBackend('init');
     });
   </script>
 </body>
