@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan And Result — Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Vibrant Fresh Green & Sky Blue Gradient Background */
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.24), transparent 36%),
+        radial-gradient(circle at 90% 8%, rgba(14, 165, 233, 0.26), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(34, 197, 94, 0.16), transparent 45%),
+        linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 52%, #f0fdf4 100%);
+      min-height: 100vh;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Crisp Orange Borders & Accents on All Form Fields */
+    .pnr-orange-field {
+      background-color: #fff7ed;
+      border: 2px solid #f97316;
+      border-radius: 0.75rem;
+      color: #0f172a;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pnr-orange-field:hover:not(:disabled) {
+      background-color: #ffedd5;
+      border-color: #ea580c;
+    }
+
+    .pnr-orange-field:focus,
+    .pnr-orange-field:focus-within {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #ea580c;
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
+    }
+
+    .pnr-autofill-box {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 2px solid #fb923c;
+      border-radius: 0.9rem;
+    }
+
+    .pnr-checklist-box {
+      background-color: #fff7ed;
+      border: 2px solid #f97316;
+      border-radius: 0.9rem;
+    }
+
+    .pnr-upload-zone {
+      background-color: #fff7ed;
+      border: 2px dashed #f97316;
+      border-radius: 0.95rem;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pnr-upload-zone:hover,
+    .pnr-upload-zone.drag-active {
+      background-color: #ffedd5;
+      border-color: #ea580c;
+      transform: translateY(-1px);
+    }
+
+    .power-gauge-fill {
+      background: linear-gradient(90deg, #10b981 0%, #0ea5e9 55%, #f97316 100%);
+      transition: width 0.25s ease;
+    }
+
+    /* Guarantee clickable buttons & interactive controls never get blocked */
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    label[for] {
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="pb-32 md:pb-12">
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-emerald-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Title & Subtitle -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-display font-extrabold text-lg sm:text-xl bg-gradient-to-r from-emerald-700 via-sky-700 to-orange-600 bg-clip-text text-transparent">
+              Plan And Result
+            </span>
+            <span class="px-2.5 py-0.5 text-[11px] font-extrabold rounded-full bg-orange-500 text-white">
+              PNR 2027
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 font-medium truncate">
+            Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel — Project PNR 2027
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation & Action Buttons -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <nav aria-label="Navigasi Utama Desktop" class="hidden md:flex items-center bg-sky-100/90 p-1 rounded-2xl border border-sky-200">
+          <button
+            id="desktopNavSubmit"
+            type="button"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            Formulir Plan &amp; Result
+          </button>
+          <button
+            id="desktopNavGallery"
+            type="button"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition text-slate-700 hover:bg-white/80 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Galeri Dokumentasi &amp; Evaluasi
+            <span id="desktopGalleryCount" class="px-2 py-0.5 text-xs rounded-full bg-orange-500 text-white font-extrabold">0</span>
+          </button>
+        </nav>
+
+        <button
+          id="btnOpenTncHeader"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-emerald-50 text-emerald-800 border-2 border-emerald-400 transition cursor-pointer">
+          Syarat &amp; Ketentuan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-6">
+
+    <!-- Non-Blocking Status Banner (Never uses alert()) -->
+    <div id="statusBanner" class="hidden rounded-2xl p-4 border-2 shadow-md transition-all">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div id="statusBannerIcon" class="w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-white shrink-0 mt-0.5">!</div>
+          <div>
+            <p id="statusBannerTitle" class="font-bold text-sm"></p>
+            <p id="statusBannerMessage" class="text-xs mt-0.5"></p>
+          </div>
+        </div>
+        <button id="btnCloseBanner" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/70 hover:bg-white cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MENU 1: FORMULIR PLAN & RESULT                                        -->
+    <!-- ===================================================================== -->
+    <section id="viewSubmit" class="space-y-6">
+      <form id="pnrSubmitForm" class="space-y-6" novalidate>
+        <!-- STEP 1: SEED REGISTERED EMAIL AUTO-SUGGEST & AUTO-FILL -->
+        <div class="rounded-3xl bg-white/95 border-2 border-sky-200 shadow-md p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">1</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Identitas Trainer &amp; Lokasi Pelatihan</h2>
+                <p class="text-xs text-slate-500">Auto-suggest SEED Registered Email dari Master Karyawan (13 Kolom)</p>
+              </div>
+            </div>
+            <span id="autoFillBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">
+              ✓ Auto-Filled Aktif
+            </span>
+          </div>
+
+          <div class="relative">
+            <label for="trainerEmailInput" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+              SEED Registered Email (Auto-Suggest) <span class="text-orange-600">*</span>
+            </label>
+            <div class="relative">
+              <input
+                id="trainerEmailInput"
+                type="text"
+                autocomplete="off"
+                placeholder="Ketik email SEED, nama karyawan, atau nama store..."
+                class="w-full pnr-orange-field px-4 py-3 pr-28 text-sm font-semibold placeholder:text-orange-400"
+                required
+              />
+              <button
+                id="btnToggleEmailList"
+                type="button"
+                class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition cursor-pointer">
+                Daftar Email
+              </button>
+            </div>
+
+            <div
+              id="emailSuggestDropdown"
+              class="hidden absolute z-20 left-0 right-0 mt-1.5 rounded-2xl bg-white border-2 border-orange-500 shadow-2xl max-h-72 overflow-y-auto divide-y divide-orange-100">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="pnr-autofill-box p-4">
+              <div class="flex items-center justify-between mb-1">
+                <label for="locationStoreInput" class="text-xs font-extrabold uppercase tracking-wide text-orange-900">
+                  Location of training <span class="text-red-600">*</span>
+                </label>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500 text-white">STORE</span>
+              </div>
+              <input
+                id="locationStoreInput"
+                list="storeDatalistOptions"
+                type="text"
+                placeholder="Otomatis terisi / pilih toko kunjungan..."
+                class="w-full bg-white border-2 border-orange-400 focus:border-orange-600 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none"
+                required
+              />
+              <datalist id="storeDatalistOptions"></datalist>
+              <p class="text-[10px] text-orange-900/80 mt-1">Dapat diubah bila trainer melakukan kunjungan ke store lain.</p>
+            </div>
+
+            <div class="pnr-autofill-box p-4">
+              <div class="flex items-center justify-between mb-1">
+                <label for="trainerNameInput" class="text-xs font-extrabold uppercase tracking-wide text-orange-900">
+                  Trainer Name <span class="text-red-600">*</span>
+                </label>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-500 text-white">AUTO</span>
+              </div>
+              <input
+                id="trainerNameInput"
+                type="text"
+                placeholder="Otomatis terisi nama dari Master Karyawan"
+                class="w-full bg-white border-2 border-orange-400 focus:border-orange-600 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none"
+                required
+              />
+              <p class="text-[10px] text-orange-900/80 mt-1">Otomatis dari kolom Nama (dapat disesuaikan).</p>
+            </div>
+
+            <div class="pnr-autofill-box p-4">
+              <div class="flex items-center justify-between mb-1">
+                <label for="rosterTotalEmployeeRef" class="text-xs font-extrabold uppercase tracking-wide text-orange-900">
+                  Referensi Headcount Store
+                </label>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">ROSTER</span>
+              </div>
+              <input
+                id="rosterTotalEmployeeRef"
+                type="text"
+                readonly
+                placeholder="0 Karyawan Terdaftar"
+                class="w-full bg-white/95 border border-orange-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none"
+              />
+              <p class="text-[10px] text-orange-900/80 mt-1">Jumlah karyawan terdaftar di store terpilih.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: PARTICIPANTS CHECKLIST & HEADCOUNT -->
+        <div class="rounded-3xl bg-white/95 border-2 border-emerald-200 shadow-md p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">2</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Participants name (Checklist) &amp; Jumlah Peserta</h2>
+                <p class="text-xs text-slate-500">Hanya nama yang dicentang yang tercatat pada kolom <em>Participants name</em></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnSelectAllParticipants" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold transition cursor-pointer">
+                Pilih Semua
+              </button>
+              <button id="btnClearAllParticipants" type="button" class="px-3 py-1.5 rounded-xl bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-bold transition cursor-pointer">
+                Bersihkan
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label for="participantSearchFilter" class="text-xs sm:text-sm font-extrabold text-slate-800">
+                Daftar Karyawan Store (Centang Peserta)
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="participantSearchFilter"
+                  type="text"
+                  placeholder="Cari nama/posisi..."
+                  class="bg-white border-2 border-orange-300 focus:border-orange-500 rounded-xl px-3 py-1 text-xs font-semibold focus:outline-none"
+                />
+                <span id="checkedCountPill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-orange-500 text-white shrink-0">
+                  0 Terpilih
+                </span>
+              </div>
+            </div>
+
+            <div id="participantsChecklistBox" class="pnr-checklist-box p-4 min-h-[120px]">
+              <div id="participantsEmptyState" class="text-center py-6 text-xs sm:text-sm text-orange-800/80 font-medium">
+                Pilih SEED Registered Email atau isi Location of training untuk memunculkan checklist karyawan store.
+              </div>
+              <div id="participantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+              <div class="mt-4 pt-3 border-t border-orange-300/80 flex flex-col sm:flex-row gap-2">
+                <input
+                  id="customParticipantInput"
+                  type="text"
+                  placeholder="Tambah nama peserta eksternal / perbantuan store lain..."
+                  class="flex-1 bg-white border-2 border-orange-400 focus:border-orange-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium focus:outline-none"
+                />
+                <button
+                  id="btnAddCustomParticipant"
+                  type="button"
+                  class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-xs transition shrink-0 cursor-pointer">
+                  + Tambah Nama
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-2.5 text-xs text-slate-600 bg-sky-50 border border-sky-200 rounded-xl px-3.5 py-2.5">
+              <span class="font-extrabold text-sky-800">Participants name terekam:</span>
+              <span id="recordedParticipantsPreview" class="font-semibold text-slate-800 ml-1 italic">Belum ada peserta yang dicentang</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="totalEmployeeManual" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Total Employee <span class="text-orange-600">*</span>
+              </label>
+              <input
+                id="totalEmployeeManual"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Contoh: 18"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="totalStaffTrainedManual" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Total Staff Trained <span class="text-orange-600">*</span>
+              </label>
+              <input
+                id="totalStaffTrainedManual"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Contoh: 12"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: MODULES, TOPIC, TYPE OF TRAINING, SESSION & HOURS -->
+        <div class="rounded-3xl bg-white/95 border-2 border-sky-200 shadow-md p-5 sm:p-6 space-y-5">
+          <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">3</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Modules, Topik Materi, Metode &amp; Durasi (Hours)</h2>
+              <p class="text-xs text-slate-500">Rumus otomatis: <code class="font-bold text-orange-700">Hours = Total Session × 3</code></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label for="modulesSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Modules <span class="text-orange-600">*</span>
+              </label>
+              <select
+                id="modulesSelect"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold cursor-pointer"
+                required>
+                <option value="" disabled selected>-- Pilih Modules --</option>
+                <option value="Mandatory">Mandatory</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="topicSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                <span id="topicLabelText">Topik Materi (Pilih Modules Dulu)</span> <span class="text-orange-600">*</span>
+              </label>
+              <select
+                id="topicSelect"
+                disabled
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold disabled:opacity-60 cursor-pointer"
+                required>
+                <option value="" selected>Pilih Modules terlebih dahulu...</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="trainingTypeSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Type of Training <span class="text-orange-600">*</span>
+              </label>
+              <select
+                id="trainingTypeSelect"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold cursor-pointer"
+                required>
+                <option value="Classroom">Classroom</option>
+                <option value="VILT">VILT</option>
+                <option value="In-Store Coaching" selected>In-Store Coaching</option>
+                <option value="Online">Online</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="customTopicWrapper" class="hidden">
+            <label for="customTopicInput" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+              Nama Topik Manual / Custom <span class="text-orange-600">*</span>
+            </label>
+            <input
+              id="customTopicInput"
+              type="text"
+              placeholder="Ketik judul topik training secara manual..."
+              class="w-full pnr-orange-field px-4 py-3 text-sm font-semibold"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <div>
+              <label for="totalSessionSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Total Session <span class="text-orange-600">*</span>
+              </label>
+              <select
+                id="totalSessionSelect"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold cursor-pointer"
+                required>
+                <option value="0.5">0.5 — ≤ 1,5 Jam</option>
+                <option value="1" selected>1 — 3 Jam</option>
+                <option value="1.5">1.5 — 4,5 Jam</option>
+                <option value="2">2 — 6 Jam</option>
+                <option value="2.5">2.5 — 7,5 Jam</option>
+                <option value="3">3 — 9 Jam</option>
+              </select>
+            </div>
+
+            <div class="pnr-autofill-box p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wide text-orange-900">
+                  Hours (Rumus: Session × 3)
+                </div>
+                <p id="hoursFormulaBreakdown" class="text-xs font-semibold text-slate-700 mt-0.5">
+                  1 sesi × 3 = <span class="font-extrabold text-orange-700">3 Jam</span>
+                </p>
+              </div>
+              <div class="text-right">
+                <input
+                  id="hoursCalculatedInput"
+                  type="number"
+                  step="0.5"
+                  readonly
+                  value="3"
+                  class="w-24 text-center bg-white border-2 border-orange-500 rounded-xl px-2 py-1.5 text-lg font-extrabold text-orange-700"
+                />
+                <span class="block text-[10px] font-bold text-orange-800 mt-0.5">HOURS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: STATUS (PLANNING / DELIVERED), PRE & POST SCORES, COMMENT & 3 EVIDENCE UPLOADS -->
+        <div class="rounded-3xl bg-white/95 border-2 border-emerald-200 shadow-md p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">4</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Status, Skor Pre &amp; Post, Komentar &amp; 3 Upload Bukti</h2>
+                <p class="text-xs text-slate-500"><strong>Planning</strong>: rencana bulan berjalan • <strong>Delivered</strong>: laporan realisasi setelah sesi</p>
+              </div>
+            </div>
+            <span id="workflowModeBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              Delivered: Laporan Realisasi
+            </span>
+          </div>
+
+          <div id="workflowContextBox" class="rounded-2xl bg-sky-50 border border-sky-200 px-4 py-3 text-xs text-sky-950 font-semibold">
+            <strong>Delivered (Laporan Setelah Pelaksanaan):</strong> Catat realisasi pelatihan, skor rata-rata Pre-Session &amp; Post-Session, komentar evaluasi, serta unggah 3 foto bukti (Evidence Training, Evidence Pre, Evidence Post).
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="statusSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Status <span class="text-orange-600">*</span>
+              </label>
+              <select
+                id="statusSelect"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold cursor-pointer"
+                required>
+                <option value="Planning">Planning (Rencana Bulan Berjalan)</option>
+                <option value="Delivered" selected>Delivered (Laporan Setelah Sesi)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="preScoreSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Pre-Session quiz score (AVERAGE)
+              </label>
+              <select
+                id="preScoreSelect"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold cursor-pointer">
+                <option value="">-- Pilih Nilai Pre --</option>
+                <option value="0">0</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="50" selected>50</option>
+                <option value="60">60</option>
+                <option value="70">70</option>
+                <option value="75">75</option>
+                <option value="80">80</option>
+                <option value="85">85</option>
+                <option value="90">90</option>
+                <option value="95">95</option>
+                <option value="100">100</option>
+                <option value="custom">Input Angka Custom / Desimal...</option>
+              </select>
+              <input
+                id="preScoreCustomInput"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                placeholder="Ketik rata-rata Pre (0-100)..."
+                class="hidden mt-2 w-full pnr-orange-field px-3.5 py-2 text-xs sm:text-sm font-bold"
+              />
+            </div>
+
+            <div>
+              <label for="postScoreSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                Post-Session quiz score (AVERAGE)
+              </label>
+              <select
+                id="postScoreSelect"
+                class="w-full pnr-orange-field px-4 py-3 text-sm font-bold cursor-pointer">
+                <option value="">-- Pilih Nilai Post --</option>
+                <option value="0">0</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="50">50</option>
+                <option value="60">60</option>
+                <option value="70">70</option>
+                <option value="75">75</option>
+                <option value="80">80</option>
+                <option value="85" selected>85</option>
+                <option value="90">90</option>
+                <option value="95">95</option>
+                <option value="100">100</option>
+                <option value="custom">Input Angka Custom / Desimal...</option>
+              </select>
+              <input
+                id="postScoreCustomInput"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                placeholder="Ketik rata-rata Post (0-100)..."
+                class="hidden mt-2 w-full pnr-orange-field px-3.5 py-2 text-xs sm:text-sm font-bold"
+              />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-slate-700">Ringkasan Evaluasi Pre → Post (AVERAGE):</span>
+            <span id="scoreGainBadge" class="font-extrabold px-3 py-1 rounded-full bg-emerald-500 text-white">
+              Pre: 50 → Post: 85 (+35 Gain)
+            </span>
+          </div>
+
+          <div>
+            <label for="anyCommentInput" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+              Any Comment <span id="commentHelperTag" class="text-xs font-semibold text-sky-700">(Catatan Perencanaan &amp; Evaluasi)</span>
+            </label>
+            <textarea
+              id="anyCommentInput"
+              rows="2"
+              placeholder="Catat rencana sesi bulan berjalan (Planning) atau hasil evaluasi & tindak lanjut sesi (Delivered)..."
+              class="w-full pnr-orange-field px-4 py-3 text-sm font-medium"></textarea>
+          </div>
+
+          <!-- Planning Notice When No Photo Uploads Are Needed -->
+          <div id="planningNoUploadNotice" class="hidden rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 text-xs sm:text-sm text-sky-950">
+            <div class="flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold shrink-0 mt-0.5">PLANNING</span>
+              <div>
+                <p class="font-extrabold">Mode Rencana Bulan Berjalan — Tanpa Upload Bukti Foto</p>
+                <p class="text-xs text-sky-900 mt-0.5">
+                  Status <strong>Planning</strong> tidak memerlukan atau menggunakan upload foto (<em>Evidence Training</em>, <em>Evidence Pre</em>, <em>Evidence Post</em>). Silakan isi catatan rencana pada <strong>Any Comment</strong> bila diperlukan, lalu submit rencana Anda.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Upload Slots: Evidence Training, Evidence Pre, Evidence Post -->
+          <div id="evidenceUploadsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- 1. Evidence Training -->
+            <div>
+              <span class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                1. Evidence Training
+              </span>
+              <div id="trainingPhotoDropzone" class="pnr-upload-zone p-3.5 text-center">
+                <input id="trainingPhotoInput" type="file" accept="image/*" class="hidden" />
+                <div id="trainingPhotoPlaceholder" class="py-3 space-y-1.5">
+                  <div class="w-10 h-10 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <p class="text-xs font-extrabold text-orange-950">Foto Kegiatan Training</p>
+                  <p class="text-[11px] text-orange-800/80">Auto-kompres JPEG • Masuk Kolase</p>
+                  <button
+                    id="btnPickTrainingPhoto"
+                    type="button"
+                    class="mt-1 px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                    Pilih Foto Training
+                  </button>
+                </div>
+                <div id="trainingPhotoPreviewWrap" class="hidden space-y-2">
+                  <img id="trainingPhotoPreviewImg" src="" alt="Preview Evidence Training" class="w-full h-36 object-cover rounded-xl border border-orange-300" />
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="trainingPhotoName" class="text-[11px] font-bold text-orange-900 truncate"></span>
+                    <button id="btnClearTrainingPhoto" type="button" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-bold shrink-0 cursor-pointer">
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Evidence Pre -->
+            <div>
+              <span class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                2. Evidence Pre
+              </span>
+              <div id="prePhotoDropzone" class="pnr-upload-zone p-3.5 text-center">
+                <input id="prePhotoInput" type="file" accept="image/*" class="hidden" />
+                <div id="prePhotoPlaceholder" class="py-3 space-y-1.5">
+                  <div class="w-10 h-10 mx-auto rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <p class="text-xs font-extrabold text-orange-950">Foto Nilai Pre-Test</p>
+                  <p class="text-[11px] text-orange-800/80">Rekap skor Pre-Session</p>
+                  <button
+                    id="btnPickPrePhoto"
+                    type="button"
+                    class="mt-1 px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                    Pilih Foto Pre
+                  </button>
+                </div>
+                <div id="prePhotoPreviewWrap" class="hidden space-y-2">
+                  <img id="prePhotoPreviewImg" src="" alt="Preview Evidence Pre" class="w-full h-36 object-cover rounded-xl border border-orange-300" />
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="prePhotoName" class="text-[11px] font-bold text-orange-900 truncate"></span>
+                    <button id="btnClearPrePhoto" type="button" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-bold shrink-0 cursor-pointer">
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Evidence Post -->
+            <div>
+              <span class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+                3. Evidence Post
+              </span>
+              <div id="postPhotoDropzone" class="pnr-upload-zone p-3.5 text-center">
+                <input id="postPhotoInput" type="file" accept="image/*" class="hidden" />
+                <div id="postPhotoPlaceholder" class="py-3 space-y-1.5">
+                  <div class="w-10 h-10 mx-auto rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                  </div>
+                  <p class="text-xs font-extrabold text-orange-950">Foto Nilai Post-Test</p>
+                  <p class="text-[11px] text-orange-800/80">Rekap skor Post-Session</p>
+                  <button
+                    id="btnPickPostPhoto"
+                    type="button"
+                    class="mt-1 px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                    Pilih Foto Post
+                  </button>
+                </div>
+                <div id="postPhotoPreviewWrap" class="hidden space-y-2">
+                  <img id="postPhotoPreviewImg" src="" alt="Preview Evidence Post" class="w-full h-36 object-cover rounded-xl border border-orange-300" />
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="postPhotoName" class="text-[11px] font-bold text-orange-900 truncate"></span>
+                    <button id="btnClearPostPhoto" type="button" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-bold shrink-0 cursor-pointer">
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms Acceptance & Submit Action -->
+        <div class="rounded-3xl bg-white/95 border-2 border-emerald-300 p-4 sm:p-5 shadow-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          <label for="agreeTncCheckbox" class="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              id="agreeTncCheckbox"
+              type="checkbox"
+              class="mt-1 w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0"
+            />
+            <span class="text-xs sm:text-sm text-slate-700 font-medium">
+              Saya menyatakan data pelatihan, skor rata-rata, dan bukti foto sesuai kondisi aktual serta menyetujui
+              <button id="btnOpenTncInline" type="button" class="underline font-extrabold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                Syarat &amp; Ketentuan Plan And Result
+              </button>.
+            </span>
+          </label>
+
+          <button
+            id="btnSubmitPnr"
+            type="submit"
+            class="w-full lg:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition shrink-0 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            Submit Plan &amp; Result
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MENU 2: GALERI DOKUMENTASI & EVALUASI                                 -->
+    <!-- ===================================================================== -->
+    <section id="viewGallery" class="hidden space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 text-white p-5 sm:p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full mb-2">
+            Menu 2 • Galeri Dokumentasi &amp; Evaluasi (3-Evidence Collage)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Galeri Dokumentasi &amp; Evaluasi
+          </h2>
+          <p class="text-xs sm:text-sm text-sky-50 mt-1">
+            Menyatukan <strong>Evidence Training</strong>, <strong>Evidence Pre</strong>, dan <strong>Evidence Post</strong> dalam satu kartu kolase terpadu per sesi.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap self-start md:self-center">
+          <button
+            id="btnGalleryRefresh"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+            ↻ Refresh GAS
+          </button>
+          <button
+            id="btnGalleryToSubmit"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
+            + Formulir Plan &amp; Result
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div>
+          <label for="galleryFilterStore" class="block text-xs font-extrabold text-slate-700 mb-1">Filter Location of training</label>
+          <select id="galleryFilterStore" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+            <option value="ALL">Semua Store</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="galleryFilterStatus" class="block text-xs font-extrabold text-slate-700 mb-1">Filter Status</label>
+          <select id="galleryFilterStatus" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+            <option value="ALL">Semua Status (Planning &amp; Delivered)</option>
+            <option value="Planning">Planning</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="gallerySearchInput" class="block text-xs font-extrabold text-slate-700 mb-1">Cari Trainer / Materi / Peserta</label>
+          <input
+            id="gallerySearchInput"
+            type="text"
+            placeholder="Ketik kata kunci..."
+            class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-semibold"
+          />
+        </div>
+      </div>
+
+      <div id="collageGalleryGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+      <div id="galleryEmptyState" class="hidden rounded-3xl bg-white/90 border-2 border-dashed border-orange-400 p-10 text-center space-y-2">
+        <p class="text-base font-extrabold text-slate-800">Belum ada kolase yang cocok dengan filter</p>
+        <p class="text-xs sm:text-sm text-slate-500">Silakan submit data baru di Formulir Plan &amp; Result atau ubah filter.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Attribution -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-5 pb-4 border-t border-emerald-200/80 text-center">
+    <p class="text-xs sm:text-sm font-bold text-slate-700">
+      Concept &amp; Curation by Novi Riyanto | Developed in collaboration with Gemini AI
+    </p>
+    <p class="text-[11px] text-slate-500 mt-1">
+      Plan And Result • Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel — Project PNR 2027
+    </p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING BOTTOM DOCK MENU (MOBILE SCREENS: SUBMIT, GALERI, SYNC GAS)  -->
+  <!-- ===================================================================== -->
+  <div class="md:hidden fixed bottom-3 left-3 right-3 z-40">
+    <nav aria-label="Mobile Floating Bottom Dock" class="mx-auto max-w-md rounded-2xl bg-slate-900/95 border-2 border-orange-400 shadow-2xl p-1.5 grid grid-cols-3 gap-1.5">
+      <button
+        id="mobileDockSubmit"
+        type="button"
+        class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-xs font-extrabold transition bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-md cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        <span>Submit</span>
+      </button>
+
+      <button
+        id="mobileDockGallery"
+        type="button"
+        class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-xs font-extrabold transition text-slate-200 hover:bg-white/10 cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>Galeri</span>
+        <span id="mobileGalleryCount" class="px-1.5 py-0.5 text-[10px] rounded-full bg-orange-500 text-white font-extrabold">0</span>
+      </button>
+
+      <button
+        id="mobileDockSync"
+        type="button"
+        class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-xs font-extrabold transition text-orange-300 hover:bg-white/10 cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Sync GAS</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: LIGHTBOX 3-EVIDENCE COLLAGE                                  -->
+  <!-- ===================================================================== -->
+  <div id="collageLightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 p-4 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-3xl border-2 border-orange-500 max-w-5xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700">
+            Kolase 3 Bukti • Plan And Result
+          </span>
+          <h3 id="lightboxTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1"></h3>
+          <p id="lightboxSubtitle" class="text-xs text-slate-600"></p>
+        </div>
+        <button id="btnCloseLightbox" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
+          ✕ Tutup
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/40 p-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-extrabold text-emerald-800">1. Evidence Training</p>
+            <a id="lightboxTrainingLink" href="#" target="_blank" rel="noopener" class="hidden text-[11px] font-bold text-emerald-700 underline">Buka Drive ↗</a>
+          </div>
+          <img id="lightboxTrainingImg" src="" alt="Evidence Training" class="w-full h-60 object-contain rounded-xl bg-white" />
+        </div>
+
+        <div class="rounded-2xl border-2 border-sky-400 bg-sky-50/40 p-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-extrabold text-sky-800">2. Evidence Pre</p>
+            <a id="lightboxPreLink" href="#" target="_blank" rel="noopener" class="hidden text-[11px] font-bold text-sky-700 underline">Buka Drive ↗</a>
+          </div>
+          <img id="lightboxPreImg" src="" alt="Evidence Pre" class="w-full h-60 object-contain rounded-xl bg-white" />
+        </div>
+
+        <div class="rounded-2xl border-2 border-orange-400 bg-orange-50/40 p-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-extrabold text-orange-800">3. Evidence Post</p>
+            <a id="lightboxPostLink" href="#" target="_blank" rel="noopener" class="hidden text-[11px] font-bold text-orange-700 underline">Buka Drive ↗</a>
+          </div>
+          <img id="lightboxPostImg" src="" alt="Evidence Post" class="w-full h-60 object-contain rounded-xl bg-white" />
+        </div>
+      </div>
+
+      <div id="lightboxMeta" class="rounded-2xl bg-orange-50 border border-orange-300 p-3.5 text-xs text-slate-700 space-y-1"></div>
+
+      <div class="flex flex-wrap justify-end gap-2.5 pt-1">
+        <button id="lightboxDownloadBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
+          ⬇ Download Kolase PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TERMS & CONDITIONS (SYARAT & KETENTUAN)                      -->
+  <!-- ===================================================================== -->
+  <div id="tncModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 p-4 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-3xl border-2 border-emerald-500 max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+            Plan And Result • Project PNR 2027
+          </span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Syarat &amp; Ketentuan (Terms &amp; Conditions)</h3>
+        </div>
+        <button id="btnCloseTncModal" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
+          ✕ Tutup
+        </button>
+      </div>
+
+      <div class="max-h-[60vh] overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+          <h4 class="font-extrabold text-emerald-900 mb-1">1. Alur Perencanaan (Planning) &amp; Laporan (Delivered)</h4>
+          <p>Status <strong>Planning</strong> digunakan untuk menyusun perencanaan pelatihan selama bulan berjalan, sedangkan status <strong>Delivered</strong> digunakan untuk pelaporan realisasi pelatihan setelah sesi berlangsung beserta nilai rata-rata Pre/Post dan 3 bukti foto.</p>
+        </div>
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5">
+          <h4 class="font-extrabold text-sky-900 mb-1">2. Akurasi Data &amp; Kalkulasi Durasi</h4>
+          <p>Pengguna wajib memverifikasi <strong>SEED Registered Email</strong>, <strong>Location of training</strong>, <strong>Trainer Name</strong>, <strong>Participants name</strong>, serta kalkulasi otomatis <strong>Hours = Total Session × 3</strong> sebelum data dikirim.</p>
+        </div>
+        <div class="rounded-2xl bg-orange-50 border border-orange-200 p-3.5">
+          <h4 class="font-extrabold text-orange-950 mb-1">3. Bukti Foto &amp; Galeri Kolase</h4>
+          <p>Unggahan pada <strong>Evidence Training</strong>, <strong>Evidence Pre</strong>, dan <strong>Evidence Post</strong> harus autentik dan relevan dengan pelaksanaan sesi. Bukti ditampilkan di <strong>Galeri Dokumentasi &amp; Evaluasi</strong> untuk keperluan review internal.</p>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button id="btnAcceptTncModal" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
+          Setujui &amp; Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyEXOBdKIbC-J-9yGMv6oVl176AQaPDgZJBTPdmJy3juDgRsbGEdNLLMBdabW5jg813UQ/exec';
+
+    const STORAGE_KEYS = {
+      RECORDS: 'pnr2027_records_v3',
+      EMPLOYEES: 'pnr2027_master_employees_v3',
+      SCRIPT_URL: 'pnr2027_apps_script_url_v3',
+      TNC_ACCEPTED: 'pnr2027_tnc_accepted_v3'
+    };
+
+    // 13-column Master Karyawan fallback data
+    const FALLBACK_EMPLOYEES = [
+      {
+        no: 1,
+        store: 'M121 Digimap Tunjungan Plaza 3 Surabaya',
+        nama: 'Frandy Wijaya',
+        nik: 'DMG-1021',
+        workExperience: '3 Tahun',
+        email: 'frandy.wijaya@digimap.co.id',
+        positions: 'Store Trainer',
+        rh: 'Budi Santoso',
+        am: 'Rendra Kusuma',
+        typeStore: 'Flagship',
+        trainerHo: 'Novi Riyanto',
+        subRegion: 'Jawa Timur 1',
+        region: 'East'
+      },
+      {
+        no: 2,
+        store: 'M121 Digimap Tunjungan Plaza 3 Surabaya',
+        nama: 'Dimas Pratama',
+        nik: 'DMG-1022',
+        workExperience: '2 Tahun',
+        email: 'dimas.pratama@digimap.co.id',
+        positions: 'Apple Champion',
+        rh: 'Budi Santoso',
+        am: 'Rendra Kusuma',
+        typeStore: 'Flagship',
+        trainerHo: 'Novi Riyanto',
+        subRegion: 'Jawa Timur 1',
+        region: 'East'
+      },
+      {
+        no: 3,
+        store: 'M121 Digimap Tunjungan Plaza 3 Surabaya',
+        nama: 'Ayu Lestari',
+        nik: 'DMG-1023',
+        workExperience: '1.5 Tahun',
+        email: 'ayu.lestari@digimap.co.id',
+        positions: 'Sales Staff',
+        rh: 'Budi Santoso',
+        am: 'Rendra Kusuma',
+        typeStore: 'Flagship',
+        trainerHo: 'Novi Riyanto',
+        subRegion: 'Jawa Timur 1',
+        region: 'East'
+      },
+      {
+        no: 4,
+        store: 'M130 Digimap Sunset Road Bali',
+        nama: 'Yogi Suhendra',
+        nik: 'DMG-2011',
+        workExperience: '4 Tahun',
+        email: 'yogi.suhendra@digimap.co.id',
+        positions: 'Store Leader',
+        rh: 'Budi Santoso',
+        am: 'Made Wirawan',
+        typeStore: 'Standalone',
+        trainerHo: 'Novi Riyanto',
+        subRegion: 'Bali & Nusra',
+        region: 'East'
+      },
+      {
+        no: 5,
+        store: 'M130 Digimap Sunset Road Bali',
+        nama: 'Komang Adi',
+        nik: 'DMG-2012',
+        workExperience: '2 Tahun',
+        email: 'komang.adi@digimap.co.id',
+        positions: 'Sales Staff',
+        rh: 'Budi Santoso',
+        am: 'Made Wirawan',
+        typeStore: 'Standalone',
+        trainerHo: 'Novi Riyanto',
+        subRegion: 'Bali & Nusra',
+        region: 'East'
+      },
+      {
+        no: 6,
+        store: 'M115 Digimap Pakuwon Mall Surabaya',
+        nama: 'Novi Riyanto',
+        nik: 'DMG-0088',
+        workExperience: '6 Tahun',
+        email: 'novi.riyanto@digimap.co.id',
+        positions: 'Trainer HO',
+        rh: 'Budi Santoso',
+        am: 'Rendra Kusuma',
+        typeStore: 'Flagship',
+        trainerHo: 'Novi Riyanto',
+        subRegion: 'Jawa Timur 1',
+        region: 'East'
+      }
+    ];
+
+    const MODULE_TOPICS = {
+      Mandatory: [
+        'Apple Watch dan Airpods Whats new Nov 2026',
+        'iPhone 18 Pro / iPhone Duo Briefing',
+        'Apple Watch Series 12 & Ultra 4 Briefing',
+        'AirPods 5 Product Talk',
+        'Mac mini M6 & Mac Studio Briefing',
+        'AppleCare+ Refreshment & Protection Pitch',
+        'Custom Topic (Ketik Manual)'
+      ],
+      Other: [
+        'Apple Customer Experience',
+        'iPhone Family (New staff)',
+        'iPad Family (New staff)',
+        'iOS & iPadOS (New staff)',
+        'Basic Technology (New staff)',
+        'Mac Family (New staff)',
+        'macOS (New staff)',
+        'Apple Watch & watchOS (New staff)',
+        'Accesories Workshop (New staff)',
+        'Digicares 1 (New staff)',
+        'Digicares 2 (New staff)',
+        'Digicares 3 (New staff)',
+        'Digicares Experience Behavior',
+        'Digicares Energize Brieffing',
+        'DigiX',
+        'Bersama Lebih Hebat',
+        'AirPods Family Workshop',
+        'Master the Experience',
+        'iPhone - What’s New',
+        'iPad - What’s New',
+        'Apple Watch - What’s New',
+        'AirPods - What’s New',
+        'AirTag - What’s New',
+        'MacBook Pro M4',
+        'MacBook Air M4',
+        'Mac Mini M4',
+        'Mac Studio M2',
+        'Studio Display',
+        'NPI Reinforcement - iPhone',
+        'NPI Reinforcement - iPad',
+        'NPI Reinforcement - Mac',
+        'iOS 26 whats new',
+        'iPadOS 26 whats new',
+        'macOS Sequoia whats new',
+        'watchOS 26 whats new',
+        'Selling Skill Roleplay How to Sell Apple Watch',
+        'Selling Skill Roleplay How to Sell iPad',
+        'Selling Skill Roleplay How to Sell iPhone',
+        'Selling Skill Roleplay How to Sell Mac',
+        'Selling Skill Roleplay How to Sell Airpods',
+        'Selling Skill Roleplay How to Sell Accesories',
+        'Selling Skill Roleplay Apple Customer Experience',
+        'Roleplay Open Studio',
+        'Roleplay Try On Airpods',
+        'Roleplay Try On Apple Watch',
+        'Roleplay Try On iPad',
+        'Roleplay Try On iPhone',
+        'Roleplay Try On Mac',
+        'Custom Topic (Ketik Manual)'
+      ]
+    };
+
+    // SVG Sample Generator & Google Drive URL Converter
+    function createSampleSvgDataUrl(title, subtitle, accentColor, bgColor, badgeText) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgColor}"/>
+              <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" rx="28" fill="url(#g)"/>
+          <rect x="24" y="24" width="752" height="452" rx="20" fill="none" stroke="${accentColor}" stroke-width="4" stroke-dasharray="12 8"/>
+          <rect x="56" y="54" width="230" height="38" rx="19" fill="${accentColor}"/>
+          <text x="171" y="79" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">${escapeXml(badgeText)}</text>
+          <text x="56" y="185" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#0f172a">${escapeXml(title)}</text>
+          <text x="56" y="230" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#334155">${escapeXml(subtitle)}</text>
+          <rect x="56" y="275" width="688" height="142" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="80" y="320" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="${accentColor}">Plan And Result • Project PNR 2027</text>
+          <text x="80" y="355" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">• Tersinkronisasi dengan Google Spreadsheet PNR 2027</text>
+          <text x="80" y="388" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">• Kolase 3 Bukti: Evidence Training, Evidence Pre &amp; Evidence Post</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function escapeXml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function resolveEvidenceDisplayUrl(rawUrl, fallbackTitle, fallbackSub, accent, bg, badge) {
+      const url = String(rawUrl || '').trim();
+      if (!url) {
+        return createSampleSvgDataUrl(fallbackTitle, fallbackSub, accent, bg, badge);
+      }
+      if (url.startsWith('data:image/')) {
+        return url;
+      }
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,
+        /[?&]id=([a-zA-Z0-9_-]+)/,
+        /\/d\/([a-zA-Z0-9_-]+)/
+      ];
+      for (const regex of patterns) {
+        const match = url.match(regex);
+        if (match && match[1]) {
+          return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+        }
+      }
+      return url;
+    }
+
+    function isExternalHttpUrl(url) {
+      return /^https?:\/\//i.test(String(url || '').trim());
+    }
+
+    const INITIAL_PNR_RECORDS = [
+      {
+        id: 'PNR-2027-001',
+        timestamp: '14/01/2027 10:30:00',
+        store: 'M121 Digimap Tunjungan Plaza 3 Surabaya',
+        trainerName: 'Frandy Wijaya',
+        participants: ['Frandy Wijaya', 'Dimas Pratama', 'Ayu Lestari'],
+        totalEmployee: 22,
+        totalStaffTrained: 3,
+        modules: 'Mandatory',
+        mandatory: 'Apple Watch dan Airpods Whats new Nov 2026',
+        other: '',
+        topic: 'Apple Watch dan Airpods Whats new Nov 2026',
+        trainingType: 'Classroom',
+        session: 1,
+        hours: 3,
+        status: 'Delivered',
+        comment: 'Seluruh peserta aktif roleplay fitur produk & ekosistem.',
+        preScore: 50,
+        postScore: 90,
+        evidenceTrainingRaw: '',
+        evidencePreRaw: '',
+        evidencePostRaw: ''
+      }
+    ];
+
+    // State
+    let masterEmployees = [];
+    let pnrRecords = [];
+
+    const uploadedEvidences = {
+      training: { base64: '', name: '', mime: 'image/jpeg' },
+      pre: { base64: '', name: '', mime: 'image/jpeg' },
+      post: { base64: '', name: '', mime: 'image/jpeg' }
+    };
+
+    const AUTO_SYNC_SECONDS = 45;
+    let countdownRemaining = AUTO_SYNC_SECONDS;
+    let countdownIntervalId = null;
+
+    function getAppsScriptUrl() {
+      const saved = localStorage.getItem(STORAGE_KEYS.SCRIPT_URL);
+      return (saved && saved.trim()) ? saved.trim() : DEFAULT_GAS_URL;
+    }
+
+    function loadCachedEmployees() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.EMPLOYEES);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.warn('Cache karyawan gagal dibaca:', e);
+      }
+      return [...FALLBACK_EMPLOYEES];
+    }
+
+    function saveCachedEmployees(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Cache karyawan gagal disimpan:', e);
+      }
+    }
+
+    function loadCachedRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.warn('Cache records gagal dibaca:', e);
+      }
+      return [...INITIAL_PNR_RECORDS];
+    }
+
+    function saveCachedRecords(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Cache records gagal disimpan:', e);
+      }
+    }
+
+    function normalizeSheetSubmissionRow(row, idx) {
+      const modulesVal = String(row['Modules'] || row.modules || '').trim();
+      const mandatoryVal = String(row['Mandatory'] || row.mandatory || '').trim();
+      const otherVal = String(row['Other'] || row.other || '').trim();
+      const resolvedTopic = mandatoryVal || otherVal || modulesVal || 'Sesi Pelatihan PNR 2027';
+
+      const typeCol = row['Type of Training (Classroom/VILT/In-Store Coaching/Online)']
+        || row['Type of Training']
+        || row.typeOfTraining
+        || 'In-Store Coaching';
+
+      const rawParticipants = row['Participants name'] || row.participantsName || '';
+      const participantsArr = Array.isArray(rawParticipants)
+        ? rawParticipants
+        : String(rawParticipants).split(',').map((s) => s.trim()).filter(Boolean);
+
+      const sessionNum = parseFloat(row['Total Session'] ?? row.totalSession ?? 1) || 1;
+      const hoursNum = parseFloat(row['Hours'] ?? row.hours ?? (sessionNum * 3)) || (sessionNum * 3);
+
+      return {
+        id: row._rowIndex ? `ROW-${row._rowIndex}` : `PNR-2027-${String(idx + 1).padStart(3, '0')}`,
+        timestamp: String(row['Timestamp'] || row.timestamp || ''),
+        store: String(row['Location of training'] || row.locationOfTraining || 'Store'),
+        trainerName: String(row['Trainer Name'] || row.trainerName || 'Trainer'),
+        participants: participantsArr,
+        totalEmployee: Number(row['Total Employee'] ?? row.totalEmployee ?? 0) || 0,
+        totalStaffTrained: Number(row['Total Staff Trained'] ?? row.totalStaffTrained ?? participantsArr.length) || 0,
+        modules: modulesVal || (mandatoryVal ? 'Mandatory' : 'Other'),
+        mandatory: mandatoryVal,
+        other: otherVal,
+        topic: resolvedTopic,
+        trainingType: String(typeCol),
+        session: sessionNum,
+        hours: hoursNum,
+        status: String(row['Status'] || row.status || 'Delivered'),
+        comment: String(row['Any Comment'] || row.anyComment || ''),
+        preScore: parseFloat(row['Pre-Session quiz score (AVERAGE)'] ?? row.preSessionScore ?? 0) || 0,
+        postScore: parseFloat(row['Post-Session quiz score (AVERAGE)'] ?? row.postSessionScore ?? 0) || 0,
+        evidenceTrainingRaw: String(row['Evidence Training'] || row.evidenceTrainingUrl || ''),
+        evidencePreRaw: String(row['Evidence Pre'] || row.evidencePreUrl || ''),
+        evidencePostRaw: String(row['Evidence Post'] || row.evidencePostUrl || '')
+      };
+    }
+
+    async function syncWithGasBackend() {
+      const scriptUrl = getAppsScriptUrl();
+      try {
+        const separator = scriptUrl.includes('?') ? '&' : '?';
+        const endpoint = `${scriptUrl}${separator}action=init&_ts=${Date.now()}`;
+        const response = await fetch(endpoint, { method: 'GET', redirect: 'follow' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.json();
+        if (!data || data.ok === false) throw new Error((data && data.error) || 'Respons GAS tidak valid');
+
+        if (Array.isArray(data.employees) && data.employees.length > 0) {
+          masterEmployees = data.employees;
+          saveCachedEmployees(masterEmployees);
+        }
+
+        if (Array.isArray(data.submissions)) {
+          pnrRecords = data.submissions.map((row, idx) => normalizeSheetSubmissionRow(row, idx));
+          saveCachedRecords(pnrRecords);
+        }
+      } catch (err) {
+        console.warn('Menggunakan cache lokal saat sinkronisasi latar belakang:', err);
+      }
+
+      populateStoreDatalist();
+      populateGalleryStoreFilter();
+      updateGalleryBadges();
+      countdownRemaining = AUTO_SYNC_SECONDS;
+
+      if (!document.getElementById('viewGallery').classList.contains('hidden')) {
+        renderCollageGallery();
+      }
+    }
+
+    function startBackgroundSyncLoop() {
+      if (countdownIntervalId) clearInterval(countdownIntervalId);
+      countdownIntervalId = setInterval(() => {
+        countdownRemaining -= 1;
+        if (countdownRemaining <= 0) {
+          countdownRemaining = AUTO_SYNC_SECONDS;
+          syncWithGasBackend();
+        }
+      }, 1000);
+    }
+
+    // View Switching
+    function switchView(viewName) {
+      const viewSubmit = document.getElementById('viewSubmit');
+      const viewGallery = document.getElementById('viewGallery');
+
+      const dSubmit = document.getElementById('desktopNavSubmit');
+      const dGallery = document.getElementById('desktopNavGallery');
+      const mSubmit = document.getElementById('mobileDockSubmit');
+      const mGallery = document.getElementById('mobileDockGallery');
+
+      const activeGrad = ['bg-gradient-to-r', 'from-emerald-500', 'to-sky-500', 'text-white', 'shadow-sm'];
+
+      if (viewName === 'gallery') {
+        viewSubmit.classList.add('hidden');
+        viewGallery.classList.remove('hidden');
+
+        dGallery.classList.add(...activeGrad);
+        dGallery.classList.remove('text-slate-700', 'hover:bg-white/80');
+        dSubmit.classList.remove(...activeGrad);
+        dSubmit.classList.add('text-slate-700', 'hover:bg-white/80');
+
+        mGallery.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-sky-500', 'text-white', 'shadow-md');
+        mGallery.classList.remove('text-slate-200', 'hover:bg-white/10');
+        mSubmit.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-sky-500', 'text-white', 'shadow-md');
+        mSubmit.classList.add('text-slate-200', 'hover:bg-white/10');
+
+        populateGalleryStoreFilter();
+        renderCollageGallery();
+      } else {
+        viewGallery.classList.add('hidden');
+        viewSubmit.classList.remove('hidden');
+
+        dSubmit.classList.add(...activeGrad);
+        dSubmit.classList.remove('text-slate-700', 'hover:bg-white/80');
+        dGallery.classList.remove(...activeGrad);
+        dGallery.classList.add('text-slate-700', 'hover:bg-white/80');
+
+        mSubmit.classList.add('bg-gradient-to-r', 'from-emerald-500', 'to-sky-500', 'text-white', 'shadow-md');
+        mSubmit.classList.remove('text-slate-200', 'hover:bg-white/10');
+        mGallery.classList.remove('bg-gradient-to-r', 'from-emerald-500', 'to-sky-500', 'text-white', 'shadow-md');
+        mGallery.classList.add('text-slate-200', 'hover:bg-white/10');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateGalleryBadges() {
+      const count = pnrRecords.length;
+      const dBadge = document.getElementById('desktopGalleryCount');
+      const mBadge = document.getElementById('mobileGalleryCount');
+      if (dBadge) dBadge.textContent = count;
+      if (mBadge) mBadge.textContent = count;
+    }
+
+    // SEED Registered Email Auto-Suggest
+    function populateStoreDatalist() {
+      const datalist = document.getElementById('storeDatalistOptions');
+      if (!datalist) return;
+      const stores = Array.from(new Set(masterEmployees.map((e) => e.store).filter(Boolean))).sort();
+      datalist.innerHTML = stores.map((st) => `<option value="${escapeHtml(st)}"></option>`).join('');
+    }
+
+    function renderEmailSuggestions() {
+      const input = document.getElementById('trainerEmailInput');
+      const dropdown = document.getElementById('emailSuggestDropdown');
+      const query = (input.value || '').trim().toLowerCase();
+
+      const matches = masterEmployees
+        .filter((emp) =>
+          (emp.email && emp.email.toLowerCase().includes(query)) ||
+          (emp.nama && emp.nama.toLowerCase().includes(query)) ||
+          (emp.store && emp.store.toLowerCase().includes(query)) ||
+          (emp.nik && emp.nik.toLowerCase().includes(query))
+        )
+        .slice(0, 35);
+
+      if (!matches.length) {
+        dropdown.innerHTML = `
+          <div class="p-3.5 text-xs text-slate-600">
+            Tidak ditemukan di Master Karyawan. Anda dapat mengisi <strong>Location of training</strong>, <strong>Trainer Name</strong>, dan peserta secara manual.
+          </div>
+        `;
+        dropdown.classList.remove('hidden');
+        return;
+      }
+
+      dropdown.innerHTML = matches.map((person, idx) => {
+        const keyVal = person.email || `${person.nama} (${person.store})`;
+        return `
+          <button
+            type="button"
+            data-emp-idx="${idx}"
+            class="email-suggest-item w-full text-left px-4 py-3 hover:bg-orange-50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-1 cursor-pointer">
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(keyVal)}</p>
+              <p class="text-xs font-semibold text-orange-700">
+                ${escapeHtml(person.nama)} ${person.positions ? `(${escapeHtml(person.positions)})` : ''} • <span class="text-sky-700">${escapeHtml(person.store)}</span>
+              </p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 self-start sm:self-center shrink-0">
+              ${escapeHtml(person.region || person.typeStore || 'Staff')}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      dropdown.querySelectorAll('.email-suggest-item').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          applyEmployeeSelection(matches[idx]);
+        });
+      });
+
+      dropdown.classList.remove('hidden');
+    }
+
+    function applyEmployeeSelection(record) {
+      if (!record) return;
+      document.getElementById('emailSuggestDropdown').classList.add('hidden');
+
+      document.getElementById('trainerEmailInput').value = record.email || record.nama;
+      document.getElementById('locationStoreInput').value = record.store;
+      document.getElementById('trainerNameInput').value = record.nama;
+
+      loadStoreRosterAndChecklist(record.store, true);
+
+      const badge = document.getElementById('autoFillBadge');
+      if (badge) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+      }
+    }
+
+    function loadStoreRosterAndChecklist(storeName, defaultChecked = true) {
+      const storeStaff = masterEmployees.filter(
+        (emp) => emp.store && emp.store.toLowerCase() === storeName.toLowerCase()
+      );
+
+      const headcount = storeStaff.length;
+      document.getElementById('rosterTotalEmployeeRef').value = `${headcount} Karyawan Terdaftar`;
+      document.getElementById('totalEmployeeManual').value = headcount;
+
+      if (storeStaff.length > 0) {
+        renderParticipantsChecklist(storeStaff, defaultChecked);
+      } else {
+        document.getElementById('participantsGrid').innerHTML = '';
+        const emptyEl = document.getElementById('participantsEmptyState');
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = `Belum ada daftar karyawan di Master Karyawan untuk "${storeName}". Gunakan kolom "+ Tambah Nama" di bawah.`;
+        syncCheckedParticipantsToForm();
+      }
+    }
+
+    // Participants Checklist
+    function renderParticipantsChecklist(staffObjects, defaultChecked = false) {
+      const emptyEl = document.getElementById('participantsEmptyState');
+      const gridEl = document.getElementById('participantsGrid');
+
+      emptyEl.classList.add('hidden');
+      gridEl.innerHTML = '';
+
+      staffObjects.forEach((emp, idx) => {
+        const displayName = emp.nama || String(emp);
+        const posLabel = emp.positions || '';
+        const safeId = `participant_cb_${idx}_${Math.random().toString(36).slice(2, 7)}`;
+
+        const label = document.createElement('label');
+        label.htmlFor = safeId;
+        label.dataset.searchText = `${displayName} ${posLabel}`.toLowerCase();
+        label.className = 'participant-item-card flex items-center gap-2.5 bg-white hover:bg-orange-100/70 border border-orange-300 rounded-xl px-3 py-2 cursor-pointer transition select-none';
+        label.innerHTML = `
+          <input
+            id="${safeId}"
+            type="checkbox"
+            value="${escapeHtml(displayName)}"
+            ${defaultChecked ? 'checked' : ''}
+            class="participant-checkbox w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0"
+          />
+          <div class="min-w-0 flex-1">
+            <span class="block text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(displayName)}</span>
+            ${posLabel ? `<span class="block text-[10px] font-semibold text-orange-700 truncate">${escapeHtml(posLabel)}</span>` : ''}
+          </div>
+        `;
+        const cb = label.querySelector('input');
+        cb.addEventListener('change', syncCheckedParticipantsToForm);
+        gridEl.appendChild(label);
+      });
+
+      syncCheckedParticipantsToForm();
+    }
+
+    function filterDisplayedParticipants() {
+      const query = (document.getElementById('participantSearchFilter').value || '').trim().toLowerCase();
+      document.querySelectorAll('.participant-item-card').forEach((card) => {
+        const text = card.dataset.searchText || '';
+        card.classList.toggle('hidden', Boolean(query && !text.includes(query)));
+      });
+    }
+
+    function addCustomParticipant() {
+      const input = document.getElementById('customParticipantInput');
+      const name = (input.value || '').trim();
+      if (!name) return;
+
+      document.getElementById('participantsEmptyState').classList.add('hidden');
+      const gridEl = document.getElementById('participantsGrid');
+
+      const safeId = `participant_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const label = document.createElement('label');
+      label.htmlFor = safeId;
+      label.dataset.searchText = `${name} extra`.toLowerCase();
+      label.className = 'participant-item-card flex items-center gap-2.5 bg-orange-100/80 hover:bg-orange-200/70 border border-orange-400 rounded-xl px-3 py-2 cursor-pointer transition select-none';
+      label.innerHTML = `
+        <input
+          id="${safeId}"
+          type="checkbox"
+          value="${escapeHtml(name)}"
+          checked
+          class="participant-checkbox w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0"
+        />
+        <span class="text-xs sm:text-sm font-bold text-orange-950 truncate">${escapeHtml(name)}</span>
+        <span class="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-orange-500 text-white shrink-0">EXTRA</span>
+      `;
+      label.querySelector('input').addEventListener('change', syncCheckedParticipantsToForm);
+      gridEl.appendChild(label);
+
+      input.value = '';
+      syncCheckedParticipantsToForm();
+    }
+
+    function selectAllParticipants(checkedState) {
+      document.querySelectorAll('.participant-checkbox').forEach((cb) => {
+        cb.checked = checkedState;
+      });
+      syncCheckedParticipantsToForm();
+    }
+
+    function getCheckedParticipants() {
+      return Array.from(document.querySelectorAll('.participant-checkbox:checked'))
+        .map((cb) => cb.value.trim())
+        .filter(Boolean);
+    }
+
+    function syncCheckedParticipantsToForm() {
+      const checkedNames = getCheckedParticipants();
+      const countPill = document.getElementById('checkedCountPill');
+      const previewEl = document.getElementById('recordedParticipantsPreview');
+      const trainedInput = document.getElementById('totalStaffTrainedManual');
+
+      if (countPill) countPill.textContent = `${checkedNames.length} Terpilih`;
+      if (trainedInput) trainedInput.value = checkedNames.length;
+
+      if (previewEl) {
+        if (checkedNames.length > 0) {
+          previewEl.classList.remove('italic', 'text-slate-600');
+          previewEl.classList.add('not-italic', 'text-slate-900');
+          previewEl.textContent = checkedNames.join(', ');
+        } else {
+          previewEl.classList.add('italic', 'text-slate-600');
+          previewEl.classList.remove('not-italic', 'text-slate-900');
+          previewEl.textContent = 'Belum ada peserta yang dicentang';
+        }
+      }
+    }
+
+    // Modules, Topic, Session*3 & Planning vs Delivered Workflow
+    function handleModuleChange() {
+      const modVal = document.getElementById('modulesSelect').value;
+      const topicSelect = document.getElementById('topicSelect');
+      const topicLabel = document.getElementById('topicLabelText');
+      const customWrapper = document.getElementById('customTopicWrapper');
+
+      topicSelect.innerHTML = '';
+      customWrapper.classList.add('hidden');
+      document.getElementById('customTopicInput').required = false;
+
+      if (!modVal || !MODULE_TOPICS[modVal]) {
+        topicSelect.disabled = true;
+        topicLabel.textContent = 'Topik Materi (Pilih Modules Dulu)';
+        topicSelect.innerHTML = '<option value="">Pilih Modules terlebih dahulu...</option>';
+        return;
+      }
+
+      topicSelect.disabled = false;
+      topicLabel.textContent = modVal === 'Mandatory' ? 'Topik Mandatory' : 'Topik Other';
+
+      const placeholderOpt = document.createElement('option');
+      placeholderOpt.value = '';
+      placeholderOpt.disabled = true;
+      placeholderOpt.selected = true;
+      placeholderOpt.textContent = `-- Pilih Materi ${modVal} --`;
+      topicSelect.appendChild(placeholderOpt);
+
+      MODULE_TOPICS[modVal].forEach((topic) => {
+        const opt = document.createElement('option');
+        opt.value = topic;
+        opt.textContent = topic;
+        topicSelect.appendChild(opt);
+      });
+    }
+
+    function handleTopicChange() {
+      const topicVal = document.getElementById('topicSelect').value;
+      const customWrapper = document.getElementById('customTopicWrapper');
+      const customInput = document.getElementById('customTopicInput');
+
+      if (topicVal === 'Custom Topic (Ketik Manual)') {
+        customWrapper.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customWrapper.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+    }
+
+    function calculateHoursFormula() {
+      const sessionVal = parseFloat(document.getElementById('totalSessionSelect').value || '1');
+      const hours = Number((sessionVal * 3).toFixed(2));
+      document.getElementById('hoursCalculatedInput').value = hours;
+      document.getElementById('hoursFormulaBreakdown').innerHTML =
+        `${sessionVal} sesi × 3 = <span class="font-extrabold text-orange-700">${hours} Jam</span>`;
+    }
+
+    function handleStatusChange() {
+      const statusVal = document.getElementById('statusSelect').value;
+      const badge = document.getElementById('workflowModeBadge');
+      const box = document.getElementById('workflowContextBox');
+      const uploadsContainer = document.getElementById('evidenceUploadsContainer');
+      const planningNotice = document.getElementById('planningNoUploadNotice');
+      const preSelect = document.getElementById('preScoreSelect');
+      const postSelect = document.getElementById('postScoreSelect');
+      const commentHelper = document.getElementById('commentHelperTag');
+
+      if (statusVal === 'Planning') {
+        badge.textContent = 'Planning: Rencana Bulan Berjalan';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 border border-sky-300';
+        box.innerHTML = '<strong>Planning (Perencanaan Bulan Berjalan):</strong> Gunakan status ini untuk menyusun rencana pelatihan selama bulan berjalan. Tidak memerlukan upload foto apapun; cukup isi catatan rencana pada kolom <em>Any Comment</em>.';
+
+        // Sembunyikan & bersihkan seluruh slot upload foto saat Planning
+        if (uploadsContainer) uploadsContainer.classList.add('hidden');
+        if (planningNotice) planningNotice.classList.remove('hidden');
+        clearUploadedPhoto('training');
+        clearUploadedPhoto('pre');
+        clearUploadedPhoto('post');
+
+        if (commentHelper) commentHelper.textContent = '(Wajib/Disarankan untuk Catatan Rencana Bulan Berjalan)';
+        preSelect.value = '0';
+        postSelect.value = '0';
+        handleScoreDropdownChange('pre');
+        handleScoreDropdownChange('post');
+      } else {
+        badge.textContent = 'Delivered: Laporan Realisasi';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+        box.innerHTML = '<strong>Delivered (Laporan Setelah Pelaksanaan):</strong> Catat realisasi pelatihan, skor rata-rata Pre-Session &amp; Post-Session, komentar evaluasi, serta unggah 3 foto bukti (Evidence Training, Evidence Pre, Evidence Post).';
+
+        // Tampilkan kembali 3 slot upload bukti saat Delivered
+        if (uploadsContainer) uploadsContainer.classList.remove('hidden');
+        if (planningNotice) planningNotice.classList.add('hidden');
+        if (commentHelper) commentHelper.textContent = '(Catatan Evaluasi & Tindak Lanjut Sesi)';
+
+        if (preSelect.value === '0') preSelect.value = '50';
+        if (postSelect.value === '0') postSelect.value = '85';
+        handleScoreDropdownChange('pre');
+        handleScoreDropdownChange('post');
+      }
+      updateScoreGainPreview();
+    }
+
+    function handleScoreDropdownChange(which) {
+      const selectEl = document.getElementById(which === 'pre' ? 'preScoreSelect' : 'postScoreSelect');
+      const customEl = document.getElementById(which === 'pre' ? 'preScoreCustomInput' : 'postScoreCustomInput');
+
+      if (selectEl.value === 'custom') {
+        customEl.classList.remove('hidden');
+        customEl.focus();
+      } else {
+        customEl.classList.add('hidden');
+        customEl.value = '';
+      }
+      updateScoreGainPreview();
+    }
+
+    function getScoreValue(which) {
+      const selectEl = document.getElementById(which === 'pre' ? 'preScoreSelect' : 'postScoreSelect');
+      const customEl = document.getElementById(which === 'pre' ? 'preScoreCustomInput' : 'postScoreCustomInput');
+      if (selectEl.value === 'custom') {
+        const num = parseFloat(customEl.value);
+        return Number.isFinite(num) ? num : 0;
+      }
+      const num = parseFloat(selectEl.value);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function updateScoreGainPreview() {
+      const pre = getScoreValue('pre');
+      const post = getScoreValue('post');
+      const gain = Number((post - pre).toFixed(1));
+      const badge = document.getElementById('scoreGainBadge');
+      if (badge) {
+        badge.textContent = `Pre: ${pre} → Post: ${post} (${gain >= 0 ? '+' + gain : gain} Gain)`;
+      }
+    }
+
+    // Image Compression & 3 Upload Slots
+    function compressImageToJpegBase64(file, maxWidth = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('File gambar tidak valid.'));
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const cleanName = (file.name || 'evidence').replace(/\.[^.]+$/, '') + '.jpg';
+            resolve({ base64: dataUrl, name: cleanName, mime: 'image/jpeg' });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processUploadedImageFile(file, kind) {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        showBanner('error', 'Format File Tidak Sesuai', 'Harap pilih file gambar (JPG, PNG, WEBP).');
+        return;
+      }
+      try {
+        const compressed = await compressImageToJpegBase64(file, 1280, 0.78);
+        uploadedEvidences[kind] = compressed;
+        const prefix = kind === 'training' ? 'trainingPhoto' : (kind === 'pre' ? 'prePhoto' : 'postPhoto');
+        document.getElementById(`${prefix}PreviewImg`).src = compressed.base64;
+        document.getElementById(`${prefix}Name`).textContent = compressed.name;
+        document.getElementById(`${prefix}Placeholder`).classList.add('hidden');
+        document.getElementById(`${prefix}PreviewWrap`).classList.remove('hidden');
+      } catch (err) {
+        showBanner('error', 'Gagal Memproses Foto', err.message || 'Silakan pilih foto lain.');
+      }
+    }
+
+    function clearUploadedPhoto(kind) {
+      uploadedEvidences[kind] = { base64: '', name: '', mime: 'image/jpeg' };
+      const prefix = kind === 'training' ? 'trainingPhoto' : (kind === 'pre' ? 'prePhoto' : 'postPhoto');
+      document.getElementById(`${prefix}Input`).value = '';
+      document.getElementById(`${prefix}PreviewImg`).src = '';
+      document.getElementById(`${prefix}PreviewWrap`).classList.add('hidden');
+      document.getElementById(`${prefix}Placeholder`).classList.remove('hidden');
+    }
+
+    // Submit form to Google Apps Script (POST text/plain;charset=utf-8)
+    function clearFieldWarnings() {
+      document.querySelectorAll('.field-warning-ring').forEach((el) => {
+        el.classList.remove('field-warning-ring', 'ring-4', 'ring-red-400/50', 'border-red-600');
+      });
+    }
+
+    function markFieldWarning(el) {
+      if (!el) return;
+      el.classList.add('field-warning-ring', 'ring-4', 'ring-red-400/50', 'border-red-600');
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      clearFieldWarnings();
+
+      const email = (document.getElementById('trainerEmailInput').value || '').trim();
+      const store = (document.getElementById('locationStoreInput').value || '').trim();
+      const trainerName = (document.getElementById('trainerNameInput').value || '').trim();
+      const modules = document.getElementById('modulesSelect').value;
+      const rawTopic = document.getElementById('topicSelect').value;
+      const topic = rawTopic === 'Custom Topic (Ketik Manual)'
+        ? (document.getElementById('customTopicInput').value || '').trim()
+        : rawTopic;
+
+      const checkedParticipants = getCheckedParticipants();
+      const trainingType = document.getElementById('trainingTypeSelect').value;
+      const session = parseFloat(document.getElementById('totalSessionSelect').value || '1');
+      const hours = Number((session * 3).toFixed(2));
+      const status = document.getElementById('statusSelect').value;
+      const isPlanning = status === 'Planning';
+
+      const preSelectVal = document.getElementById('preScoreSelect').value;
+      const preCustomVal = (document.getElementById('preScoreCustomInput').value || '').trim();
+      const postSelectVal = document.getElementById('postScoreSelect').value;
+      const postCustomVal = (document.getElementById('postScoreCustomInput').value || '').trim();
+
+      const comment = (document.getElementById('anyCommentInput').value || '').trim();
+      const totalEmployeeStr = (document.getElementById('totalEmployeeManual').value || '').trim();
+      const totalStaffTrainedStr = (document.getElementById('totalStaffTrainedManual').value || '').trim();
+
+      // Validasi menyeluruh untuk setiap kolom yang kosong
+      const missingItems = [];
+      let firstInvalidEl = null;
+
+      const flagMissing = (label, el) => {
+        missingItems.push(label);
+        markFieldWarning(el);
+        if (!firstInvalidEl && el) firstInvalidEl = el;
+      };
+
+      if (!store) {
+        flagMissing('Location of training (Store)', document.getElementById('locationStoreInput'));
+      }
+      if (!trainerName) {
+        flagMissing('Trainer Name', document.getElementById('trainerNameInput'));
+      }
+      if (checkedParticipants.length === 0) {
+        flagMissing('Participants name (minimal 1 peserta dicentang)', document.getElementById('participantsChecklistBox'));
+      }
+      if (!totalEmployeeStr || Number(totalEmployeeStr) <= 0) {
+        flagMissing('Total Employee', document.getElementById('totalEmployeeManual'));
+      }
+      if (!totalStaffTrainedStr || Number(totalStaffTrainedStr) <= 0) {
+        flagMissing('Total Staff Trained', document.getElementById('totalStaffTrainedManual'));
+      }
+      if (!modules) {
+        flagMissing('Modules (Mandatory / Other)', document.getElementById('modulesSelect'));
+      }
+      if (!topic) {
+        const targetTopicEl = rawTopic === 'Custom Topic (Ketik Manual)'
+          ? document.getElementById('customTopicInput')
+          : document.getElementById('topicSelect');
+        flagMissing('Topik Materi', targetTopicEl);
+      }
+      if (!trainingType) {
+        flagMissing('Type of Training', document.getElementById('trainingTypeSelect'));
+      }
+      if (!session || session <= 0) {
+        flagMissing('Total Session', document.getElementById('totalSessionSelect'));
+      }
+
+      if (!isPlanning) {
+        if (!preSelectVal || (preSelectVal === 'custom' && preCustomVal === '')) {
+          flagMissing(
+            'Pre-Session quiz score (AVERAGE)',
+            preSelectVal === 'custom' ? document.getElementById('preScoreCustomInput') : document.getElementById('preScoreSelect')
+          );
+        }
+        if (!postSelectVal || (postSelectVal === 'custom' && postCustomVal === '')) {
+          flagMissing(
+            'Post-Session quiz score (AVERAGE)',
+            postSelectVal === 'custom' ? document.getElementById('postScoreCustomInput') : document.getElementById('postScoreSelect')
+          );
+        }
+        if (!uploadedEvidences.training.base64) {
+          flagMissing('1. Evidence Training (Foto Kegiatan)', document.getElementById('trainingPhotoDropzone'));
+        }
+        if (!uploadedEvidences.pre.base64) {
+          flagMissing('2. Evidence Pre (Foto Nilai Pre-Test)', document.getElementById('prePhotoDropzone'));
+        }
+        if (!uploadedEvidences.post.base64) {
+          flagMissing('3. Evidence Post (Foto Nilai Post-Test)', document.getElementById('postPhotoDropzone'));
+        }
+      }
+
+      if (!comment) {
+        flagMissing(
+          isPlanning ? 'Any Comment (Catatan Rencana Planning)' : 'Any Comment (Catatan Evaluasi Sesi)',
+          document.getElementById('anyCommentInput')
+        );
+      }
+
+      if (!document.getElementById('agreeTncCheckbox').checked) {
+        flagMissing('Centang Persetujuan Syarat & Ketentuan', document.getElementById('agreeTncCheckbox'));
+      }
+
+      if (missingItems.length > 0) {
+        showBanner(
+          'error',
+          `Peringatan: Ada ${missingItems.length} Kolom Wajib yang Belum Diisi`,
+          `Harap lengkapi: ${missingItems.join(' • ')}`
+        );
+        if (firstInvalidEl) {
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof firstInvalidEl.focus === 'function') {
+            firstInvalidEl.focus({ preventScroll: true });
+          }
+        }
+        return;
+      }
+
+      const preScore = getScoreValue('pre');
+      const postScore = getScoreValue('post');
+      const totalEmployee = Number(totalEmployeeStr);
+      const totalStaffTrained = Number(totalStaffTrainedStr);
+      const mandatoryCol = modules === 'Mandatory' ? topic : '';
+      const otherCol = modules === 'Other' ? topic : '';
+
+      const payload = {
+        locationOfTraining: store,
+        trainerName,
+        participantsName: checkedParticipants,
+        totalEmployee,
+        totalStaffTrained,
+        modules,
+        mandatory: mandatoryCol,
+        other: otherCol,
+        typeOfTraining: trainingType,
+        totalSession: session,
+        hours,
+        status,
+        anyComment: comment,
+        preSessionScore: preScore,
+        postSessionScore: postScore,
+        evidenceTrainingBase64: isPlanning ? '' : uploadedEvidences.training.base64,
+        evidenceTrainingName: isPlanning ? '' : uploadedEvidences.training.name,
+        evidenceTrainingMime: isPlanning ? '' : uploadedEvidences.training.mime,
+        evidencePreBase64: isPlanning ? '' : uploadedEvidences.pre.base64,
+        evidencePreName: isPlanning ? '' : uploadedEvidences.pre.name,
+        evidencePreMime: isPlanning ? '' : uploadedEvidences.pre.mime,
+        evidencePostBase64: isPlanning ? '' : uploadedEvidences.post.base64,
+        evidencePostName: isPlanning ? '' : uploadedEvidences.post.name,
+        evidencePostMime: isPlanning ? '' : uploadedEvidences.post.mime
+      };
+
+      const btn = document.getElementById('btnSubmitPnr');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'Mengirim ke Spreadsheet PNR 2027...';
+
+      let remoteSaved = false;
+      try {
+        const res = await fetch(getAppsScriptUrl(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.ok) remoteSaved = true;
+        }
+      } catch (err) {
+        console.warn('Fallback cache lokal saat submit:', err);
+      }
+
+      pnrRecords.unshift({
+        id: `PNR-2027-${Date.now().toString().slice(-4)}`,
+        timestamp: new Date().toLocaleString('id-ID'),
+        store,
+        trainerName,
+        participants: checkedParticipants,
+        totalEmployee,
+        totalStaffTrained,
+        modules,
+        mandatory: mandatoryCol,
+        other: otherCol,
+        topic,
+        trainingType,
+        session,
+        hours,
+        status,
+        comment,
+        preScore,
+        postScore,
+        evidenceTrainingRaw: isPlanning ? '' : uploadedEvidences.training.base64,
+        evidencePreRaw: isPlanning ? '' : uploadedEvidences.pre.base64,
+        evidencePostRaw: isPlanning ? '' : uploadedEvidences.post.base64
+      });
+      saveCachedRecords(pnrRecords);
+      updateGalleryBadges();
+
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+
+      resetPnrForm(false);
+      if (remoteSaved) {
+        showBanner('success', `Berhasil Tersimpan (${status})`, `Data ${trainerName} (${store}) telah dikirim ke Google Sheets PNR 2027.`);
+        await syncWithGasBackend();
+      } else {
+        showBanner('info', `Tersimpan di Sesi Lokal (${status})`, `Data ${trainerName} (${store}) ditampilkan di Galeri Dokumentasi & Evaluasi.`);
+      }
+      switchView('gallery');
+    }
+
+    function resetPnrForm(showMsg = true) {
+      clearFieldWarnings();
+      document.getElementById('pnrSubmitForm').reset();
+      document.getElementById('locationStoreInput').value = '';
+      document.getElementById('trainerNameInput').value = '';
+      document.getElementById('rosterTotalEmployeeRef').value = '';
+      document.getElementById('participantsGrid').innerHTML = '';
+      document.getElementById('participantsEmptyState').classList.remove('hidden');
+      document.getElementById('customTopicWrapper').classList.add('hidden');
+      document.getElementById('preScoreCustomInput').classList.add('hidden');
+      document.getElementById('postScoreCustomInput').classList.add('hidden');
+      document.getElementById('autoFillBadge').classList.add('hidden');
+
+      clearUploadedPhoto('training');
+      clearUploadedPhoto('pre');
+      clearUploadedPhoto('post');
+
+      handleModuleChange();
+      calculateHoursFormula();
+      handleStatusChange();
+      syncCheckedParticipantsToForm();
+      updateScoreGainPreview();
+
+      if (showMsg) {
+        showBanner('info', 'Formulir Direset', 'Semua kolom formulir telah dikembalikan ke kondisi awal.');
+      }
+    }
+
+    function promotePlanningToDelivered(recordId) {
+      const rec = pnrRecords.find((r) => r.id === recordId);
+      if (!rec) return;
+
+      switchView('submit');
+      document.getElementById('locationStoreInput').value = rec.store;
+      document.getElementById('trainerNameInput').value = rec.trainerName;
+      loadStoreRosterAndChecklist(rec.store, false);
+
+      const targetSet = new Set((rec.participants || []).map((p) => p.toLowerCase()));
+      document.querySelectorAll('.participant-checkbox').forEach((cb) => {
+        cb.checked = targetSet.has(cb.value.toLowerCase());
+      });
+      syncCheckedParticipantsToForm();
+
+      document.getElementById('totalEmployeeManual').value = rec.totalEmployee || '';
+      document.getElementById('modulesSelect').value = rec.modules || 'Mandatory';
+      handleModuleChange();
+
+      const topicSelect = document.getElementById('topicSelect');
+      const hasOpt = Array.from(topicSelect.options).some((o) => o.value === rec.topic);
+      if (hasOpt) {
+        topicSelect.value = rec.topic;
+      } else {
+        topicSelect.value = 'Custom Topic (Ketik Manual)';
+        handleTopicChange();
+        document.getElementById('customTopicInput').value = rec.topic;
+      }
+
+      document.getElementById('trainingTypeSelect').value = rec.trainingType || 'In-Store Coaching';
+      document.getElementById('totalSessionSelect').value = String(rec.session || 1);
+      calculateHoursFormula();
+
+      document.getElementById('statusSelect').value = 'Delivered';
+      handleStatusChange();
+      document.getElementById('anyCommentInput').value = rec.comment || '';
+
+      showBanner('info', 'Mode Laporan Delivered Aktif', `Data rencana "${rec.topic}" dimuat. Lengkapi skor Pre/Post dan unggah 3 foto bukti.`);
+    }
+
+    // Galeri Dokumentasi & Evaluasi
+    function populateGalleryStoreFilter() {
+      const select = document.getElementById('galleryFilterStore');
+      if (!select) return;
+      const currentVal = select.value || 'ALL';
+      const stores = new Set([
+        ...masterEmployees.map((d) => d.store).filter(Boolean),
+        ...pnrRecords.map((r) => r.store).filter(Boolean)
+      ]);
+
+      select.innerHTML = '<option value="ALL">Semua Store</option>';
+      Array.from(stores).sort().forEach((store) => {
+        const opt = document.createElement('option');
+        opt.value = store;
+        opt.textContent = store;
+        select.appendChild(opt);
+      });
+
+      if (Array.from(select.options).some((o) => o.value === currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function getCardDisplayPhotos(rec) {
+      return {
+        trainingImg: resolveEvidenceDisplayUrl(rec.evidenceTrainingRaw, rec.store, `${rec.trainerName} • ${rec.topic}`, '#10b981', '#d1fae5', '1. EVIDENCE TRAINING'),
+        preImg: resolveEvidenceDisplayUrl(rec.evidencePreRaw, `Pre Score: ${rec.preScore}`, rec.store, '#0ea5e9', '#e0f2fe', '2. EVIDENCE PRE'),
+        postImg: resolveEvidenceDisplayUrl(rec.evidencePostRaw, `Post Score: ${rec.postScore}`, `Status: ${rec.status}`, '#f97316', '#ffedd5', '3. EVIDENCE POST')
+      };
+    }
+
+    function renderCollageGallery() {
+      const storeFilter = document.getElementById('galleryFilterStore').value;
+      const statusFilter = document.getElementById('galleryFilterStatus').value;
+      const searchQuery = (document.getElementById('gallerySearchInput').value || '').trim().toLowerCase();
+
+      const filtered = pnrRecords.filter((rec) => {
+        const matchStore = storeFilter === 'ALL' || rec.store === storeFilter;
+        const matchStatus = statusFilter === 'ALL' || rec.status === statusFilter;
+        const haystack = [
+          rec.trainerName,
+          rec.store,
+          rec.modules,
+          rec.mandatory,
+          rec.other,
+          rec.topic,
+          rec.trainingType,
+          rec.comment,
+          ...(rec.participants || [])
+        ].join(' ').toLowerCase();
+        return matchStore && matchStatus && (!searchQuery || haystack.includes(searchQuery));
+      });
+
+      const grid = document.getElementById('collageGalleryGrid');
+      const emptyState = document.getElementById('galleryEmptyState');
+      updateGalleryBadges();
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((rec) => {
+        const isDelivered = rec.status === 'Delivered';
+        const statusBadgeClass = isDelivered ? 'bg-emerald-500 text-white' : 'bg-orange-500 text-white';
+        const gain = Number(((rec.postScore || 0) - (rec.preScore || 0)).toFixed(1));
+        const gainText = gain >= 0 ? `+${gain}` : `${gain}`;
+        const participantsDisplay = (rec.participants && rec.participants.length) ? rec.participants.join(', ') : '-';
+        const photos = getCardDisplayPhotos(rec);
+
+        return `
+          <article class="rounded-3xl bg-white/95 border-2 border-sky-200 hover:border-orange-400 shadow-md transition overflow-hidden flex flex-col justify-between">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-emerald-50 via-white to-sky-50 border-b border-slate-100">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${statusBadgeClass}">${escapeHtml(rec.status)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200">${escapeHtml(rec.modules)}</span>
+                    <span class="text-[11px] font-bold text-slate-500">${escapeHtml(rec.timestamp || '')}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">${escapeHtml(rec.topic)}</h3>
+                  <p class="text-xs font-bold text-emerald-700">${escapeHtml(rec.store)}</p>
+                </div>
+                <span class="text-[11px] font-extrabold text-orange-700 bg-orange-100 border border-orange-300 px-2.5 py-1 rounded-xl shrink-0">
+                  ${escapeHtml(String(rec.hours))} Jam (${escapeHtml(String(rec.session))}s)
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-3">
+              <div class="rounded-2xl border-2 border-orange-400 bg-orange-50/50 p-2.5">
+                <div class="flex items-center justify-between mb-2 px-1">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-900">Kolase 3 Evidence (Training + Pre + Post)</span>
+                  <span class="text-[11px] font-extrabold text-emerald-700">Pre ${escapeHtml(String(rec.preScore))} → Post ${escapeHtml(String(rec.postScore))} (${gainText})</span>
+                </div>
+                <div class="space-y-2">
+                  <div class="rounded-xl overflow-hidden border border-emerald-300 bg-white">
+                    <div class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] font-extrabold flex justify-between">
+                      <span>1. EVIDENCE TRAINING</span>
+                      <span>${escapeHtml(rec.trainingType)}</span>
+                    </div>
+                    <img src="${photos.trainingImg}" alt="Evidence Training" class="w-full h-44 object-cover" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="rounded-xl overflow-hidden border border-sky-300 bg-white">
+                      <div class="px-2 py-1 bg-sky-600 text-white text-[10px] font-extrabold flex justify-between">
+                        <span>2. EVIDENCE PRE</span>
+                        <span>Avg: ${escapeHtml(String(rec.preScore))}</span>
+                      </div>
+                      <img src="${photos.preImg}" alt="Evidence Pre" class="w-full h-32 object-cover" />
+                    </div>
+                    <div class="rounded-xl overflow-hidden border border-orange-300 bg-white">
+                      <div class="px-2 py-1 bg-orange-500 text-white text-[10px] font-extrabold flex justify-between">
+                        <span>3. EVIDENCE POST</span>
+                        <span>Avg: ${escapeHtml(String(rec.postScore))}</span>
+                      </div>
+                      <img src="${photos.postImg}" alt="Evidence Post" class="w-full h-32 object-cover" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <span class="block text-[10px] font-bold text-slate-400 uppercase">Trainer Name</span>
+                  <span class="font-bold text-slate-800 truncate block">${escapeHtml(rec.trainerName)}</span>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <span class="block text-[10px] font-bold text-slate-400 uppercase">Type of Training</span>
+                  <span class="font-bold text-slate-800 truncate block">${escapeHtml(rec.trainingType)}</span>
+                </div>
+                <div class="col-span-2 sm:col-span-1 rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                  <span class="block text-[10px] font-bold text-slate-400 uppercase">Trained / Emp</span>
+                  <span class="font-extrabold text-emerald-700">${escapeHtml(String(rec.totalStaffTrained))} / ${escapeHtml(String(rec.totalEmployee))}</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-sky-50/80 border border-sky-200 p-2.5 text-xs">
+                <span class="font-extrabold text-sky-900">Participants name:</span>
+                <span class="text-slate-700 ml-1">${escapeHtml(participantsDisplay)}</span>
+              </div>
+
+              ${rec.comment ? `<p class="text-xs text-slate-600 bg-orange-50/70 border-l-4 border-orange-500 px-3 py-2 rounded-r-xl">“${escapeHtml(rec.comment)}”</p>` : ''}
+            </div>
+
+            <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" data-lightbox-id="${escapeHtml(rec.id)}" class="btn-open-lightbox px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-xs font-extrabold transition cursor-pointer">
+                  🔍 Perbesar Kolase
+                </button>
+                ${!isDelivered ? `
+                  <button type="button" data-promote-id="${escapeHtml(rec.id)}" class="btn-promote-delivered px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-extrabold transition cursor-pointer">
+                    ✓ Lengkapi Jadi Delivered
+                  </button>
+                ` : ''}
+              </div>
+              <button type="button" data-download-id="${escapeHtml(rec.id)}" class="btn-download-png px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+                ⬇ Simpan PNG
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.btn-open-lightbox').forEach((btn) => {
+        btn.addEventListener('click', () => openCollageLightbox(btn.dataset.lightboxId));
+      });
+      grid.querySelectorAll('.btn-promote-delivered').forEach((btn) => {
+        btn.addEventListener('click', () => promotePlanningToDelivered(btn.dataset.promoteId));
+      });
+      grid.querySelectorAll('.btn-download-png').forEach((btn) => {
+        btn.addEventListener('click', () => downloadCollageAsPng(btn.dataset.downloadId));
+      });
+    }
+
+    function openCollageLightbox(recordId) {
+      const rec = pnrRecords.find((r) => r.id === recordId);
+      if (!rec) return;
+
+      const photos = getCardDisplayPhotos(rec);
+      document.getElementById('lightboxTitle').textContent = `${rec.topic} — ${rec.store}`;
+      document.getElementById('lightboxSubtitle').textContent = `Trainer: ${rec.trainerName} • Timestamp: ${rec.timestamp || '-'} • Status: ${rec.status}`;
+      document.getElementById('lightboxTrainingImg').src = photos.trainingImg;
+      document.getElementById('lightboxPreImg').src = photos.preImg;
+      document.getElementById('lightboxPostImg').src = photos.postImg;
+
+      const setDriveLink = (elId, rawUrl) => {
+        const el = document.getElementById(elId);
+        if (isExternalHttpUrl(rawUrl)) {
+          el.href = rawUrl;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      };
+      setDriveLink('lightboxTrainingLink', rec.evidenceTrainingRaw);
+      setDriveLink('lightboxPreLink', rec.evidencePreRaw);
+      setDriveLink('lightboxPostLink', rec.evidencePostRaw);
+
+      const gain = Number(((rec.postScore || 0) - (rec.preScore || 0)).toFixed(1));
+      document.getElementById('lightboxMeta').innerHTML = `
+        <div><strong>Modules &amp; Type:</strong> ${escapeHtml(rec.modules)} (${escapeHtml(rec.topic)}) • ${escapeHtml(rec.trainingType)} • Session: ${escapeHtml(String(rec.session))} (${escapeHtml(String(rec.hours))} Jam)</div>
+        <div><strong>Quiz Score (AVERAGE):</strong> Pre = ${escapeHtml(String(rec.preScore))} | Post = ${escapeHtml(String(rec.postScore))} | Delta = ${gain >= 0 ? '+' + gain : gain}</div>
+        <div><strong>Participants (${escapeHtml(String(rec.totalStaffTrained))} Trained / ${escapeHtml(String(rec.totalEmployee))} Employee):</strong> ${escapeHtml((rec.participants || []).join(', ') || '-')}</div>
+        ${rec.comment ? `<div><strong>Any Comment:</strong> ${escapeHtml(rec.comment)}</div>` : ''}
+      `;
+
+      document.getElementById('lightboxDownloadBtn').onclick = () => downloadCollageAsPng(rec.id);
+      document.getElementById('collageLightboxModal').classList.remove('hidden');
+    }
+
+    function downloadCollageAsPng(recordId) {
+      const rec = pnrRecords.find((r) => r.id === recordId);
+      if (!rec) return;
+
+      const photos = getCardDisplayPhotos(rec);
+      const canvas = document.createElement('canvas');
+      canvas.width = 1500;
+      canvas.height = 920;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 1500, 920);
+      bgGrad.addColorStop(0, '#ecfdf5');
+      bgGrad.addColorStop(0.55, '#e0f2fe');
+      bgGrad.addColorStop(1, '#f0fdf4');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(36, 30, 1428, 118);
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(36, 30, 14, 118);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 28px Inter, Arial, sans-serif';
+      ctx.fillText(`Plan And Result • ${rec.store}`, 70, 74);
+
+      ctx.fillStyle = '#fdba74';
+      ctx.font = '700 18px Inter, Arial, sans-serif';
+      ctx.fillText(`Trainer: ${rec.trainerName} | ${rec.modules}: ${rec.topic} | Status: ${rec.status} | Hours: ${rec.hours} Jam`, 70, 114);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 4;
+      ctx.fillRect(36, 174, 720, 620);
+      ctx.strokeRect(36, 174, 720, 620);
+
+      ctx.fillStyle = '#059669';
+      ctx.font = '800 18px Inter, Arial, sans-serif';
+      ctx.fillText('1. EVIDENCE TRAINING', 56, 208);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(780, 174, 684, 300);
+      ctx.strokeRect(780, 174, 684, 300);
+      ctx.fillStyle = '#0284c7';
+      ctx.font = '800 17px Inter, Arial, sans-serif';
+      ctx.fillText(`2. EVIDENCE PRE (AVG: ${rec.preScore})`, 800, 206);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(780, 494, 684, 300);
+      ctx.strokeRect(780, 494, 684, 300);
+      ctx.fillStyle = '#ea580c';
+      ctx.font = '800 17px Inter, Arial, sans-serif';
+      ctx.fillText(`3. EVIDENCE POST (AVG: ${rec.postScore})`, 800, 526);
+
+      ctx.fillStyle = '#fff7ed';
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 3;
+      ctx.fillRect(36, 814, 1428, 72);
+      ctx.strokeRect(36, 814, 1428, 72);
+      ctx.fillStyle = '#9a3412';
+      ctx.font = '700 16px Inter, Arial, sans-serif';
+      const pList = (rec.participants || []).join(', ') || '-';
+      ctx.fillText(`Participants (${rec.totalStaffTrained}/${rec.totalEmployee}): ${pList.slice(0, 125)}`, 56, 856);
+
+      const loadImg = (src) => new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+
+      Promise.all([loadImg(photos.trainingImg), loadImg(photos.preImg), loadImg(photos.postImg)]).then(([imgTrain, imgPre, imgPost]) => {
+        if (imgTrain) ctx.drawImage(imgTrain, 56, 224, 680, 550);
+        if (imgPre) ctx.drawImage(imgPre, 800, 220, 644, 238);
+        if (imgPost) ctx.drawImage(imgPost, 800, 540, 644, 238);
+
+        try {
+          const link = document.createElement('a');
+          link.download = `${rec.id}_Plan_And_Result_Kolase.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showBanner('success', 'Kolase PNG Diunduh', `File ${link.download} berhasil diunduh.`);
+        } catch (err) {
+          showBanner('info', 'Export PNG Terbatas CORS', 'Gunakan "Perbesar Kolase" untuk melihat atau membuka tautan Google Drive.');
+        }
+      });
+    }
+
+    // Banner & Helper Utilities
+    function showBanner(type, title, message) {
+      const banner = document.getElementById('statusBanner');
+      const icon = document.getElementById('statusBannerIcon');
+      const titleEl = document.getElementById('statusBannerTitle');
+      const msgEl = document.getElementById('statusBannerMessage');
+
+      banner.className = 'rounded-2xl p-4 border-2 shadow-md transition-all block';
+      if (type === 'success') {
+        banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        icon.className = 'w-7 h-7 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
+        icon.textContent = '✓';
+      } else if (type === 'error') {
+        banner.classList.add('bg-red-50', 'border-red-400', 'text-red-950');
+        icon.className = 'w-7 h-7 rounded-xl bg-red-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
+        icon.textContent = '!';
+      } else {
+        banner.classList.add('bg-sky-50', 'border-sky-400', 'text-sky-950');
+        icon.className = 'w-7 h-7 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
+        icon.textContent = 'i';
+      }
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+    }
+
+    function hideBanner() {
+      document.getElementById('statusBanner').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Attach All Event Listeners Cleanly on DOMContentLoaded
+    function bindAllEvents() {
+      // Desktop & Mobile Navigation
+      document.getElementById('desktopNavSubmit').addEventListener('click', () => switchView('submit'));
+      document.getElementById('desktopNavGallery').addEventListener('click', () => switchView('gallery'));
+      document.getElementById('mobileDockSubmit').addEventListener('click', () => switchView('submit'));
+      document.getElementById('mobileDockGallery').addEventListener('click', () => switchView('gallery'));
+      document.getElementById('mobileDockSync').addEventListener('click', () => {
+        showBanner('info', 'Sinkronisasi Data', 'Memperbarui data dari Google Spreadsheet PNR 2027...');
+        syncWithGasBackend();
+      });
+
+      // Header & Gallery Action Buttons
+      document.getElementById('btnOpenTncHeader').addEventListener('click', () => {
+        document.getElementById('tncModal').classList.remove('hidden');
+      });
+      document.getElementById('btnOpenTncInline').addEventListener('click', () => {
+        document.getElementById('tncModal').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseTncModal').addEventListener('click', () => {
+        document.getElementById('tncModal').classList.add('hidden');
+      });
+      document.getElementById('btnAcceptTncModal').addEventListener('click', () => {
+        document.getElementById('agreeTncCheckbox').checked = true;
+        localStorage.setItem(STORAGE_KEYS.TNC_ACCEPTED, 'true');
+        document.getElementById('tncModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnCloseBanner').addEventListener('click', hideBanner);
+      document.getElementById('btnGalleryRefresh').addEventListener('click', () => {
+        showBanner('info', 'Memuat Ulang Data', 'Menyegarkan data galeri dari Google Sheets...');
+        syncWithGasBackend();
+      });
+      document.getElementById('btnGalleryToSubmit').addEventListener('click', () => switchView('submit'));
+
+      // SEED Email Auto-Suggest & Store Input
+      const emailInput = document.getElementById('trainerEmailInput');
+      emailInput.addEventListener('input', renderEmailSuggestions);
+      emailInput.addEventListener('focus', renderEmailSuggestions);
+
+      document.getElementById('btnToggleEmailList').addEventListener('click', () => {
+        const dropdown = document.getElementById('emailSuggestDropdown');
+        if (dropdown.classList.contains('hidden')) {
+          renderEmailSuggestions();
+        } else {
+          dropdown.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('locationStoreInput').addEventListener('change', () => {
+        const storeVal = (document.getElementById('locationStoreInput').value || '').trim();
+        if (storeVal) loadStoreRosterAndChecklist(storeVal, false);
+      });
+
+      document.addEventListener('click', (e) => {
+        const dropdown = document.getElementById('emailSuggestDropdown');
+        const btnList = document.getElementById('btnToggleEmailList');
+        if (!emailInput.contains(e.target) && !dropdown.contains(e.target) && !btnList.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      });
+
+      // Participants Checklist Controls
+      document.getElementById('btnSelectAllParticipants').addEventListener('click', () => selectAllParticipants(true));
+      document.getElementById('btnClearAllParticipants').addEventListener('click', () => selectAllParticipants(false));
+      document.getElementById('participantSearchFilter').addEventListener('input', filterDisplayedParticipants);
+      document.getElementById('btnAddCustomParticipant').addEventListener('click', addCustomParticipant);
+      document.getElementById('customParticipantInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCustomParticipant();
+        }
+      });
+
+      // Modules, Topic, Session & Status
+      document.getElementById('modulesSelect').addEventListener('change', handleModuleChange);
+      document.getElementById('topicSelect').addEventListener('change', handleTopicChange);
+      document.getElementById('totalSessionSelect').addEventListener('change', calculateHoursFormula);
+      document.getElementById('statusSelect').addEventListener('change', handleStatusChange);
+
+      document.getElementById('preScoreSelect').addEventListener('change', () => handleScoreDropdownChange('pre'));
+      document.getElementById('postScoreSelect').addEventListener('change', () => handleScoreDropdownChange('post'));
+      document.getElementById('preScoreCustomInput').addEventListener('input', updateScoreGainPreview);
+      document.getElementById('postScoreCustomInput').addEventListener('input', updateScoreGainPreview);
+
+      // 3 Photo Upload Slots (Buttons, File Inputs & Drag-Drop)
+      const photoBindings = [
+        { kind: 'training', btn: 'btnPickTrainingPhoto', input: 'trainingPhotoInput', clear: 'btnClearTrainingPhoto', zone: 'trainingPhotoDropzone' },
+        { kind: 'pre', btn: 'btnPickPrePhoto', input: 'prePhotoInput', clear: 'btnClearPrePhoto', zone: 'prePhotoDropzone' },
+        { kind: 'post', btn: 'btnPickPostPhoto', input: 'postPhotoInput', clear: 'btnClearPostPhoto', zone: 'postPhotoDropzone' }
+      ];
+
+      photoBindings.forEach((cfg) => {
+        const fileInput = document.getElementById(cfg.input);
+        const dropZone = document.getElementById(cfg.zone);
+
+        document.getElementById(cfg.btn).addEventListener('click', () => fileInput.click());
+        document.getElementById(cfg.clear).addEventListener('click', () => clearUploadedPhoto(cfg.kind));
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) processUploadedImageFile(file, cfg.kind);
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropZone.classList.add('drag-active');
+        });
+        dropZone.addEventListener('dragleave', () => {
+          dropZone.classList.remove('drag-active');
+        });
+        dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('drag-active');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) processUploadedImageFile(file, cfg.kind);
+        });
+      });
+
+      // Form Submit & Gallery Filters & Lightbox
+      document.getElementById('pnrSubmitForm').addEventListener('submit', handleFormSubmit);
+      document.getElementById('galleryFilterStore').addEventListener('change', renderCollageGallery);
+      document.getElementById('galleryFilterStatus').addEventListener('change', renderCollageGallery);
+      document.getElementById('gallerySearchInput').addEventListener('input', renderCollageGallery);
+      document.getElementById('btnCloseLightbox').addEventListener('click', () => {
+        document.getElementById('collageLightboxModal').classList.add('hidden');
+      });
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      masterEmployees = loadCachedEmployees();
+      pnrRecords = loadCachedRecords();
+
+      bindAllEvents();
+      populateStoreDatalist();
+      calculateHoursFormula();
+      handleStatusChange();
+      updateScoreGainPreview();
+      updateGalleryBadges();
+      populateGalleryStoreFilter();
+      renderCollageGallery();
+      startBackgroundSyncLoop();
+
+      if (localStorage.getItem(STORAGE_KEYS.TNC_ACCEPTED) === 'true') {
+        document.getElementById('agreeTncCheckbox').checked = true;
+      }
+
+      // Sinkronisasi latar belakang dengan Google Apps Script Web App
+      syncWithGasBackend();
+    });
+  </script>
+</body>
+</html>
