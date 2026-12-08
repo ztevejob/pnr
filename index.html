@@ -112,7 +112,7 @@
       box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.35), 0 0 22px rgba(0, 212, 255, 0.62) !important;
     }
 
-    /* Sticky columns for daily discipline matrix */
+    /* Sticky columns for daily discipline matrix (compact NO = 34px) */
     .sticky-col-no {
       position: sticky;
       left: 0;
@@ -120,7 +120,7 @@
     }
     .sticky-col-store {
       position: sticky;
-      left: 44px;
+      left: 34px;
       z-index: 20;
     }
     .sticky-corner-no {
@@ -132,7 +132,7 @@
     .sticky-corner-store {
       position: sticky;
       top: 0;
-      left: 44px;
+      left: 34px;
       z-index: 35;
     }
     .sticky-top-header {
@@ -153,81 +153,81 @@
 </head>
 <body class="pb-24 md:pb-12">
 
-  <!-- Top Navigation Header -->
+  <!-- Top Navigation Header (Single Aligned Row with Fixed 118px Sync Button) -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-emerald-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 flex-nowrap">
       <!-- Brand Title & Subtitle -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center text-white shadow-md shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <div class="flex items-center gap-2.5 min-w-0 shrink">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
         <div class="min-w-0">
-          <span class="font-display font-extrabold text-lg sm:text-xl bg-gradient-to-r from-emerald-700 via-sky-700 to-orange-600 bg-clip-text text-transparent block truncate">
+          <span class="font-display font-extrabold text-base sm:text-xl bg-gradient-to-r from-emerald-700 via-sky-700 to-orange-600 bg-clip-text text-transparent block truncate">
             Plan And Result
           </span>
-          <p class="text-xs font-semibold text-slate-600 truncate">
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-600 truncate">
             Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
           </p>
         </div>
       </div>
 
-      <!-- Desktop Navigation + Unified Sync Loading Bar Button + Syarat & Ketentuan -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <nav aria-label="Navigasi Utama Desktop" class="hidden md:flex items-center bg-sky-100/90 p-1 rounded-2xl border border-sky-200">
+      <!-- Desktop Navigation + Fixed-Width 118px Sync Button + Syarat & Ketentuan -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap shrink-0">
+        <nav aria-label="Navigasi Utama Desktop" class="hidden md:flex items-center flex-nowrap bg-sky-100/90 p-1 rounded-2xl border border-sky-200 shrink-0">
           <button
             id="desktopNavSubmit"
             type="button"
             data-view="submit"
-            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer">
+            class="nav-view-btn px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer">
             Input Plan &amp; Result
           </button>
           <button
             id="desktopNavGallery"
             type="button"
             data-view="gallery"
-            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
-            Galeri Dokumentasi <span id="desktopGalleryCount" class="ml-1 px-2 py-0.5 text-[11px] rounded-full bg-orange-500 text-white font-extrabold">0</span>
+            class="nav-view-btn px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
+            Galeri Dokumentasi <span id="desktopGalleryCount" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-orange-500 text-white font-extrabold">0</span>
           </button>
           <button
             id="desktopNavSummary"
             type="button"
             data-view="summary"
-            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
+            class="nav-view-btn px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
             Ringkasan Kinerja
           </button>
           <button
             id="desktopNavDiscipline"
             type="button"
             data-view="discipline"
-            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
+            class="nav-view-btn px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
             Kedisiplinan Pelatihan
           </button>
         </nav>
 
-        <!-- Unified Sync Button + Progress Bar (0% -> 100% + Elapsed Seconds, auto-hide after 100%) -->
+        <!-- Unified Sync Button + Progress Bar (Fixed 118px width so header never shifts) -->
         <button
           id="btnSyncNowUnified"
           type="button"
           title="Klik untuk sinkronisasi data dengan Google Spreadsheet"
-          class="relative overflow-hidden px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer min-w-[110px] text-center shadow-2xs select-none">
+          class="relative overflow-hidden w-[118px] min-w-[118px] max-w-[118px] h-9 px-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer flex flex-col items-center justify-center shadow-2xs select-none shrink-0">
           <div
             id="syncProgressFill"
             class="hidden absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-200/85 via-sky-200/85 to-orange-200/85 transition-all duration-150 pointer-events-none"
             style="width: 0%;">
           </div>
-          <div class="relative z-10 pointer-events-none">
-            <div class="flex items-center justify-center gap-1.5 text-xs font-extrabold">
+          <div class="relative z-10 w-full pointer-events-none">
+            <div class="flex items-center justify-center gap-1 text-[11px] font-extrabold leading-none whitespace-nowrap">
               <svg id="syncBtnIcon" class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
-              <span>Sync</span>
-              <span id="syncProgressBadge" class="hidden text-[11px] font-extrabold text-orange-700 tabular-nums">
-                (<span id="syncProgressPercent">0%</span> • <span id="syncProgressTimer">0.0s</span>)
+              <span id="syncBtnLabel">Sync Data</span>
+              <span id="syncProgressBadge" class="hidden text-[10px] font-extrabold text-orange-700 tabular-nums">
+                <span id="syncProgressPercent">0%</span>•<span id="syncProgressTimer">0.0s</span>
               </span>
             </div>
-            <div id="syncProgressTrack" class="hidden w-full h-1.5 rounded-full bg-slate-200/90 overflow-hidden mt-1">
+            <div id="syncProgressTrack" class="hidden w-full h-1 rounded-full bg-slate-200/90 overflow-hidden mt-1">
               <div id="syncProgressBarLine" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-500 to-orange-500 transition-all duration-150" style="width: 0%;"></div>
             </div>
           </div>
@@ -237,7 +237,7 @@
         <button
           id="btnOpenTncHeader"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer">
+          class="px-2.5 sm:px-3 h-9 rounded-xl text-xs font-bold whitespace-nowrap bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer shrink-0">
           Syarat &amp; Ketentuan
         </button>
       </div>
@@ -247,7 +247,7 @@
   <!-- Main Content Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-6">
 
-    <!-- Status / Warning Banner -->
+    <!-- Status / Warning Banner (Form Validation & Export Feedback) -->
     <div id="statusBanner" class="hidden rounded-2xl p-4 border-2 shadow-md transition-all">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-start gap-3">
@@ -913,26 +913,28 @@
     <!-- ===================================================================== -->
     <!-- VIEW 3: RINGKASAN KINERJA & EXPORT LAPORAN                            -->
     <!-- ===================================================================== -->
-    <section id="viewSummary" class="hidden space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 text-white p-5 sm:p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full mb-1.5">
-            Executive &amp; Operational Performance Summary
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Ringkasan Kinerja &amp; Export Laporan
-          </h2>
-          <p class="text-xs sm:text-sm text-emerald-50 mt-1">
-            Pemantauan Total Sessions, rincian topik Mandatory / Other Training / Other Roleplay, serta pencapaian jam terhadap target Store Trainer.
+    <section id="viewSummary" class="hidden space-y-3">
+      <div class="rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 text-white px-4 py-3 sm:px-5 sm:py-3.5 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
+              Executive &amp; Operational Performance
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">
+              Ringkasan Kinerja &amp; Export Laporan
+            </h2>
+          </div>
+          <p class="text-[11px] sm:text-xs text-emerald-50 mt-0.5 truncate">
+            Pemantauan Total Sessions, topik Mandatory / Other Training / Roleplay, serta pencapaian jam Store Trainer.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 no-print">
+        <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
           <div class="relative">
             <label for="summaryExportDropdown" class="sr-only">Pilih Format Export Laporan</label>
             <select
               id="summaryExportDropdown"
-              class="pnr-orange-field px-4 py-2.5 pr-9 text-xs sm:text-sm font-extrabold text-slate-900 shadow-md cursor-pointer">
+              class="pnr-orange-field px-3 py-1.5 pr-8 text-xs font-extrabold text-slate-900 shadow-sm cursor-pointer !rounded-xl">
               <option value="" selected>⬇ Export Laporan...</option>
               <option value="excel_matrix">📗 Export Excel Matrix Recap (.xls)</option>
               <option value="ppt">📊 Export PPT Presentasi (.ppt)</option>
@@ -942,37 +944,37 @@
         </div>
       </div>
 
-      <!-- Summary Filters (Otomatis Bulan Berjalan + Trainer Region + Store + Modul + Kuartal) -->
-      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 no-print">
+      <!-- Summary Filters (Compact Bar) -->
+      <div class="rounded-2xl bg-white/95 border-2 border-sky-200 p-2.5 sm:p-3 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 no-print">
         <div>
-          <label for="summaryFilterMonth" class="block text-xs font-extrabold text-slate-700 mb-1">Periode Bulan (Otomatis)</label>
-          <select id="summaryFilterMonth" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+          <label for="summaryFilterMonth" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Periode Bulan (Otomatis)</label>
+          <select id="summaryFilterMonth" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
             <option value="ALL">Semua Periode</option>
           </select>
         </div>
         <div>
-          <label for="summaryFilterTrainerRegion" class="block text-xs font-extrabold text-slate-700 mb-1">Trainer Region</label>
-          <select id="summaryFilterTrainerRegion" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+          <label for="summaryFilterTrainerRegion" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Trainer Region</label>
+          <select id="summaryFilterTrainerRegion" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
             <option value="ALL">Semua Trainer Region</option>
           </select>
         </div>
         <div>
-          <label for="summaryFilterStore" class="block text-xs font-extrabold text-slate-700 mb-1">Lokasi Store</label>
-          <select id="summaryFilterStore" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+          <label for="summaryFilterStore" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Lokasi Store</label>
+          <select id="summaryFilterStore" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
             <option value="ALL">Semua Store</option>
           </select>
         </div>
         <div>
-          <label for="summaryFilterModule" class="block text-xs font-extrabold text-slate-700 mb-1">Kategori Modul</label>
-          <select id="summaryFilterModule" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+          <label for="summaryFilterModule" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Kategori Modul</label>
+          <select id="summaryFilterModule" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
             <option value="ALL">Semua Modul</option>
             <option value="Mandatory">Mandatory</option>
             <option value="Other">Other</option>
           </select>
         </div>
         <div>
-          <label for="summaryQuarterSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Kuartal Excel Matrix</label>
-          <select id="summaryQuarterSelect" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+          <label for="summaryQuarterSelect" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Kuartal Excel Matrix</label>
+          <select id="summaryQuarterSelect" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
             <option value="Q1">Q1 (Jan - Mar)</option>
             <option value="Q2">Q2 (Apr - Jun)</option>
             <option value="Q3">Q3 (Jul - Sep)</option>
@@ -981,96 +983,105 @@
         </div>
       </div>
 
-      <!-- 7 Requested Executive KPI Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
-        <div class="rounded-2xl bg-white/95 border-2 border-sky-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Sessions</span>
-          <p id="kpiTotalSessions" class="text-2xl font-extrabold text-sky-700 mt-1">0</p>
-          <p id="kpiTotalSessionsSub" class="text-[11px] text-slate-600 mt-0.5">0 Delivered • 0 Plan</p>
+      <!-- 7 Compact Executive KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <div class="rounded-xl bg-white/95 border border-sky-200 px-3 py-2 shadow-2xs">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Total Sessions</span>
+          <p id="kpiTotalSessions" class="text-lg sm:text-xl font-extrabold text-sky-700 mt-0.5 leading-tight">0</p>
+          <p id="kpiTotalSessionsSub" class="text-[10px] text-slate-600 mt-0.5 truncate">0 Delivered • 0 Plan</p>
         </div>
-        <div class="rounded-2xl bg-white/95 border-2 border-emerald-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Topic Mandatory</span>
-          <p id="kpiTopicMandatory" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
-          <p id="kpiTopicMandatorySub" class="text-[11px] text-slate-600 mt-0.5">0 Sesi Mandatory</p>
+        <div class="rounded-xl bg-white/95 border border-emerald-200 px-3 py-2 shadow-2xs">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Topic Mandatory</span>
+          <p id="kpiTopicMandatory" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5 leading-tight">0</p>
+          <p id="kpiTopicMandatorySub" class="text-[10px] text-slate-600 mt-0.5 truncate">0 Sesi Mandatory</p>
         </div>
-        <div class="rounded-2xl bg-white/95 border-2 border-teal-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Topic Other Training</span>
-          <p id="kpiTopicOtherTraining" class="text-2xl font-extrabold text-teal-700 mt-1">0</p>
-          <p id="kpiTopicOtherTrainingSub" class="text-[11px] text-slate-600 mt-0.5">0 Sesi Other Training</p>
+        <div class="rounded-xl bg-white/95 border border-teal-200 px-3 py-2 shadow-2xs">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Other Training</span>
+          <p id="kpiTopicOtherTraining" class="text-lg sm:text-xl font-extrabold text-teal-700 mt-0.5 leading-tight">0</p>
+          <p id="kpiTopicOtherTrainingSub" class="text-[10px] text-slate-600 mt-0.5 truncate">0 Sesi Other Training</p>
         </div>
-        <div class="rounded-2xl bg-white/95 border-2 border-indigo-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Topic Other Roleplay</span>
-          <p id="kpiTopicOtherRoleplay" class="text-2xl font-extrabold text-indigo-700 mt-1">0</p>
-          <p id="kpiTopicOtherRoleplaySub" class="text-[11px] text-slate-600 mt-0.5">0 Sesi Roleplay</p>
+        <div class="rounded-xl bg-white/95 border border-indigo-200 px-3 py-2 shadow-2xs">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Other Roleplay</span>
+          <p id="kpiTopicOtherRoleplay" class="text-lg sm:text-xl font-extrabold text-indigo-700 mt-0.5 leading-tight">0</p>
+          <p id="kpiTopicOtherRoleplaySub" class="text-[10px] text-slate-600 mt-0.5 truncate">0 Sesi Roleplay</p>
         </div>
-        <div class="rounded-2xl bg-white/95 border-2 border-orange-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Hours</span>
-          <p id="kpiTotalHours" class="text-2xl font-extrabold text-orange-600 mt-1">0 Jam</p>
-          <p id="kpiTotalHoursSub" class="text-[11px] text-slate-600 mt-0.5">Akumulasi Sesi × 3</p>
+        <div class="rounded-xl bg-white/95 border border-orange-200 px-3 py-2 shadow-2xs">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Total Hours</span>
+          <p id="kpiTotalHours" class="text-lg sm:text-xl font-extrabold text-orange-600 mt-0.5 leading-tight">0 Jam</p>
+          <p id="kpiTotalHoursSub" class="text-[10px] text-slate-600 mt-0.5 truncate">Akumulasi Sesi × 3</p>
         </div>
-        <div class="rounded-2xl bg-white/95 border-2 border-amber-300 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Min TARGET Hours / Mo</span>
-          <p id="kpiMinTargetHours" class="text-2xl font-extrabold text-amber-700 mt-1">0 Jam</p>
-          <p id="kpiMinTargetHoursSub" class="text-[11px] text-slate-600 mt-0.5">ROUNDUP(3+((Emp-1)×1.5))</p>
+        <div class="rounded-xl bg-white/95 border border-amber-300 px-3 py-2 shadow-2xs">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Min Target / Mo</span>
+          <p id="kpiMinTargetHours" class="text-lg sm:text-xl font-extrabold text-amber-700 mt-0.5 leading-tight">0 Jam</p>
+          <p id="kpiMinTargetHoursSub" class="text-[10px] text-slate-600 mt-0.5 truncate">ROUNDUP(3+((Emp-1)×1.5))</p>
         </div>
-        <div class="col-span-2 sm:col-span-1 rounded-2xl bg-white/95 border-2 border-emerald-400 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Achievement (%)</span>
-          <p id="kpiAchievementPct" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</p>
-          <p id="kpiAchievementSub" class="text-[11px] text-slate-600 mt-0.5">Realisasi vs Min Target</p>
+        <div class="col-span-2 sm:col-span-2 lg:col-span-1 rounded-xl bg-white/95 border-2 border-emerald-400 px-3 py-2 shadow-2xs">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Achievement (%)</span>
+          <p id="kpiAchievementPct" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5 leading-tight">0%</p>
+          <p id="kpiAchievementSub" class="text-[10px] text-slate-600 mt-0.5 truncate">Realisasi vs Min Target</p>
         </div>
-        <div class="col-span-2 sm:col-span-3 lg:col-span-7 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-emerald-50 border border-amber-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="col-span-2 sm:col-span-4 lg:col-span-7 rounded-xl bg-gradient-to-r from-amber-50 via-orange-50 to-emerald-50 border border-amber-300 px-3.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span class="font-extrabold text-slate-800">Ringkasan Target Jam Bulanan (Min vs Max Ideal):</span>
           <span id="kpiTargetRangeSummary" class="font-extrabold text-amber-900">Min: 0 Jam • Max Ideal: 0 Jam</span>
         </div>
       </div>
 
-      <!-- Store & Trainer Operational Recap Table -->
-      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-5 shadow-md space-y-3">
+      <!-- Training Manager Audit Panel (3 Audit Cards Placed Above Recap Table) -->
+      <div id="summaryAuditGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-white/95 border-2 border-orange-200 p-3.5 shadow-sm space-y-2">
+          <h3 class="text-xs sm:text-sm font-extrabold text-orange-900">Sesi Berstatus Planning (Belum Realisasi Delivered)</h3>
+          <div id="auditPendingPlanningList" class="text-[11px] text-slate-700 space-y-1 max-h-40 overflow-y-auto"></div>
+        </div>
+        <div class="rounded-2xl bg-white/95 border-2 border-emerald-200 p-3.5 shadow-sm space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-extrabold text-emerald-900">Store dengan Store Trainer Tanpa Aktivitas Pada Periode Ini</h3>
+            <button
+              id="btnCopyZeroActivityWa"
+              type="button"
+              title="Salin daftar store tanpa aktivitas ke clipboard (format WhatsApp)"
+              class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-[10px] font-extrabold shadow-2xs transition cursor-pointer shrink-0 inline-flex items-center gap-1">
+              <span>📋 Copy WA</span>
+            </button>
+          </div>
+          <div id="auditZeroActivityList" class="text-[11px] text-slate-700 space-y-1 max-h-40 overflow-y-auto"></div>
+        </div>
+        <div class="rounded-2xl bg-white/95 border-2 border-pink-300 p-3.5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-extrabold text-pink-900">Toko Belum Memiliki Store Trainer</h3>
+            <span id="auditNoTrainerCountBadge" class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-800 text-[10px] font-extrabold shrink-0">0 Toko</span>
+          </div>
+          <div id="auditNoTrainerList" class="text-[11px] text-slate-700 space-y-1 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- Store & Trainer Operational Recap Table (Positioned at the Very Bottom of Summary View) -->
+      <div class="rounded-2xl bg-white/95 border-2 border-sky-200 p-3 sm:p-3.5 shadow-sm space-y-2">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Rekapitulasi Per Store &amp; Store Trainer</h3>
-            <p class="text-xs text-slate-500">Min Target = <code>ROUNDUP(3 + ((Emp - 1) × 1,5), 0)</code> • Max Ideal = kelipatan sesi 3 jam di atas Min Target</p>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight">Rekapitulasi Per Store &amp; Store Trainer</h3>
+            <p class="text-[11px] text-slate-500">Min Target = <code>ROUNDUP(3 + ((Emp - 1) × 1,5), 0)</code> • Max Ideal = kelipatan sesi 3 jam di atas Min Target</p>
           </div>
-          <span id="summaryStoreTrainerCountBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">
+          <span id="summaryStoreTrainerCountBadge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[11px] font-extrabold">
             0 Toko dengan Store Trainer
           </span>
         </div>
-        <div class="overflow-x-auto max-h-[520px] overflow-y-auto rounded-2xl border border-sky-100">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <div class="overflow-x-auto max-h-[340px] overflow-y-auto rounded-xl border border-sky-100">
+          <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="bg-sky-50 border-b-2 border-sky-200 text-slate-800">
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold">Lokasi Store</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold">Store Trainer</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Emp</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Total Sesi</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Mandatory / Other / Roleplay</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Total Hours</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Min Target / Mo</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Max Target / Mo</th>
-                <th class="sticky-top-header bg-sky-50 py-2.5 px-3 font-extrabold text-center">Achievement</th>
+              <tr class="bg-sky-50 border-b border-sky-200 text-slate-800 text-[11px]">
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2.5 font-extrabold">Lokasi Store</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2.5 font-extrabold">Store Trainer</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2 font-extrabold text-center">Emp</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2 font-extrabold text-center">Sesi</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2 font-extrabold text-center">M / T / R</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2 font-extrabold text-center">Hours</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2 font-extrabold text-center">Min / Mo</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2 font-extrabold text-center">Max / Mo</th>
+                <th class="sticky-top-header bg-sky-50 py-1.5 px-2 font-extrabold text-center">Achievement</th>
               </tr>
             </thead>
             <tbody id="summaryStoreRecapBody" class="divide-y divide-slate-100"></tbody>
           </table>
-        </div>
-      </div>
-
-      <!-- Training Manager Audit Panel -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="rounded-3xl bg-white/95 border-2 border-orange-200 p-5 shadow-md space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-orange-900">Sesi Berstatus Planning (Belum Realisasi Delivered)</h3>
-          <div id="auditPendingPlanningList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
-        </div>
-        <div class="rounded-3xl bg-white/95 border-2 border-emerald-200 p-5 shadow-md space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-emerald-900">Store dengan Store Trainer Tanpa Aktivitas Pada Periode Ini</h3>
-          <div id="auditZeroActivityList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
-        </div>
-        <div class="rounded-3xl bg-white/95 border-2 border-pink-300 p-5 shadow-md space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-extrabold text-pink-900">Toko Belum Memiliki Store Trainer</h3>
-            <span id="auditNoTrainerCountBadge" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800 text-xs font-extrabold shrink-0">0 Toko</span>
-          </div>
-          <div id="auditNoTrainerList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
         </div>
       </div>
     </section>
@@ -1078,80 +1089,82 @@
     <!-- ===================================================================== -->
     <!-- VIEW 4: KEDISIPLINAN PELATIHAN (MATRIKS KALENDER HARIAN 01 - 31)       -->
     <!-- ===================================================================== -->
-    <section id="viewDiscipline" class="hidden space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 text-white p-5 sm:p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div>
-          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full mb-1.5">
-            Training &amp; Roleplay Daily Discipline Tracker
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Kedisiplinan Pelatihan Harian
-          </h2>
-          <p class="text-xs sm:text-sm text-sky-50 mt-1">
-            Pemantauan jadwal dan realisasi kegiatan <strong>Training</strong> maupun <strong>Roleplay</strong> sepanjang bulan berjalan per kode store (Tanggal 01 – 31).
+    <section id="viewDiscipline" class="hidden space-y-4">
+      <div class="rounded-2xl bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 text-white px-4 py-3 sm:px-5 sm:py-3.5 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">
+              Daily Discipline Tracker
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">
+              Kedisiplinan Pelatihan Harian
+            </h2>
+          </div>
+          <p class="text-[11px] sm:text-xs text-sky-50 mt-0.5 truncate">
+            Jadwal &amp; realisasi <strong>Training</strong> / <strong>Roleplay</strong> per Store Trainer &amp; kode store (Tanggal 01 – 31).
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-          <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white shadow-xs">M = Mandatory</span>
-          <span class="px-3 py-1.5 rounded-xl bg-sky-500 text-white shadow-xs">T = Other Training</span>
-          <span class="px-3 py-1.5 rounded-xl bg-orange-500 text-white shadow-xs">R = Other Roleplay</span>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold shrink-0">
+          <span class="px-2 py-1 rounded-lg bg-emerald-500 text-white shadow-2xs">M = Mandatory</span>
+          <span class="px-2 py-1 rounded-lg bg-sky-500 text-white shadow-2xs">T = Other Training</span>
+          <span class="px-2 py-1 rounded-lg bg-orange-500 text-white shadow-2xs">R = Other Roleplay</span>
         </div>
       </div>
 
-      <!-- Discipline Filters -->
-      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <!-- Discipline Filters (Compact Bar) -->
+      <div class="rounded-2xl bg-white/95 border-2 border-sky-200 p-2.5 sm:p-3 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
         <div>
-          <label for="disciplineFilterMonth" class="block text-xs font-extrabold text-slate-700 mb-1">Periode Bulan (Otomatis)</label>
-          <select id="disciplineFilterMonth" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold"></select>
+          <label for="disciplineFilterMonth" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Periode Bulan</label>
+          <select id="disciplineFilterMonth" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg"></select>
         </div>
         <div>
-          <label for="disciplineFilterTrainerRegion" class="block text-xs font-extrabold text-slate-700 mb-1">Trainer Region</label>
-          <select id="disciplineFilterTrainerRegion" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+          <label for="disciplineFilterTrainerRegion" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Trainer Region</label>
+          <select id="disciplineFilterTrainerRegion" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
             <option value="ALL">Semua Trainer Region</option>
           </select>
         </div>
         <div>
-          <label for="disciplineFilterTrainerStatus" class="block text-xs font-extrabold text-slate-700 mb-1">Status Store Trainer</label>
-          <select id="disciplineFilterTrainerStatus" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+          <label for="disciplineFilterTrainerStatus" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Status Store Trainer</label>
+          <select id="disciplineFilterTrainerStatus" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
             <option value="ALL">Semua Store</option>
             <option value="NO_TRAINER">Belum Ada Store Trainer</option>
             <option value="HAS_TRAINER">Sudah Ada Store Trainer</option>
           </select>
         </div>
         <div>
-          <label for="disciplineFilterActivityType" class="block text-xs font-extrabold text-slate-700 mb-1">Jenis Kegiatan</label>
-          <select id="disciplineFilterActivityType" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
-            <option value="ALL">Semua Kegiatan (Mandatory, Training &amp; Roleplay)</option>
+          <label for="disciplineFilterActivityType" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Jenis Kegiatan</label>
+          <select id="disciplineFilterActivityType" class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-bold !rounded-lg">
+            <option value="ALL">Semua Kegiatan (M, T &amp; R)</option>
             <option value="MANDATORY">Mandatory Saja (M)</option>
             <option value="TRAINING">Other Training Saja (T)</option>
             <option value="ROLEPLAY">Other Roleplay Saja (R)</option>
           </select>
         </div>
         <div>
-          <label for="disciplineSearchStore" class="block text-xs font-extrabold text-slate-700 mb-1">Cari Kode / Nama Store / Trainer</label>
+          <label for="disciplineSearchStore" class="block text-[10px] font-extrabold text-slate-700 mb-0.5">Cari Trainer / Kode / Store</label>
           <input
             id="disciplineSearchStore"
             type="text"
-            placeholder="Ketik kode store, nama store, atau trainer..."
-            class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-semibold"
+            placeholder="Nama trainer, kode store, store..."
+            class="w-full pnr-orange-field px-2.5 py-1.5 text-xs font-semibold !rounded-lg"
           />
         </div>
       </div>
 
-      <!-- Daily Matrix Table (NO | KODE / NAMA STORE | TOTAL SESI | 01 .. 31) -->
-      <div class="rounded-3xl bg-white/95 border-2 border-sky-300 shadow-md overflow-hidden">
-        <div class="px-5 py-3.5 bg-sky-50/80 border-b border-sky-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <!-- Daily Matrix Table (NO | STORE TRAINER / KODE STORE | TOTAL SESI | 01 .. 31) -->
+      <div class="rounded-2xl bg-white/95 border-2 border-sky-300 shadow-sm overflow-hidden">
+        <div class="px-3.5 py-2 bg-sky-50/80 border-b border-sky-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div class="font-extrabold text-sky-950">
-            Matriks Kegiatan Harian — <span id="disciplineActivePeriodTitle" class="text-orange-700"></span>
+            Matriks Harian — <span id="disciplineActivePeriodTitle" class="text-orange-700"></span>
           </div>
           <div class="text-slate-600 font-semibold">
-            Dicocokkan berdasarkan <strong>Kode Toko</strong> • Klik sel berwarna untuk detail
+            Dicocokkan berdasarkan <strong>Kode Toko</strong> • Klik badge tanggal untuk detail
           </div>
         </div>
 
-        <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
-          <table class="w-full border-collapse text-xs">
+        <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+          <table class="w-full border-collapse text-[11px]">
             <thead id="disciplineMatrixHead"></thead>
             <tbody id="disciplineMatrixBody" class="divide-y divide-slate-200"></tbody>
           </table>
@@ -1911,6 +1924,7 @@
 
     function startSyncProgressBar() {
       const fillEl = document.getElementById('syncProgressFill');
+      const labelEl = document.getElementById('syncBtnLabel');
       const badgeEl = document.getElementById('syncProgressBadge');
       const trackEl = document.getElementById('syncProgressTrack');
       const barLineEl = document.getElementById('syncProgressBarLine');
@@ -1927,6 +1941,7 @@
       if (syncProgressTimerId) clearInterval(syncProgressTimerId);
 
       if (fillEl) { fillEl.classList.remove('hidden'); fillEl.style.width = `${pct}%`; }
+      if (labelEl) labelEl.classList.add('hidden');
       if (badgeEl) badgeEl.classList.remove('hidden');
       if (trackEl) trackEl.classList.remove('hidden');
       if (iconEl) iconEl.classList.add('animate-spin');
@@ -1950,6 +1965,7 @@
 
     function finishSyncProgressBar(startTime) {
       const fillEl = document.getElementById('syncProgressFill');
+      const labelEl = document.getElementById('syncBtnLabel');
       const badgeEl = document.getElementById('syncProgressBadge');
       const trackEl = document.getElementById('syncProgressTrack');
       const barLineEl = document.getElementById('syncProgressBarLine');
@@ -1974,6 +1990,7 @@
         if (badgeEl) badgeEl.classList.add('hidden');
         if (trackEl) trackEl.classList.add('hidden');
         if (barLineEl) barLineEl.style.width = '0%';
+        if (labelEl) labelEl.classList.remove('hidden');
       }, 650);
     }
 
@@ -2013,16 +2030,9 @@
 
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
-        if (source === 'manual') {
-          const photoCount = getPhotoRecords().length;
-          showBanner('success', 'Sinkronisasi Selesai (100%)', `Sebanyak <strong>${pnrRecords.length}</strong> data sesi (${photoCount} sesi berfoto) dimuat dalam ${document.getElementById('syncProgressTimer').textContent}.`);
-        }
       } catch (err) {
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
-        if (source === 'manual') {
-          showBanner('info', 'Sinkronisasi Selesai (100%)', `Menampilkan ${pnrRecords.length} data tersimpan dalam ${document.getElementById('syncProgressTimer').textContent}.`);
-        }
       } finally {
         isSyncActive = false;
       }
@@ -2061,8 +2071,8 @@
             : 'nav-view-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer';
         } else {
           btn.className = isCurrent
-            ? 'nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer'
-            : 'nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer';
+            ? 'nav-view-btn px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer'
+            : 'nav-view-btn px-2.5 lg:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all text-slate-700 hover:bg-white/70 cursor-pointer';
         }
       });
 
@@ -3105,7 +3115,7 @@
       const tbody = document.getElementById('summaryStoreRecapBody');
       recapRows.sort((a, b) => b.hours - a.hours || a.store.localeCompare(b.store));
       if (!recapRows.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-5 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
       } else {
         tbody.innerHTML = recapRows.map((row) => {
           const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
@@ -3113,21 +3123,21 @@
             ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
             : (ach >= 50 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-pink-100 text-pink-800 border-pink-300');
           return `
-            <tr class="hover:bg-sky-50/50">
-              <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(row.store)}</td>
-              <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(row.trainerName)}</td>
-              <td class="py-2.5 px-3 text-center font-bold text-slate-700">${row.empCount}</td>
-              <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${row.sessions}</td>
-              <td class="py-2.5 px-3 text-center font-bold text-xs">
-                <span class="text-emerald-700">${row.mandatoryCount} M</span> •
-                <span class="text-sky-700">${row.otherTrainCount} T</span> •
-                <span class="text-orange-600">${row.roleplayCount} R</span>
+            <tr class="hover:bg-sky-50/50 text-xs">
+              <td class="py-1.5 px-2.5 font-bold text-slate-900 leading-tight">${escapeHtml(row.store)}</td>
+              <td class="py-1.5 px-2.5 font-semibold text-slate-700 leading-tight">${escapeHtml(row.trainerName)}</td>
+              <td class="py-1.5 px-2 text-center font-bold text-slate-700">${row.empCount}</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-slate-900">${row.sessions}</td>
+              <td class="py-1.5 px-2 text-center font-bold text-[11px] whitespace-nowrap">
+                <span class="text-emerald-700">${row.mandatoryCount}M</span> •
+                <span class="text-sky-700">${row.otherTrainCount}T</span> •
+                <span class="text-orange-600">${row.roleplayCount}R</span>
               </td>
-              <td class="py-2.5 px-3 text-center font-extrabold text-orange-700">${row.hours} Jam</td>
-              <td class="py-2.5 px-3 text-center font-extrabold text-amber-800">${row.minTargetHours} Jam</td>
-              <td class="py-2.5 px-3 text-center font-extrabold text-sky-800">${row.maxTargetHours} Jam</td>
-              <td class="py-2.5 px-3 text-center">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${achBadgeClass}">${ach}%</span>
+              <td class="py-1.5 px-2 text-center font-extrabold text-orange-700 whitespace-nowrap">${row.hours} Jam</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-amber-800 whitespace-nowrap">${row.minTargetHours} Jam</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-sky-800 whitespace-nowrap">${row.maxTargetHours} Jam</td>
+              <td class="py-1.5 px-2 text-center">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${achBadgeClass}">${ach}%</span>
               </td>
             </tr>
           `;
@@ -3140,6 +3150,7 @@
         : `<p class="text-slate-500 italic">Semua sesi pada periode ini sudah berstatus Delivered.</p>`;
 
       const zeroStores = scopedStoresWithTrainer.filter((s) => !records.some((r) => doesRecordMatchStoreEntry(r, s)));
+      window.__latestZeroActivityStores = zeroStores;
       const zeroListEl = document.getElementById('auditZeroActivityList');
       zeroListEl.innerHTML = zeroStores.length
         ? zeroStores.map((s) => `<div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 font-semibold">${escapeHtml(s.store)} <span class="text-slate-500 font-normal">(${escapeHtml(s.storeTrainers.join(', '))})</span></div>`).join('')
@@ -3317,54 +3328,309 @@
 
     function exportSummaryPptPresentation() {
       const records = getFilteredSummaryRecords();
-      const periodLabel = document.getElementById('summaryFilterMonth').value || 'Semua Periode';
-      const delivered = records.filter((r) => r.status === 'Delivered').length;
-      const planned = records.filter((r) => r.status === 'Planning').length;
-      const totalHours = Number(records.reduce((a, r) => a + (Number(r.hours) || 0), 0).toFixed(1));
+      const rawPeriodVal = document.getElementById('summaryFilterMonth').value || getCurrentCalendarMonthLabel();
+      const targetPeriodLabel = rawPeriodVal === 'ALL' ? getCurrentCalendarMonthLabel() : rawPeriodVal;
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value || 'ALL';
+      const storeVal = document.getElementById('summaryFilterStore').value || 'ALL';
+      const modVal = document.getElementById('summaryFilterModule').value || 'ALL';
+
+      const delivered = records.filter((r) => r.status === 'Delivered');
+      const planned = records.filter((r) => r.status === 'Planning');
+      const totalSessionsCount = records.length;
+
+      const mandatoryRecs = records.filter((r) => classifyTopicCategory(r) === 'MANDATORY');
+      const otherTrainingRecs = records.filter((r) => classifyTopicCategory(r) === 'TRAINING');
+      const otherRoleplayRecs = records.filter((r) => classifyTopicCategory(r) === 'ROLEPLAY');
+
+      const uniqueMandatoryTopics = new Set(mandatoryRecs.map((r) => r.topic).filter(Boolean)).size;
+      const uniqueOtherTrainingTopics = new Set(otherTrainingRecs.map((r) => r.topic).filter(Boolean)).size;
+      const uniqueOtherRoleplayTopics = new Set(otherRoleplayRecs.map((r) => r.topic).filter(Boolean)).size;
+
+      const totalHours = Number(records.reduce((a, r) => a + (Number(r.hours) || 0), 0).toFixed(2));
       const totalTrained = records.reduce((a, r) => a + (Number(r.totalStaffTrained) || 0), 0);
+
+      const storeDir = buildStoreDirectory();
+      const scopedStoresWithTrainer = Array.from(storeDir.values()).filter((s) => {
+        if (s.storeTrainers.length === 0) return false;
+        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
+        return true;
+      });
+
+      let totalMinTargetHours = 0;
+      let totalMaxTargetHours = 0;
+      const recapRows = [];
+      const claimedRecordIds = new Set();
+
+      scopedStoresWithTrainer.forEach((s) => {
+        const matchedRecs = records.filter((r) => doesRecordMatchStoreEntry(r, s));
+        matchedRecs.forEach((r) => claimedRecordIds.add(r.id));
+        const latestRec = matchedRecs.find((r) => Number(r.totalEmployee) > 0);
+        const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
+        const minTarget = calculateStoreMinTargetHours(empCount);
+        const maxTarget = calculateStoreMaxTargetHours(empCount);
+        totalMinTargetHours += minTarget;
+        totalMaxTargetHours += maxTarget;
+
+        let mandatoryCount = 0;
+        let otherTrainCount = 0;
+        let roleplayCount = 0;
+        let hours = 0;
+        matchedRecs.forEach((r) => {
+          const cat = classifyTopicCategory(r);
+          if (cat === 'MANDATORY') mandatoryCount += 1;
+          else if (cat === 'ROLEPLAY') roleplayCount += 1;
+          else otherTrainCount += 1;
+          hours = Number((hours + (Number(r.hours) || 0)).toFixed(2));
+        });
+
+        recapRows.push({
+          store: s.store,
+          trainerName: s.storeTrainers.join(', '),
+          empCount,
+          sessions: matchedRecs.length,
+          mandatoryCount,
+          otherTrainCount,
+          roleplayCount,
+          hours,
+          minTargetHours: minTarget,
+          maxTargetHours: maxTarget
+        });
+      });
+
+      const extraMap = new Map();
+      records.filter((r) => !claimedRecordIds.has(r.id)).forEach((r) => {
+        const key = extractStoreCode(r.store) || normalizeKeyText(r.store || r.trainerName || 'Lainnya');
+        if (!extraMap.has(key)) {
+          extraMap.set(key, {
+            store: r.store || '-',
+            trainerName: r.trainerName || '-',
+            empCount: Number(r.totalEmployee) || 0,
+            sessions: 0,
+            mandatoryCount: 0,
+            otherTrainCount: 0,
+            roleplayCount: 0,
+            hours: 0,
+            minTargetHours: 0,
+            maxTargetHours: 0
+          });
+        }
+        const entry = extraMap.get(key);
+        entry.sessions += 1;
+        const cat = classifyTopicCategory(r);
+        if (cat === 'MANDATORY') entry.mandatoryCount += 1;
+        else if (cat === 'ROLEPLAY') entry.roleplayCount += 1;
+        else entry.otherTrainCount += 1;
+        entry.hours = Number((entry.hours + (Number(r.hours) || 0)).toFixed(2));
+      });
+      extraMap.forEach((v) => recapRows.push(v));
+      recapRows.sort((a, b) => b.hours - a.hours || a.store.localeCompare(b.store));
+
+      const achievementPct = totalMinTargetHours > 0 ? Math.round((totalHours / totalMinTargetHours) * 100) : 0;
+      const zeroStores = scopedStoresWithTrainer.filter((s) => !records.some((r) => doesRecordMatchStoreEntry(r, s)));
+      const storesWithoutTrainer = Array.from(storeDir.values()).filter((s) => {
+        if (s.storeTrainers.length > 0) return false;
+        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
+        return true;
+      });
+
+      // Slide 2 Data: Kedisiplinan Pelatihan Harian (01 - 31)
+      const { monthIdx, year } = parseMonthYearFromLabel(targetPeriodLabel);
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+      const disciplineStores = Array.from(storeDir.values())
+        .filter((s) => {
+          if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+          if (storeVal !== 'ALL' && s.store !== storeVal) return false;
+          return true;
+        })
+        .sort((a, b) => a.store.localeCompare(b.store));
+
+      const monthDisciplineRecords = pnrRecords.filter((rec) => {
+        const parts = extractDatePartsFromRecord(rec);
+        if (parts.monthIdx !== monthIdx || parts.year !== year) return false;
+        if (modVal !== 'ALL' && rec.modules !== modVal) return false;
+        return true;
+      });
+
+      let dayHeaderCells = '';
+      for (let d = 1; d <= daysInMonth; d++) {
+        dayHeaderCells += `<th style="background:#0369a1;color:#ffffff;font-size:8pt;padding:3px 2px;text-align:center;width:22px;">${String(d).padStart(2, '0')}</th>`;
+      }
+
+      const disciplineMatrixRowsHtml = disciplineStores.map((storeInfo, idx) => {
+        const storeRecs = monthDisciplineRecords.filter((r) => doesRecordMatchStoreEntry(r, storeInfo));
+        const byDay = new Map();
+        storeRecs.forEach((r) => {
+          const { day } = extractDatePartsFromRecord(r);
+          if (!byDay.has(day)) byDay.set(day, []);
+          byDay.get(day).push(r);
+        });
+
+        const storeHours = Number(storeRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
+        const latestEmpRec = storeRecs.find((r) => Number(r.totalEmployee) > 0);
+        const empForTarget = storeInfo.headcount > 0 ? storeInfo.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
+        const minTarget = storeInfo.storeTrainers.length > 0 ? calculateStoreMinTargetHours(empForTarget) : 0;
+        const pct = minTarget > 0 ? Math.round((storeHours / minTarget) * 100) : (storeRecs.length > 0 ? 100 : 0);
+
+        let dayCells = '';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dayRecs = byDay.get(d) || [];
+          if (!dayRecs.length) {
+            dayCells += `<td style="text-align:center;font-size:8pt;color:#cbd5e1;padding:2px;">·</td>`;
+          } else {
+            const codes = Array.from(new Set(dayRecs.map((r) => {
+              const c = classifyTopicCategory(r);
+              return c === 'MANDATORY' ? 'M' : (c === 'ROLEPLAY' ? 'R' : 'T');
+            })));
+            const bg = codes.includes('M') ? '#10b981' : (codes.includes('R') ? '#f97316' : '#0ea5e9');
+            dayCells += `<td style="background:${bg};color:#ffffff;font-weight:bold;font-size:8pt;text-align:center;padding:2px;">${codes.join('+')}</td>`;
+          }
+        }
+
+        const trainerLabel = storeInfo.storeTrainers.length > 0 ? storeInfo.storeTrainers.join(', ') : 'Belum ada Store Trainer';
+        return `
+          <tr>
+            <td style="text-align:center;font-size:8.5pt;font-weight:bold;padding:3px;">${idx + 1}</td>
+            <td style="font-size:8.5pt;padding:3px 5px;">
+              <strong>${escapeHtml(trainerLabel)}</strong><br/>
+              <span style="color:#64748b;font-size:7.5pt;">${escapeHtml(storeInfo.store)}</span>
+            </td>
+            <td style="text-align:center;font-size:8.5pt;font-weight:bold;padding:3px;">
+              ${storeRecs.length} Sesi (${pct}%)<br/>
+              <span style="color:#0369a1;font-size:7.5pt;">${minTarget > 0 ? `${storeHours}/${minTarget}j` : `${storeHours}j`}</span>
+            </td>
+            ${dayCells}
+          </tr>
+        `;
+      }).join('');
+
+      const scopeSummaryText = [
+        `Periode: ${rawPeriodVal === 'ALL' ? 'Semua Periode' : rawPeriodVal}`,
+        `Trainer Region: ${trRegVal === 'ALL' ? 'Semua' : trRegVal}`,
+        `Store: ${storeVal === 'ALL' ? 'Semua' : storeVal}`,
+        `Modul: ${modVal === 'ALL' ? 'Semua' : modVal}`
+      ].join(' | ');
 
       const pptHtml = `
         <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:p="urn:schemas-microsoft-com:office:powerpoint" xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="utf-8"><title>Presentasi Plan And Result - ${escapeHtml(periodLabel)}</title></head>
-        <body style="font-family:Calibri,Arial,sans-serif;color:#0f172a;padding:24px;">
-          <div style="background:#059669;color:#ffffff;padding:28px;border-radius:12px;margin-bottom:24px;">
-            <h1 style="margin:0;font-size:28px;">PLAN AND RESULT — EXECUTIVE TRAINING REPORT</h1>
-            <p style="margin:8px 0 0;font-size:16px;">Periode: ${escapeHtml(periodLabel)} | Total Sesi: ${records.length} | Delivered: ${delivered} | Planning: ${planned}</p>
-          </div>
-          <table border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:24px;">
-            <tr style="background:#e0f2fe;">
-              <th>Total Sesi</th><th>Delivered</th><th>Planning</th><th>Total Durasi (Jam)</th><th>Total Peserta Terlatih</th>
-            </tr>
-            <tr style="text-align:center;font-weight:bold;font-size:18px;">
-              <td>${records.length}</td><td>${delivered}</td><td>${planned}</td><td>${totalHours} Jam</td><td>${totalTrained}</td>
-            </tr>
-          </table>
-          <h2 style="font-size:20px;color:#0369a1;">Detail Pelaksanaan Per Store &amp; Trainer</h2>
-          <table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:13px;">
-            <tr style="background:#fff7ed;">
-              <th>Lokasi Store</th><th>Nama Trainer</th><th>Kategori</th><th>Topik</th><th>Metode</th><th>Jam</th><th>Status</th><th>Pre → Post</th>
-            </tr>
-            ${records.map((r) => `
-              <tr>
-                <td>${escapeHtml(r.store)}</td>
-                <td>${escapeHtml(r.trainerName)}</td>
-                <td>${escapeHtml(r.modules)}</td>
-                <td>${escapeHtml(r.topic)}</td>
-                <td>${escapeHtml(r.trainingType)}</td>
-                <td>${r.hours}</td>
-                <td>${escapeHtml(r.status)}</td>
-                <td>${escapeHtml(String(r.preScore))} → ${escapeHtml(String(r.postScore))}</td>
+        <head>
+          <meta charset="utf-8">
+          <title>Presentasi Plan And Result - ${escapeHtml(targetPeriodLabel)}</title>
+          <style>
+            @page { size: landscape; margin: 0.4in; }
+            body { font-family: Calibri, Arial, sans-serif; color: #0f172a; margin: 0; padding: 16px; }
+            .slide { page-break-after: always; margin-bottom: 28px; }
+            .slide:last-child { page-break-after: auto; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #cbd5e1; }
+          </style>
+        </head>
+        <body>
+          <!-- SLIDE 1: RINGKASAN KINERJA -->
+          <div class="slide">
+            <div style="background:#059669;color:#ffffff;padding:18px 22px;border-radius:10px;margin-bottom:14px;">
+              <h1 style="margin:0;font-size:22pt;">SLIDE 1: RINGKASAN KINERJA PELATIHAN RITEL</h1>
+              <p style="margin:5px 0 0;font-size:11pt;">${escapeHtml(scopeSummaryText)} | Delivered: ${delivered.length} | Planning: ${planned.length} | Peserta Terlatih: ${totalTrained}</p>
+            </div>
+
+            <table cellpadding="7" cellspacing="0" style="margin-bottom:14px;">
+              <tr style="background:#e0f2fe;font-size:9.5pt;">
+                <th>Total Sessions</th>
+                <th>Topic Mandatory</th>
+                <th>Topic Other Training</th>
+                <th>Topic Other Roleplay</th>
+                <th>Total Hours</th>
+                <th>Min Target / Mo</th>
+                <th>Max Target / Mo</th>
+                <th>Achievement (%)</th>
               </tr>
-            `).join('')}
-          </table>
+              <tr style="text-align:center;font-weight:bold;font-size:14pt;">
+                <td>${totalSessionsCount}</td>
+                <td style="color:#047857;">${uniqueMandatoryTopics} <span style="font-size:9pt;font-weight:normal;">(${mandatoryRecs.length} sesi)</span></td>
+                <td style="color:#0f766e;">${uniqueOtherTrainingTopics} <span style="font-size:9pt;font-weight:normal;">(${otherTrainingRecs.length} sesi)</span></td>
+                <td style="color:#4338ca;">${uniqueOtherRoleplayTopics} <span style="font-size:9pt;font-weight:normal;">(${otherRoleplayRecs.length} sesi)</span></td>
+                <td style="color:#c2410c;">${totalHours} Jam</td>
+                <td style="color:#b45309;">${totalMinTargetHours} Jam</td>
+                <td style="color:#0369a1;">${totalMaxTargetHours} Jam</td>
+                <td style="color:#047857;">${achievementPct}%</td>
+              </tr>
+            </table>
+
+            <table cellpadding="6" cellspacing="0" style="font-size:9pt;margin-bottom:12px;">
+              <tr style="background:#f8fafc;">
+                <th style="width:33%;text-align:left;color:#9a3412;">Sesi Berstatus Planning (${planned.length})</th>
+                <th style="width:34%;text-align:left;color:#065f46;">Store Trainer Tanpa Aktivitas (${zeroStores.length})</th>
+                <th style="width:33%;text-align:left;color:#9d174d;">Toko Belum Memiliki Store Trainer (${storesWithoutTrainer.length})</th>
+              </tr>
+              <tr style="vertical-align:top;">
+                <td>${planned.length ? planned.map((p) => `• ${escapeHtml(p.store)} (${escapeHtml(p.topic)})`).join('<br/>') : 'Semua sesi sudah Delivered.'}</td>
+                <td>${zeroStores.length ? zeroStores.map((s) => `• ${escapeHtml(s.store)} (${escapeHtml(s.storeTrainers.join(', '))})`).join('<br/>') : 'Seluruh Store Trainer aktif.'}</td>
+                <td>${storesWithoutTrainer.length ? storesWithoutTrainer.map((s) => `• ${escapeHtml(s.store)} (${s.headcount} Emp)`).join('<br/>') : 'Semua toko memiliki Store Trainer.'}</td>
+              </tr>
+            </table>
+
+            <h2 style="font-size:13pt;color:#0369a1;margin:0 0 6px;">Rekapitulasi Per Store &amp; Store Trainer</h2>
+            <table cellpadding="5" cellspacing="0" style="font-size:9.5pt;">
+              <tr style="background:#fff7ed;">
+                <th>Lokasi Store</th>
+                <th>Store Trainer</th>
+                <th>Emp</th>
+                <th>Total Sesi</th>
+                <th>M / T / R</th>
+                <th>Total Hours</th>
+                <th>Min Target / Mo</th>
+                <th>Max Target / Mo</th>
+                <th>Achievement</th>
+              </tr>
+              ${recapRows.length ? recapRows.map((row) => {
+                const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(row.store)}</strong></td>
+                    <td>${escapeHtml(row.trainerName)}</td>
+                    <td style="text-align:center;">${row.empCount}</td>
+                    <td style="text-align:center;font-weight:bold;">${row.sessions}</td>
+                    <td style="text-align:center;">${row.mandatoryCount}M • ${row.otherTrainCount}T • ${row.roleplayCount}R</td>
+                    <td style="text-align:center;font-weight:bold;color:#c2410c;">${row.hours} Jam</td>
+                    <td style="text-align:center;">${row.minTargetHours} Jam</td>
+                    <td style="text-align:center;">${row.maxTargetHours} Jam</td>
+                    <td style="text-align:center;font-weight:bold;color:${ach >= 100 ? '#047857' : '#be185d'};">${ach}%</td>
+                  </tr>
+                `;
+              }).join('') : `<tr><td colspan="9" style="text-align:center;padding:10px;">Belum ada data pada filter yang dipilih.</td></tr>`}
+            </table>
+          </div>
+
+          <!-- SLIDE 2: KEDISIPLINAN PELATIHAN HARIAN -->
+          <div class="slide">
+            <div style="background:#0284c7;color:#ffffff;padding:16px 22px;border-radius:10px;margin-bottom:12px;">
+              <h1 style="margin:0;font-size:20pt;">SLIDE 2: KEDISIPLINAN PELATIHAN HARIAN — ${escapeHtml(targetPeriodLabel.toUpperCase())}</h1>
+              <p style="margin:5px 0 0;font-size:10.5pt;">Legenda: <strong>M</strong> = Mandatory | <strong>T</strong> = Other Training | <strong>R</strong> = Other Roleplay | Menampilkan ${disciplineStores.length} Store</p>
+            </div>
+
+            <table cellpadding="2" cellspacing="0">
+              <thead>
+                <tr>
+                  <th style="background:#0369a1;color:#ffffff;font-size:8.5pt;padding:4px;width:28px;">NO</th>
+                  <th style="background:#0369a1;color:#ffffff;font-size:8.5pt;padding:4px;text-align:left;width:185px;">STORE TRAINER / KODE STORE</th>
+                  <th style="background:#0369a1;color:#ffffff;font-size:8.5pt;padding:4px;width:85px;">SESI &amp; ACH</th>
+                  ${dayHeaderCells}
+                </tr>
+              </thead>
+              <tbody>
+                ${disciplineMatrixRowsHtml || `<tr><td colspan="${3 + daysInMonth}" style="text-align:center;padding:12px;">Tidak ada data kedisiplinan pada periode ini.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
         </body>
         </html>
       `;
 
       const blob = new Blob([pptHtml], { type: 'application/vnd.ms-powerpoint;charset=utf-8' });
-      const filename = `PlanAndResult_Presentasi_${periodLabel.replace(/\s+/g, '_')}.ppt`;
+      const filename = `PlanAndResult_Presentasi_${targetPeriodLabel.replace(/\s+/g, '_')}.ppt`;
       triggerBlobDownload(blob, filename);
-      showBanner('success', 'Export PPT Presentasi Berhasil', `Deck presentasi <strong>${escapeHtml(filename)}</strong> telah diunduh dan siap dibuka di PowerPoint.`);
+      showBanner('success', 'Export PPT Presentasi Berhasil', `Deck presentasi <strong>${escapeHtml(filename)}</strong> (Ringkasan Kinerja &amp; Kedisiplinan Pelatihan) telah diunduh.`);
     }
 
     function populateDisciplineFilters() {
@@ -3402,14 +3668,14 @@
       const dayHeaders = [];
       for (let d = 1; d <= daysInMonth; d++) {
         const dd = String(d).padStart(2, '0');
-        dayHeaders.push(`<th class="sticky-top-header bg-sky-100 py-3 px-2 text-center font-extrabold text-sky-900 border-l border-sky-200 min-w-[38px]">${dd}</th>`);
+        dayHeaders.push(`<th class="sticky-top-header bg-sky-100 py-1.5 px-0.5 text-center font-extrabold text-[10px] text-sky-900 border-l border-sky-200 w-[28px] min-w-[28px]">${dd}</th>`);
       }
 
       document.getElementById('disciplineMatrixHead').innerHTML = `
-        <tr class="bg-sky-100/90 border-b-2 border-sky-300 text-sky-950">
-          <th class="sticky-corner-no bg-sky-100 py-3 px-2.5 text-center font-extrabold w-[44px]">NO</th>
-          <th class="sticky-corner-store bg-sky-100 py-3 px-3 text-left font-extrabold min-w-[230px] border-r border-sky-200">KODE / NAMA STORE</th>
-          <th class="sticky-top-header bg-sky-100 py-3 px-3 text-center font-extrabold min-w-[92px]">TOTAL SESI</th>
+        <tr class="bg-sky-100/90 border-b-2 border-sky-300 text-sky-950 text-[10px]">
+          <th class="sticky-corner-no bg-sky-100 py-1.5 px-1 text-center font-extrabold w-[34px] min-w-[34px]">NO</th>
+          <th class="sticky-corner-store bg-sky-100 py-1.5 px-2 text-left font-extrabold w-[185px] min-w-[185px] border-r border-sky-200">STORE TRAINER / KODE STORE</th>
+          <th class="sticky-top-header bg-sky-100 py-1.5 px-1.5 text-center font-extrabold w-[78px] min-w-[78px]">TOTAL SESI</th>
           ${dayHeaders.join('')}
         </tr>
       `;
@@ -3456,7 +3722,7 @@
         for (let d = 1; d <= daysInMonth; d++) {
           const dayRecs = byDay.get(d) || [];
           if (!dayRecs.length) {
-            dayCellsHtml.push(`<td class="py-2 px-1 text-center border-l border-slate-100 text-slate-300">-</td>`);
+            dayCellsHtml.push(`<td class="py-1 px-0.5 text-center border-l border-slate-100 text-[10px] text-slate-300 w-[28px]">·</td>`);
           } else {
             const codes = Array.from(new Set(dayRecs.map((r) => {
               const c = classifyTopicCategory(r);
@@ -3467,25 +3733,31 @@
             const cellBg = hasMandatory
               ? 'bg-emerald-500 text-white hover:bg-emerald-600'
               : (hasRoleplay ? 'bg-orange-500 text-white hover:bg-orange-600' : 'bg-sky-500 text-white hover:bg-sky-600');
+            const badgeText = codes.join('+');
+            const badgeSizeClass = badgeText.length > 1 ? 'px-1 h-5 rounded text-[9px]' : 'w-5 h-5 rounded text-[10px]';
             dayCellsHtml.push(`
-              <td class="py-1.5 px-1 text-center border-l border-slate-200">
+              <td class="py-1 px-0.5 text-center border-l border-slate-200 w-[28px]">
                 <button
                   type="button"
                   data-disc-store="${escapeHtml(storeInfo.store)}"
                   data-disc-code="${escapeHtml(storeInfo.storeCode || '')}"
                   data-disc-day="${d}"
                   title="${escapeHtml(dayRecs.map((r) => `${r.trainerName}: ${r.topic}`).join(' | '))}"
-                  class="discipline-day-btn w-7 h-7 rounded-lg font-extrabold text-[11px] shadow-2xs transition cursor-pointer ${cellBg}">
-                  ${codes.join('+')}
+                  class="discipline-day-btn inline-flex items-center justify-center font-extrabold leading-none shadow-2xs transition cursor-pointer ${badgeSizeClass} ${cellBg}">
+                  ${badgeText}
                 </button>
               </td>
             `);
           }
         }
 
-        const trainerSub = storeInfo.storeTrainers.length > 0
+        const hasTrainer = storeInfo.storeTrainers.length > 0;
+        const trainerPrimaryText = hasTrainer
           ? storeInfo.storeTrainers.join(', ')
           : 'Belum ada Store Trainer';
+        const trainerPrimaryClass = hasTrainer
+          ? 'font-extrabold text-slate-900 text-[11px] leading-tight truncate'
+          : 'font-extrabold text-pink-700 text-[11px] leading-tight truncate';
 
         const storeHours = Number(storeRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
         const latestEmpRec = storeRecs.find((r) => Number(r.totalEmployee) > 0);
@@ -3504,25 +3776,25 @@
           ? 'text-emerald-700'
           : (rawGaugePct >= 50 ? 'text-amber-700' : (rawGaugePct > 0 ? 'text-pink-700' : 'text-slate-400'));
         const gaugeSubLabel = minTargetHours > 0
-          ? `${storeHours}/${minTargetHours}j (${rawGaugePct}%)`
+          ? `${storeHours}/${minTargetHours}j`
           : `${storeHours}j`;
 
         return `
           <tr class="hover:bg-sky-50/50">
-            <td class="sticky-col-no bg-white py-2.5 px-2.5 text-center font-extrabold text-slate-700">${idx + 1}</td>
-            <td class="sticky-col-store bg-white py-2.5 px-3 border-r border-slate-200">
-              <div class="font-extrabold text-slate-900 text-xs">${escapeHtml(storeInfo.store)}</div>
-              <div class="text-[10px] font-semibold text-slate-500">${escapeHtml(trainerSub)}</div>
+            <td class="sticky-col-no bg-white py-1 px-1 text-center font-extrabold text-[10px] text-slate-700 w-[34px] min-w-[34px]">${idx + 1}</td>
+            <td class="sticky-col-store bg-white py-1 px-2 border-r border-slate-200 w-[185px] min-w-[185px] max-w-[185px]">
+              <div class="${trainerPrimaryClass}" title="${escapeHtml(trainerPrimaryText)}">${escapeHtml(trainerPrimaryText)}</div>
+              <div class="text-[9.5px] font-semibold text-slate-500 leading-tight truncate" title="${escapeHtml(storeInfo.store)}">${escapeHtml(storeInfo.store)}</div>
             </td>
-            <td class="py-2 px-2.5 text-center min-w-[116px] ${storeRecs.length > 0 ? 'bg-emerald-50/40' : ''}" title="Total Sesi: ${storeRecs.length} | Pencapaian Jam: ${escapeHtml(gaugeSubLabel)}">
-              <div class="flex items-center justify-center gap-1.5">
-                <span class="font-extrabold text-xs ${storeRecs.length > 0 ? 'text-slate-900' : 'text-slate-400'}">${storeRecs.length}</span>
-                <span class="text-[10px] font-extrabold ${gaugeTextClass}">${rawGaugePct}%</span>
+            <td class="py-1 px-1.5 text-center w-[78px] min-w-[78px] ${storeRecs.length > 0 ? 'bg-emerald-50/40' : ''}" title="Total Sesi: ${storeRecs.length} | Pencapaian Jam: ${escapeHtml(gaugeSubLabel)} (${rawGaugePct}%)">
+              <div class="flex items-center justify-center gap-1 leading-none">
+                <span class="font-extrabold text-[11px] ${storeRecs.length > 0 ? 'text-slate-900' : 'text-slate-400'}">${storeRecs.length}</span>
+                <span class="text-[9px] font-extrabold ${gaugeTextClass}">${rawGaugePct}%</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-200/90 overflow-hidden mt-1 border border-slate-300/60">
+              <div class="w-full h-1.5 rounded-full bg-slate-200/90 overflow-hidden mt-0.5 border border-slate-300/60">
                 <div class="h-full rounded-full transition-all duration-300 ${gaugeBarClass}" style="width: ${clampedGaugeWidth}%;"></div>
               </div>
-              <div class="text-[9px] font-bold text-slate-500 mt-0.5 tabular-nums">${escapeHtml(gaugeSubLabel)}</div>
+              <div class="text-[8.5px] font-bold text-slate-500 mt-0.5 leading-none tabular-nums">${escapeHtml(gaugeSubLabel)}</div>
             </td>
             ${dayCellsHtml.join('')}
           </tr>
@@ -3578,6 +3850,96 @@
 
     function closeDisciplinePopupModal() {
       document.getElementById('disciplinePopupModal')?.classList.add('hidden');
+    }
+
+    function buildZeroActivityWaText(zeroStores) {
+      const periodVal = document.getElementById('summaryFilterMonth')?.value || getCurrentCalendarMonthLabel();
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion')?.value || 'ALL';
+      const storeVal = document.getElementById('summaryFilterStore')?.value || 'ALL';
+      const modVal = document.getElementById('summaryFilterModule')?.value || 'ALL';
+
+      const filterParts = [
+        `Periode: ${periodVal === 'ALL' ? 'Semua Periode' : periodVal}`,
+        `Trainer Region: ${trRegVal === 'ALL' ? 'Semua' : trRegVal}`,
+        `Store: ${storeVal === 'ALL' ? 'Semua' : storeVal}`,
+        `Modul: ${modVal === 'ALL' ? 'Semua' : modVal}`
+      ];
+
+      const lines = [
+        `📋 *Store dengan Store Trainer Tanpa Aktivitas Pada Periode Ini*`,
+        `🗓️ ${filterParts.join(' | ')}`,
+        `📊 Total: *${zeroStores.length} Store*`,
+        ``
+      ];
+
+      if (!zeroStores.length) {
+        lines.push(`✅ Seluruh Store dengan Store Trainer sudah memiliki aktivitas pada periode dan filter ini.`);
+      } else {
+        zeroStores.forEach((s, i) => {
+          const trainers = (s.storeTrainers && s.storeTrainers.length) ? s.storeTrainers.join(', ') : '-';
+          lines.push(`${i + 1}. *${s.store}* — Trainer: ${trainers}`);
+        });
+      }
+
+      return lines.join('\n');
+    }
+
+    async function copyTextWithFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {
+          // Fallback to execCommand below
+        }
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, ta.value.length);
+      } catch (e) {}
+
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function handleCopyZeroActivityWa() {
+      const zeroStores = Array.isArray(window.__latestZeroActivityStores) ? window.__latestZeroActivityStores : [];
+      const waText = buildZeroActivityWaText(zeroStores);
+      const copied = await copyTextWithFallback(waText);
+      const btn = document.getElementById('btnCopyZeroActivityWa');
+
+      if (copied) {
+        if (btn) {
+          const origHtml = btn.innerHTML;
+          btn.innerHTML = '<span>✓ Tersalin</span>';
+          btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          btn.classList.add('bg-teal-700');
+          setTimeout(() => {
+            btn.innerHTML = origHtml;
+            btn.classList.remove('bg-teal-700');
+            btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+          }, 1800);
+        }
+        showBanner('success', 'Tersalin ke Clipboard (Format WA)', `Daftar <strong>${zeroStores.length} store</strong> tanpa aktivitas siap ditempel (paste) ke WhatsApp.`);
+      } else {
+        showBanner('info', 'Salin Manual ke WhatsApp', `<pre class="whitespace-pre-wrap text-[11px] bg-white p-2.5 rounded-xl border border-sky-200 mt-1 select-all">${escapeHtml(waText)}</pre>`);
+      }
     }
 
     function showBanner(type, title, htmlMessage) {
@@ -3750,6 +4112,9 @@
       document.getElementById('btnCloseLightbox').addEventListener('click', () => {
         document.getElementById('collageLightboxModal').classList.add('hidden');
       });
+
+      const copyWaBtn = document.getElementById('btnCopyZeroActivityWa');
+      if (copyWaBtn) copyWaBtn.addEventListener('click', handleCopyZeroActivityWa);
 
       ['summaryFilterMonth', 'summaryFilterTrainerRegion', 'summaryFilterStore', 'summaryFilterModule'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderSummaryDashboard);
