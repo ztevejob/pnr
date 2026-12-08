@@ -112,6 +112,18 @@
       box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.35), 0 0 22px rgba(0, 212, 255, 0.62) !important;
     }
 
+    /* Sticky columns for daily discipline matrix */
+    .sticky-col-no {
+      position: sticky;
+      left: 0;
+      z-index: 20;
+    }
+    .sticky-col-store {
+      position: sticky;
+      left: 44px;
+      z-index: 20;
+    }
+
     @media print {
       header, nav, .no-print {
         display: none !important;
@@ -125,7 +137,7 @@
 <body class="pb-24 md:pb-12">
 
   <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-emerald-200/80 shadow-sm">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-emerald-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand Title & Subtitle -->
       <div class="flex items-center gap-3 min-w-0">
@@ -151,22 +163,29 @@
             id="desktopNavSubmit"
             type="button"
             data-view="submit"
-            class="nav-view-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer">
-            Formulir Plan &amp; Result
+            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer">
+            Input Plan &amp; Result
           </button>
           <button
             id="desktopNavGallery"
             type="button"
             data-view="gallery"
-            class="nav-view-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
-            Galeri Kolase <span id="desktopGalleryCount" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-orange-500 text-white font-extrabold">0</span>
+            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
+            Galeri Dokumentasi <span id="desktopGalleryCount" class="ml-1 px-2 py-0.5 text-[11px] rounded-full bg-orange-500 text-white font-extrabold">0</span>
           </button>
           <button
             id="desktopNavSummary"
             type="button"
             data-view="summary"
-            class="nav-view-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
-            Summary &amp; Export
+            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
+            Ringkasan Kinerja
+          </button>
+          <button
+            id="desktopNavDiscipline"
+            type="button"
+            data-view="discipline"
+            class="nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer">
+            Kedisiplinan Pelatihan
           </button>
         </nav>
 
@@ -175,7 +194,7 @@
           id="btnSyncNowUnified"
           type="button"
           title="Klik untuk sinkronisasi data dengan Google Spreadsheet"
-          class="relative overflow-hidden px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer min-w-[115px] text-center shadow-2xs select-none">
+          class="relative overflow-hidden px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer min-w-[110px] text-center shadow-2xs select-none">
           <div
             id="syncProgressFill"
             class="hidden absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-200/85 via-sky-200/85 to-orange-200/85 transition-all duration-150 pointer-events-none"
@@ -201,7 +220,7 @@
         <button
           id="btnOpenTncHeader"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer">
+          class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer">
           Syarat &amp; Ketentuan
         </button>
       </div>
@@ -226,7 +245,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: FORMULIR PLAN & RESULT                                        -->
+    <!-- VIEW 1: INPUT PLAN & RESULT                                           -->
     <!-- ===================================================================== -->
     <section id="viewSubmit" class="space-y-6">
       <form id="pnrSubmitForm" class="space-y-6" novalidate>
@@ -237,7 +256,7 @@
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">1</span>
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Email Terdaftar SEED &amp; Profil Otomatis</h2>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Identitas Trainer &amp; Lokasi Store</h2>
                 <p class="text-xs text-slate-500">Pilih Email Terdaftar SEED untuk mengisi Lokasi Pelatihan (Store), Nama Trainer, dan Headcount secara otomatis</p>
               </div>
             </div>
@@ -264,7 +283,7 @@
                 id="btnToggleEmailList"
                 type="button"
                 class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition cursor-pointer">
-                List Email
+                Daftar Email
               </button>
             </div>
             <div
@@ -273,7 +292,7 @@
             </div>
           </div>
 
-          <!-- Locked Auto-Fill Fields (Readonly, cannot be edited manually) -->
+          <!-- Locked Auto-Fill Fields -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="pnr-locked-box p-4">
               <div class="flex items-center justify-between mb-1">
@@ -339,7 +358,7 @@
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">2</span>
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Daftar Nama Peserta &amp; Headcount</h2>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Daftar Peserta &amp; Headcount Toko</h2>
                 <p class="text-xs text-slate-500">Centang karyawan yang mengikuti sesi pelatihan</p>
               </div>
             </div>
@@ -388,7 +407,7 @@
                   id="btnAddCustomParticipant"
                   type="button"
                   class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-xs transition shrink-0 cursor-pointer">
-                  + Tambah Nama
+                  + Tambah Peserta
                 </button>
               </div>
             </div>
@@ -437,8 +456,8 @@
           <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
             <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">3</span>
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Kategori Modul, Topik, Metode &amp; Durasi (Jam)</h2>
-              <p class="text-xs text-slate-500">Pilih Kategori Modul (Mandatory / Other), Metode Pelatihan, serta Jumlah Sesi (Total Durasi = Jumlah Sesi × 3)</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Materi, Metode &amp; Durasi Pelatihan</h2>
+              <p class="text-xs text-slate-500">Pilih Kategori Modul (Mandatory / Other), Metode Pelatihan, serta Jumlah Sesi (Total Durasi = Jumlah Sesi × 3 Jam)</p>
             </div>
           </div>
 
@@ -493,7 +512,7 @@
             <input
               id="customTopicInput"
               type="text"
-              placeholder="Ketik judul topik training secara manual..."
+              placeholder="Ketik judul topik pelatihan secara manual..."
               class="w-full pnr-orange-field px-4 py-3 text-sm font-semibold"
             />
           </div>
@@ -543,9 +562,9 @@
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center">4</span>
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Status Pelaksanaan, Skor Pre &amp; Post, Komentar &amp; Bukti</h2>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Status Pelaksanaan, Evaluasi Skor &amp; Bukti Dokumentasi</h2>
                 <p id="statusWorkflowHint" class="text-xs text-slate-500">
-                  <strong>Planning</strong> = rencana bulan berjalan (tidak butuh upload foto apapun kecuali komentar). <strong>Delivered</strong> = laporan realisasi setelah sesi berjalan.
+                  <strong>Planning</strong> = rencana bulan berjalan (tanpa upload foto). <strong>Delivered</strong> = laporan realisasi setelah sesi berjalan.
                 </p>
               </div>
             </div>
@@ -669,11 +688,11 @@
           <div id="planningNoUploadNotice" class="hidden rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 text-xs sm:text-sm text-sky-950">
             <p class="font-extrabold">📅 Mode Planning (Perencanaan Bulan Berjalan)</p>
             <p class="mt-1 text-sky-900">
-              Untuk status <strong>Planning</strong>, tidak membutuhkan upload foto apa pun (<em>Evidence Training</em>, <em>Evidence Pre</em>, maupun <em>Evidence Post</em> tidak diperlukan). Cukup lengkapi rencana sesi dan <strong>Catatan &amp; Evaluasi Sesi</strong>.
+              Untuk status <strong>Planning</strong>, tidak membutuhkan upload foto apa pun. Cukup lengkapi rencana sesi dan <strong>Catatan &amp; Evaluasi Sesi</strong>.
             </p>
           </div>
 
-          <!-- 3 Upload Slots (Evidence Training wajib saat Delivered; Evidence Pre & Post opsional) -->
+          <!-- 3 Upload Slots -->
           <div id="evidenceUploadSection" class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div id="trainingSlotContainer">
               <label class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
@@ -685,7 +704,7 @@
                   <p class="text-xs font-extrabold text-orange-950">Dokumentasi Kegiatan Pelatihan</p>
                   <p class="text-[11px] text-orange-800/80">Wajib saat Delivered • Auto-kompres JPEG</p>
                   <button type="button" data-trigger-file="trainingPhotoInput" class="mt-1 px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-                    Pilih Foto Training
+                    Pilih Foto Pelatihan
                   </button>
                 </div>
                 <div id="trainingPhotoPreviewWrap" class="hidden space-y-2">
@@ -708,9 +727,9 @@
                 <input id="prePhotoInput" type="file" accept="image/*" class="hidden" />
                 <div id="prePhotoPlaceholder" class="py-3 space-y-1.5">
                   <p class="text-xs font-extrabold text-orange-950">Bukti Rekap Skor Pre-Test</p>
-                  <p class="text-[11px] text-orange-800/80">Opsional • Bisa submit tanpa foto Pre</p>
+                  <p class="text-[11px] text-orange-800/80">Opsional • Dapat dikirim tanpa foto Pre</p>
                   <button type="button" data-trigger-file="prePhotoInput" class="mt-1 px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-                    Pilih Foto Pre
+                    Pilih Foto Pre-Test
                   </button>
                 </div>
                 <div id="prePhotoPreviewWrap" class="hidden space-y-2">
@@ -733,9 +752,9 @@
                 <input id="postPhotoInput" type="file" accept="image/*" class="hidden" />
                 <div id="postPhotoPlaceholder" class="py-3 space-y-1.5">
                   <p class="text-xs font-extrabold text-orange-950">Bukti Rekap Skor Post-Test</p>
-                  <p class="text-[11px] text-orange-800/80">Opsional • Bisa submit tanpa foto Post</p>
+                  <p class="text-[11px] text-orange-800/80">Opsional • Dapat dikirim tanpa foto Post</p>
                   <button type="button" data-trigger-file="postPhotoInput" class="mt-1 px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition cursor-pointer">
-                    Pilih Foto Post
+                    Pilih Foto Post-Test
                   </button>
                 </div>
                 <div id="postPhotoPreviewWrap" class="hidden space-y-2">
@@ -771,7 +790,7 @@
         <div class="rounded-3xl bg-white/95 border-2 border-emerald-300 p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="text-xs sm:text-sm text-slate-600 text-center sm:text-left space-y-1">
             <p>
-              Data tersimpan ke Google Spreadsheet <strong>Submit</strong> dan otomatis tampil di <strong>Galeri Kolase</strong> &amp; <strong>Summary &amp; Export</strong>.
+              Data tersimpan ke Google Spreadsheet <strong>Submit</strong> dan otomatis tampil di <strong>Galeri Dokumentasi</strong>, <strong>Ringkasan Kinerja</strong> &amp; <strong>Kedisiplinan Pelatihan</strong>.
             </p>
             <p class="text-[11px] sm:text-xs font-semibold text-orange-800 bg-orange-50 border border-orange-200 rounded-xl px-3 py-1.5 inline-block">
               ℹ️ Jika terjadi kesalahan penginputan/submit, segera hubungi <strong>Trainer Region</strong> masing-masing untuk melakukan revisi data.
@@ -782,7 +801,7 @@
               id="btnResetForm"
               type="button"
               class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs sm:text-sm transition cursor-pointer">
-              Reset
+              Reset Formulir
             </button>
             <button
               id="btnSubmitPnr"
@@ -791,7 +810,7 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              Submit Plan &amp; Result
+              Kirim Plan &amp; Result
             </button>
           </div>
         </div>
@@ -799,7 +818,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: GALERI KOLASE (HANYA SESI YANG MEMILIKI GAMBAR DI SERVER)      -->
+    <!-- VIEW 2: GALERI DOKUMENTASI (HANYA SESI YANG MEMILIKI GAMBAR DI SERVER) -->
     <!-- ===================================================================== -->
     <section id="viewGallery" class="hidden space-y-6">
       <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md space-y-4">
@@ -823,12 +842,12 @@
           <div>
             <label for="galleryFilterStore" class="block text-xs font-extrabold text-slate-700 mb-1">Lokasi Pelatihan (Store)</label>
             <select id="galleryFilterStore" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
-              <option value="ALL">Semua Toko</option>
+              <option value="ALL">Semua Store</option>
             </select>
           </div>
 
           <div>
-            <label for="gallerySortOrder" class="block text-xs font-extrabold text-slate-700 mb-1">Urutan Foto</label>
+            <label for="gallerySortOrder" class="block text-xs font-extrabold text-slate-700 mb-1">Urutan Dokumentasi</label>
             <select id="gallerySortOrder" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
               <option value="NEWEST">Terbaru ke Terlama</option>
               <option value="OLDEST">Terlama ke Terbaru</option>
@@ -854,7 +873,7 @@
               <option value="Delivered">Delivered</option>
             </select>
             <span id="galleryResultCount" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">
-              0 Kolase Foto Ditampilkan
+              0 Dokumentasi Ditampilkan
             </span>
           </div>
           <button
@@ -869,25 +888,25 @@
       <div id="collageGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
       <div id="galleryEmptyState" class="hidden rounded-3xl bg-white/90 border-2 border-dashed border-orange-400 p-10 text-center space-y-2">
-        <p class="text-base font-extrabold text-slate-800">Tidak ada foto bukti di server untuk filter ini</p>
-        <p class="text-xs sm:text-sm text-slate-500">Galeri Kolase hanya menampilkan sesi yang memiliki foto bukti tersimpan di Google Drive / server.</p>
+        <p class="text-base font-extrabold text-slate-800">Tidak ada foto dokumentasi di server untuk filter ini</p>
+        <p class="text-xs sm:text-sm text-slate-500">Galeri Dokumentasi hanya menampilkan sesi yang memiliki foto bukti tersimpan di Google Drive / server.</p>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: SUMMARY & EXPORT (MANAGEMENT & TRAINING MANAGER)              -->
+    <!-- VIEW 3: RINGKASAN KINERJA & EXPORT LAPORAN                            -->
     <!-- ===================================================================== -->
     <section id="viewSummary" class="hidden space-y-6">
       <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 text-white p-5 sm:p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full mb-1.5">
-            Executive &amp; Operational Summary
+            Executive &amp; Operational Performance Summary
           </span>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Ringkasan Pelatihan &amp; Export Laporan
+            Ringkasan Kinerja &amp; Export Laporan
           </h2>
           <p class="text-xs sm:text-sm text-emerald-50 mt-1">
-            Dirancang untuk <strong>Management</strong> (KPI &amp; pencapaian wilayah) serta <strong>Training Manager</strong> (rekap toko/trainer &amp; audit kepatuhan).
+            Pemantauan Total Sessions, rincian topik Mandatory / Other Training / Other Roleplay, serta pencapaian jam terhadap target Store Trainer.
           </p>
         </div>
 
@@ -906,90 +925,107 @@
         </div>
       </div>
 
-      <!-- Summary Filters -->
+      <!-- Summary Filters (Otomatis Bulan Berjalan + Trainer Region + Store + Modul + Kuartal) -->
       <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 no-print">
         <div>
-          <label for="summaryFilterMonth" class="block text-xs font-extrabold text-slate-700 mb-1">Periode Bulan</label>
-          <select id="summaryFilterMonth" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+          <label for="summaryFilterMonth" class="block text-xs font-extrabold text-slate-700 mb-1">Periode Bulan (Otomatis)</label>
+          <select id="summaryFilterMonth" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
             <option value="ALL">Semua Periode</option>
           </select>
         </div>
         <div>
-          <label for="summaryQuarterSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Kuartal Excel Matrix</label>
-          <select id="summaryQuarterSelect" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
-            <option value="Q1">Q1 (January - March)</option>
-            <option value="Q2">Q2 (April - June)</option>
-            <option value="Q3">Q3 (July - September)</option>
-            <option value="Q4" selected>Q4 (October - December)</option>
+          <label for="summaryFilterTrainerRegion" class="block text-xs font-extrabold text-slate-700 mb-1">Trainer Region</label>
+          <select id="summaryFilterTrainerRegion" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+            <option value="ALL">Semua Trainer Region</option>
           </select>
         </div>
         <div>
-          <label for="summaryFilterRegion" class="block text-xs font-extrabold text-slate-700 mb-1">Wilayah (Region)</label>
-          <select id="summaryFilterRegion" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
-            <option value="ALL">Semua Wilayah</option>
-          </select>
-        </div>
-        <div>
-          <label for="summaryFilterStore" class="block text-xs font-extrabold text-slate-700 mb-1">Lokasi Pelatihan (Store)</label>
-          <select id="summaryFilterStore" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
-            <option value="ALL">Semua Toko</option>
+          <label for="summaryFilterStore" class="block text-xs font-extrabold text-slate-700 mb-1">Lokasi Store</label>
+          <select id="summaryFilterStore" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+            <option value="ALL">Semua Store</option>
           </select>
         </div>
         <div>
           <label for="summaryFilterModule" class="block text-xs font-extrabold text-slate-700 mb-1">Kategori Modul</label>
-          <select id="summaryFilterModule" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+          <select id="summaryFilterModule" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
             <option value="ALL">Semua Modul</option>
             <option value="Mandatory">Mandatory</option>
             <option value="Other">Other</option>
           </select>
         </div>
+        <div>
+          <label for="summaryQuarterSelect" class="block text-xs font-extrabold text-slate-700 mb-1">Kuartal Excel Matrix</label>
+          <select id="summaryQuarterSelect" class="w-full pnr-orange-field px-3 py-2.5 text-xs font-bold">
+            <option value="Q1">Q1 (Jan - Mar)</option>
+            <option value="Q2">Q2 (Apr - Jun)</option>
+            <option value="Q3">Q3 (Jul - Sep)</option>
+            <option value="Q4" selected>Q4 (Oct - Dec)</option>
+          </select>
+        </div>
       </div>
 
-      <!-- Executive KPI Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div class="rounded-2xl bg-white/95 border-2 border-emerald-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500">Completion Rate</span>
-          <p id="kpiCompletionRate" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</p>
-          <p id="kpiCompletionSub" class="text-[11px] text-slate-600 mt-0.5">0 Delivered / 0 Plan</p>
-        </div>
+      <!-- 7 Requested Executive KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
         <div class="rounded-2xl bg-white/95 border-2 border-sky-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500">Staff Coverage</span>
-          <p id="kpiStaffCoverage" class="text-2xl font-extrabold text-sky-700 mt-1">0%</p>
-          <p id="kpiStaffCoverageSub" class="text-[11px] text-slate-600 mt-0.5">0 / 0 Karyawan</p>
+          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Sessions</span>
+          <p id="kpiTotalSessions" class="text-2xl font-extrabold text-sky-700 mt-1">0</p>
+          <p id="kpiTotalSessionsSub" class="text-[11px] text-slate-600 mt-0.5">0 Delivered • 0 Plan</p>
+        </div>
+        <div class="rounded-2xl bg-white/95 border-2 border-emerald-200 p-4 shadow-xs">
+          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Topic Mandatory</span>
+          <p id="kpiTopicMandatory" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+          <p id="kpiTopicMandatorySub" class="text-[11px] text-slate-600 mt-0.5">0 Sesi Mandatory</p>
+        </div>
+        <div class="rounded-2xl bg-white/95 border-2 border-teal-200 p-4 shadow-xs">
+          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Topic Other Training</span>
+          <p id="kpiTopicOtherTraining" class="text-2xl font-extrabold text-teal-700 mt-1">0</p>
+          <p id="kpiTopicOtherTrainingSub" class="text-[11px] text-slate-600 mt-0.5">0 Sesi Other Training</p>
+        </div>
+        <div class="rounded-2xl bg-white/95 border-2 border-indigo-200 p-4 shadow-xs">
+          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Topic Other Roleplay</span>
+          <p id="kpiTopicOtherRoleplay" class="text-2xl font-extrabold text-indigo-700 mt-1">0</p>
+          <p id="kpiTopicOtherRoleplaySub" class="text-[11px] text-slate-600 mt-0.5">0 Sesi Roleplay</p>
         </div>
         <div class="rounded-2xl bg-white/95 border-2 border-orange-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500">Total Durasi (Jam)</span>
+          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Hours</span>
           <p id="kpiTotalHours" class="text-2xl font-extrabold text-orange-600 mt-1">0 Jam</p>
-          <p id="kpiTotalHoursSub" class="text-[11px] text-slate-600 mt-0.5">0 Sesi Tercatat</p>
+          <p id="kpiTotalHoursSub" class="text-[11px] text-slate-600 mt-0.5">Akumulasi Sesi × 3</p>
         </div>
-        <div class="rounded-2xl bg-white/95 border-2 border-emerald-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500">Avg Learning Gain</span>
-          <p id="kpiLearningGain" class="text-2xl font-extrabold text-emerald-700 mt-1">+0</p>
-          <p id="kpiLearningGainSub" class="text-[11px] text-slate-600 mt-0.5">Pre 0 → Post 0</p>
+        <div class="rounded-2xl bg-white/95 border-2 border-amber-300 p-4 shadow-xs">
+          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Total Min TARGET Hours / Mo</span>
+          <p id="kpiMinTargetHours" class="text-2xl font-extrabold text-amber-700 mt-1">0 Jam</p>
+          <p id="kpiMinTargetHoursSub" class="text-[11px] text-slate-600 mt-0.5">ROUNDUP(3+((Emp-1)×1.5))</p>
         </div>
-        <div class="col-span-2 lg:col-span-1 rounded-2xl bg-white/95 border-2 border-sky-200 p-4 shadow-xs">
-          <span class="text-[11px] font-extrabold uppercase text-slate-500">Toko Aktif</span>
-          <p id="kpiActiveStores" class="text-2xl font-extrabold text-slate-800 mt-1">0</p>
-          <p id="kpiActiveStoresSub" class="text-[11px] text-slate-600 mt-0.5">Dari 0 Toko Master</p>
+        <div class="col-span-2 sm:col-span-1 rounded-2xl bg-white/95 border-2 border-emerald-400 p-4 shadow-xs">
+          <span class="text-[11px] font-extrabold uppercase text-slate-500 block">Achievement (%)</span>
+          <p id="kpiAchievementPct" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</p>
+          <p id="kpiAchievementSub" class="text-[11px] text-slate-600 mt-0.5">Realisasi vs Min Target</p>
         </div>
       </div>
 
       <!-- Store & Trainer Operational Recap Table -->
       <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-5 shadow-md space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Rekap Operasional Per Toko &amp; Trainer</h3>
-          <span class="text-xs font-bold text-slate-500">Ringkasan rencana, realisasi, durasi jam &amp; kenaikan skor</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Rekapitulasi Per Store &amp; Store Trainer</h3>
+            <p class="text-xs text-slate-500">Batas Min Target / Bulan per Store = <code>ROUNDUP(3 + ((Total Employee - 1) × 1,5), 0)</code></p>
+          </div>
+          <span id="summaryStoreTrainerCountBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">
+            0 Toko dengan Store Trainer
+          </span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-sky-50 border-b-2 border-sky-200 text-slate-800">
-                <th class="py-2.5 px-3 font-extrabold">Lokasi Pelatihan (Store)</th>
-                <th class="py-2.5 px-3 font-extrabold">Nama Trainer</th>
-                <th class="py-2.5 px-3 font-extrabold">Plan / Delivered</th>
-                <th class="py-2.5 px-3 font-extrabold">Total Jam</th>
-                <th class="py-2.5 px-3 font-extrabold">Peserta Terlatih</th>
-                <th class="py-2.5 px-3 font-extrabold">Pre → Post</th>
+                <th class="py-2.5 px-3 font-extrabold">Lokasi Store</th>
+                <th class="py-2.5 px-3 font-extrabold">Store Trainer</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Emp</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Total Sesi</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Mandatory / Other / Roleplay</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Total Hours</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Min Target / Mo</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Achievement</th>
               </tr>
             </thead>
             <tbody id="summaryStoreRecapBody" class="divide-y divide-slate-100"></tbody>
@@ -1000,17 +1036,126 @@
       <!-- Training Manager Audit Panel -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="rounded-3xl bg-white/95 border-2 border-orange-200 p-5 shadow-md space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-orange-900">Pending Planning (Perlu Dilaporkan Delivered)</h3>
+          <h3 class="text-sm sm:text-base font-extrabold text-orange-900">Sesi Berstatus Planning (Belum Realisasi Delivered)</h3>
           <div id="auditPendingPlanningList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
         </div>
         <div class="rounded-3xl bg-white/95 border-2 border-emerald-200 p-5 shadow-md space-y-2.5">
-          <h3 class="text-sm sm:text-base font-extrabold text-emerald-900">Toko Belum Ada Aktivitas Pada Filter Ini</h3>
+          <h3 class="text-sm sm:text-base font-extrabold text-emerald-900">Store dengan Store Trainer Tanpa Aktivitas Pada Periode Ini</h3>
           <div id="auditZeroActivityList" class="text-xs text-slate-700 space-y-1.5 max-h-48 overflow-y-auto"></div>
         </div>
       </div>
     </section>
 
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: KEDISIPLINAN PELATIHAN (MATRIKS KALENDER HARIAN 01 - 31)       -->
+    <!-- ===================================================================== -->
+    <section id="viewDiscipline" class="hidden space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 text-white p-5 sm:p-6 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full mb-1.5">
+            Training &amp; Roleplay Daily Discipline Tracker
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Kedisiplinan Pelatihan Harian
+          </h2>
+          <p class="text-xs sm:text-sm text-sky-50 mt-1">
+            Pemantauan jadwal dan realisasi kegiatan <strong>Training</strong> maupun <strong>Roleplay</strong> sepanjang bulan berjalan per store &amp; Store Trainer (Tanggal 01 – 31).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-500 text-white shadow-xs">M = Mandatory</span>
+          <span class="px-3 py-1.5 rounded-xl bg-sky-500 text-white shadow-xs">T = Other Training</span>
+          <span class="px-3 py-1.5 rounded-xl bg-orange-500 text-white shadow-xs">R = Other Roleplay</span>
+        </div>
+      </div>
+
+      <!-- Discipline Filters -->
+      <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div>
+          <label for="disciplineFilterMonth" class="block text-xs font-extrabold text-slate-700 mb-1">Periode Bulan (Otomatis)</label>
+          <select id="disciplineFilterMonth" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold"></select>
+        </div>
+        <div>
+          <label for="disciplineFilterTrainerRegion" class="block text-xs font-extrabold text-slate-700 mb-1">Trainer Region</label>
+          <select id="disciplineFilterTrainerRegion" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+            <option value="ALL">Semua Trainer Region</option>
+          </select>
+        </div>
+        <div>
+          <label for="disciplineFilterActivityType" class="block text-xs font-extrabold text-slate-700 mb-1">Jenis Kegiatan</label>
+          <select id="disciplineFilterActivityType" class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-bold">
+            <option value="ALL">Semua Kegiatan (Mandatory, Training &amp; Roleplay)</option>
+            <option value="MANDATORY">Mandatory Saja (M)</option>
+            <option value="TRAINING">Other Training Saja (T)</option>
+            <option value="ROLEPLAY">Other Roleplay Saja (R)</option>
+          </select>
+        </div>
+        <div>
+          <label for="disciplineSearchStore" class="block text-xs font-extrabold text-slate-700 mb-1">Cari Kode / Nama Store / Trainer</label>
+          <input
+            id="disciplineSearchStore"
+            type="text"
+            placeholder="Ketik kode store, nama store, atau trainer..."
+            class="w-full pnr-orange-field px-3.5 py-2.5 text-xs sm:text-sm font-semibold"
+          />
+        </div>
+      </div>
+
+      <!-- Daily Matrix Table (NO | KODE / NAMA STORE | TOTAL SESI | 01 .. 31) -->
+      <div class="rounded-3xl bg-white/95 border-2 border-sky-300 shadow-md overflow-hidden">
+        <div class="px-5 py-3.5 bg-sky-50/80 border-b border-sky-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-extrabold text-sky-950">
+            Matriks Kegiatan Harian — <span id="disciplineActivePeriodTitle" class="text-orange-700"></span>
+          </div>
+          <div class="text-slate-600 font-semibold">
+            Dicocokkan berdasarkan <strong>Nama Store</strong> &amp; <strong>Nama Store Trainer</strong> • Klik sel berwarna untuk detail
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-xs">
+            <thead id="disciplineMatrixHead"></thead>
+            <tbody id="disciplineMatrixBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Selected Day Cell Detail Panel -->
+      <div id="disciplineCellDetailCard" class="hidden rounded-3xl bg-white/95 border-2 border-orange-400 p-5 shadow-md space-y-3">
+        <div class="flex items-center justify-between gap-2 border-b border-orange-100 pb-2.5">
+          <div>
+            <h3 id="disciplineCellDetailTitle" class="text-sm sm:text-base font-extrabold text-slate-900"></h3>
+            <p id="disciplineCellDetailSubtitle" class="text-xs text-slate-600"></p>
+          </div>
+          <button id="btnCloseDisciplineDetail" type="button" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
+            ✕ Tutup Detail
+          </button>
+        </div>
+        <div id="disciplineCellDetailList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Pop-Up Modal Detail Kegiatan Kedisiplinan -->
+  <div id="disciplinePopupModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto">
+    <div class="bg-white rounded-3xl border-2 border-orange-500 max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 mb-1">
+            Detail Kegiatan Harian
+          </span>
+          <h3 id="disciplinePopupTitle" class="text-base sm:text-lg font-extrabold text-slate-900"></h3>
+          <p id="disciplinePopupSubtitle" class="text-xs text-slate-600 mt-0.5"></p>
+        </div>
+        <button id="btnCloseDisciplinePopup" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer shrink-0">
+          ✕ Tutup
+        </button>
+      </div>
+      <div id="disciplinePopupList" class="space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-5 pb-4 border-t border-emerald-200/80 text-center">
@@ -1024,27 +1169,34 @@
 
   <!-- Mobile Bottom Navigation -->
   <div class="md:hidden fixed bottom-3 left-3 right-3 z-40 no-print">
-    <nav aria-label="Navigasi Utama Mobile" class="mx-auto max-w-md rounded-2xl bg-slate-900/95 backdrop-blur-lg border-2 border-orange-400 shadow-2xl p-1.5 grid grid-cols-3 gap-1.5">
+    <nav aria-label="Navigasi Utama Mobile" class="mx-auto max-w-lg rounded-2xl bg-slate-900/95 backdrop-blur-lg border-2 border-orange-400 shadow-2xl p-1.5 grid grid-cols-4 gap-1">
       <button
         id="mobileDockSubmit"
         type="button"
         data-view="submit"
-        class="nav-view-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-md cursor-pointer">
-        Formulir
+        class="nav-view-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-md cursor-pointer">
+        Input
       </button>
       <button
         id="mobileDockGallery"
         type="button"
         data-view="gallery"
-        class="nav-view-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
-        Galeri <span id="mobileGalleryCount" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-orange-500 text-white font-extrabold">0</span>
+        class="nav-view-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
+        Galeri <span id="mobileGalleryCount" class="ml-0.5 px-1.5 py-0.2 text-[10px] rounded-full bg-orange-500 text-white font-extrabold">0</span>
       </button>
       <button
         id="mobileDockSummary"
         type="button"
         data-view="summary"
-        class="nav-view-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
-        Summary
+        class="nav-view-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
+        Ringkasan
+      </button>
+      <button
+        id="mobileDockDiscipline"
+        type="button"
+        data-view="discipline"
+        class="nav-view-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer">
+        Disiplin
       </button>
     </nav>
   </div>
@@ -1078,7 +1230,7 @@
       <div id="lightboxMeta" class="rounded-2xl bg-orange-50 border border-orange-300 p-3.5 text-xs text-slate-700 space-y-1"></div>
       <div class="flex justify-end">
         <button id="lightboxDownloadBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
-          ⬇ Download Kolase PNG
+          ⬇ Unduh Dokumentasi PNG
         </button>
       </div>
     </div>
@@ -1125,15 +1277,15 @@
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyEXOBdKIbC-J-9yGMv6oVl176AQaPDgZJBTPdmJy3juDgRsbGEdNLLMBdabW5jg813UQ/exec';
     const STORAGE_KEYS = {
-      RECORDS: 'pnr2027_records_rebuild_v5',
-      EMPLOYEES: 'pnr2027_employees_rebuild_v5'
+      RECORDS: 'pnr2027_records_rebuild_v9',
+      EMPLOYEES: 'pnr2027_employees_rebuild_v9'
     };
 
     const FALLBACK_EMPLOYEES = [
       { no: 1, store: 'M121 Digimap Tunjungan Plaza 3 Surabaya', nama: 'Frandy Wijaya', nik: 'DMG-1021', workExperience: '3 Tahun', email: 'frandy.wijaya@digimap.co.id', positions: 'Store Trainer', rh: 'Budi Santoso', am: 'Rendra Kusuma', typeStore: 'Flagship', trainerHo: 'Novi Riyanto', subRegion: 'Jawa Timur 1', region: 'East' },
       { no: 2, store: 'M121 Digimap Tunjungan Plaza 3 Surabaya', nama: 'Dimas Pratama', nik: 'DMG-1022', workExperience: '2 Tahun', email: 'dimas.pratama@digimap.co.id', positions: 'Apple Champion', rh: 'Budi Santoso', am: 'Rendra Kusuma', typeStore: 'Flagship', trainerHo: 'Novi Riyanto', subRegion: 'Jawa Timur 1', region: 'East' },
       { no: 3, store: 'M121 Digimap Tunjungan Plaza 3 Surabaya', nama: 'Ayu Lestari', nik: 'DMG-1023', workExperience: '1.5 Tahun', email: 'ayu.lestari@digimap.co.id', positions: 'Sales Staff', rh: 'Budi Santoso', am: 'Rendra Kusuma', typeStore: 'Flagship', trainerHo: 'Novi Riyanto', subRegion: 'Jawa Timur 1', region: 'East' },
-      { no: 4, store: 'M130 Digimap Sunset Road Bali', nama: 'Yogi Suhendra', nik: 'DMG-2011', workExperience: '4 Tahun', email: 'yogi.suhendra@digimap.co.id', positions: 'Store Leader', rh: 'Budi Santoso', am: 'Made Wirawan', typeStore: 'Standalone', trainerHo: 'Novi Riyanto', subRegion: 'Bali & Nusra', region: 'East' },
+      { no: 4, store: 'M130 Digimap Sunset Road Bali', nama: 'Yogi Suhendra', nik: 'DMG-2011', workExperience: '4 Tahun', email: 'yogi.suhendra@digimap.co.id', positions: 'Store Trainer', rh: 'Budi Santoso', am: 'Made Wirawan', typeStore: 'Standalone', trainerHo: 'Novi Riyanto', subRegion: 'Bali & Nusra', region: 'East' },
       { no: 5, store: 'M130 Digimap Sunset Road Bali', nama: 'Komang Adi', nik: 'DMG-2012', workExperience: '2 Tahun', email: 'komang.adi@digimap.co.id', positions: 'Sales Staff', rh: 'Budi Santoso', am: 'Made Wirawan', typeStore: 'Standalone', trainerHo: 'Novi Riyanto', subRegion: 'Bali & Nusra', region: 'East' },
       { no: 6, store: 'M229 Digimap Trans Icon Surabaya', nama: 'Rina Kartika', nik: 'DMG-3015', workExperience: '2.5 Tahun', email: 'rina.kartika@digimap.co.id', positions: 'Store Trainer', rh: 'Budi Santoso', am: 'Rendra Kusuma', typeStore: 'Regular', trainerHo: 'Novi Riyanto', subRegion: 'Jawa Timur 1', region: 'East' }
     ];
@@ -1288,6 +1440,10 @@
       { topic: 'Roleplay Try On Mac', defaultType: 'In-Store' }
     ];
 
+    function normalizeKeyText(val) {
+      return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
     function getCurrentCalendarMonthLabel() {
       const now = new Date();
       return `${INDONESIAN_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
@@ -1301,16 +1457,290 @@
       return 'Q4';
     }
 
-    function extractMonthIndexFromRecord(rec) {
-      const ts = String(rec.timestamp || '').trim();
-      const dmyMatch = ts.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-      if (dmyMatch) {
-        const idx = parseInt(dmyMatch[2], 10) - 1;
-        if (idx >= 0 && idx < 12) return idx;
+    function parseMonthYearFromLabel(label) {
+      const parts = String(label || '').trim().split(/\s+/);
+      const monName = (parts[0] || '').toLowerCase();
+      const yr = parseInt(parts[1], 10) || new Date().getFullYear();
+      const idx = INDONESIAN_MONTHS.findIndex((m) => m.toLowerCase() === monName);
+      return { monthIdx: idx >= 0 ? idx : new Date().getMonth(), year: yr };
+    }
+
+    // Robust timestamp parser supporting DD/MM/YYYY, MM/DD/YYYY, YYYY-MM-DD, ISO, serial numbers, and text dates
+    function extractDatePartsFromRecord(rec) {
+      const rawTs = rec && rec.timestamp !== undefined && rec.timestamp !== null ? rec.timestamp : '';
+      const ts = String(rawTs).trim();
+
+      // 0. Numeric Google Sheets / Excel serial date (days since 1899-12-30)
+      if (/^\d{5}(\.\d+)?$/.test(ts)) {
+        const serialNum = parseFloat(ts);
+        const utcMs = Date.UTC(1899, 11, 30) + serialNum * 86400000;
+        const dt = new Date(utcMs);
+        if (!isNaN(dt.getTime())) {
+          return { day: dt.getUTCDate(), monthIdx: dt.getUTCMonth(), year: dt.getUTCFullYear() };
+        }
       }
+
+      // 1. ISO YYYY-MM-DD (e.g. 2026-12-08 or 2026-12-08T14:30:00.000Z)
+      const isoMatch = ts.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (isoMatch) {
+        const year = parseInt(isoMatch[1], 10);
+        const monthIdx = parseInt(isoMatch[2], 10) - 1;
+        const day = parseInt(isoMatch[3], 10);
+        if (day >= 1 && day <= 31 && monthIdx >= 0 && monthIdx < 12) {
+          return { day, monthIdx, year };
+        }
+      }
+
+      // 2. Slash/dash date with optional time (supports DD/MM/YYYY, MM/DD/YYYY, and 2-digit year)
+      const dmyMatch = ts.match(/^\s*(\d{1,2})\s*[\/\-]\s*(\d{1,2})\s*[\/\-]\s*(\d{2,4})(?:[,\s]+(\d{1,2})[:.](\d{1,2})(?:[:.](\d{1,2}))?\s*(AM|PM)?)?/i);
+      if (dmyMatch) {
+        const p1 = parseInt(dmyMatch[1], 10);
+        const p2 = parseInt(dmyMatch[2], 10);
+        let year = parseInt(dmyMatch[3], 10);
+        if (year < 100) year += 2000;
+
+        // Default to Indonesian/international DD/MM/YYYY format (e.g., 01/12/2026 -> day 1, month 12/December)
+        let day = p1;
+        let monthIdx = p2 - 1;
+
+        if (p1 > 12 && p2 >= 1 && p2 <= 12) {
+          day = p1;
+          monthIdx = p2 - 1;
+        } else if (p2 > 12 && p1 >= 1 && p1 <= 12) {
+          // Only treat p1 as month when p2 is clearly a day > 12 (e.g., 12/25/2026)
+          monthIdx = p1 - 1;
+          day = p2;
+        } else if (p1 >= 1 && p1 <= 12 && p2 >= 1 && p2 <= 12) {
+          const now = new Date();
+          const curM = now.getMonth();
+          // If p2 matches active month (e.g., 12 = December) and p1 is a day in active month (1..8), keep DD/MM/YYYY
+          if (p2 - 1 === curM && p1 >= 1 && p1 <= 31) {
+            day = p1;
+            monthIdx = p2 - 1;
+          } else {
+            day = p1;
+            monthIdx = p2 - 1;
+          }
+        }
+
+        if (day >= 1 && day <= 31 && monthIdx >= 0 && monthIdx < 12) {
+          return { day, monthIdx, year };
+        }
+      }
+
+      // 3. Text month e.g. "08 Des 2026", "8 December 2026", or "Dec 8, 2026"
+      const monthNamesShort = ['jan', 'feb', 'mar', 'apr', 'mei', 'jun', 'jul', 'agu', 'sep', 'okt', 'nov', 'des'];
+      const monthNamesEng = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+      const textMonthMatch = ts.toLowerCase().match(/(\d{1,2})\s+([a-z]{3,}),?\s+(\d{4})/);
+      if (textMonthMatch) {
+        const day = parseInt(textMonthMatch[1], 10);
+        const monPrefix = textMonthMatch[2].slice(0, 3);
+        const year = parseInt(textMonthMatch[3], 10);
+        let monthIdx = monthNamesShort.indexOf(monPrefix);
+        if (monthIdx < 0) monthIdx = monthNamesEng.indexOf(monPrefix);
+        if (day >= 1 && day <= 31 && monthIdx >= 0) {
+          return { day, monthIdx, year };
+        }
+      }
+
+      const engMonthFirstMatch = ts.toLowerCase().match(/([a-z]{3,})\s+(\d{1,2}),?\s+(\d{4})/);
+      if (engMonthFirstMatch) {
+        const monPrefix = engMonthFirstMatch[1].slice(0, 3);
+        const day = parseInt(engMonthFirstMatch[2], 10);
+        const year = parseInt(engMonthFirstMatch[3], 10);
+        let monthIdx = monthNamesEng.indexOf(monPrefix);
+        if (monthIdx < 0) monthIdx = monthNamesShort.indexOf(monPrefix);
+        if (day >= 1 && day <= 31 && monthIdx >= 0) {
+          return { day, monthIdx, year };
+        }
+      }
+
+      // 4. Fallback native Date parser
       const parsed = new Date(ts);
-      if (!isNaN(parsed.getTime())) return parsed.getMonth();
-      return new Date().getMonth();
+      if (!isNaN(parsed.getTime())) {
+        return { day: parsed.getDate(), monthIdx: parsed.getMonth(), year: parsed.getFullYear() };
+      }
+
+      const now = new Date();
+      return { day: now.getDate(), monthIdx: now.getMonth(), year: now.getFullYear() };
+    }
+
+    function extractMonthIndexFromRecord(rec) {
+      return extractDatePartsFromRecord(rec).monthIdx;
+    }
+
+    function extractMonthLabelFromRecord(rec) {
+      const { monthIdx, year } = extractDatePartsFromRecord(rec);
+      return `${INDONESIAN_MONTHS[monthIdx]} ${year}`;
+    }
+
+    function extractTimestampMs(rec) {
+      const { day, monthIdx, year } = extractDatePartsFromRecord(rec);
+      const timeMatch = String(rec.timestamp || '').match(/(\d{1,2})[:.](\d{1,2})(?:[:.](\d{1,2}))?/);
+      return new Date(
+        year,
+        monthIdx,
+        day,
+        timeMatch ? Number(timeMatch[1]) : 0,
+        timeMatch ? Number(timeMatch[2]) : 0,
+        timeMatch ? Number(timeMatch[3] || 0) : 0
+      ).getTime();
+    }
+
+    function classifyTopicCategory(rec) {
+      const mod = String(rec.modules || '').trim().toLowerCase();
+      const topic = String(rec.topic || '').trim().toLowerCase();
+      if (mod === 'mandatory') return 'MANDATORY';
+      if (topic.includes('roleplay') || topic.includes('role play')) return 'ROLEPLAY';
+      return 'TRAINING';
+    }
+
+    function getEmployeePositionText(emp) {
+      if (!emp || typeof emp !== 'object') return '';
+      return String(
+        emp.positions ??
+        emp.Positions ??
+        emp.position ??
+        emp.Position ??
+        emp.jabatan ??
+        emp.Jabatan ??
+        ''
+      ).trim();
+    }
+
+    function getEmployeeFullName(emp) {
+      if (!emp || typeof emp !== 'object') return '';
+      return String(
+        emp.nama ??
+        emp.Nama ??
+        emp.name ??
+        emp.Name ??
+        emp['Employee Name'] ??
+        ''
+      ).trim();
+    }
+
+    function getEmployeeStoreName(emp) {
+      if (!emp || typeof emp !== 'object') return '';
+      return String(
+        emp.store ??
+        emp.Store ??
+        emp['Store Name'] ??
+        emp['Location'] ??
+        ''
+      ).trim();
+    }
+
+    function isStoreTrainerPosition(emp) {
+      const posText = getEmployeePositionText(emp).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      if (!posText) return false;
+      return /\bstore\s*trainer\b/.test(posText) || posText === 'store trainer';
+    }
+
+    function normalizeMasterEmployeeRow(emp, idx = 0) {
+      return {
+        no: emp.no ?? emp.No ?? (idx + 1),
+        store: getEmployeeStoreName(emp),
+        nama: getEmployeeFullName(emp),
+        nik: String(emp.nik ?? emp.NIK ?? '').trim(),
+        workExperience: String(emp.workExperience ?? emp['Work Experience'] ?? '').trim(),
+        email: String(emp.email ?? emp.Email ?? '').trim(),
+        positions: getEmployeePositionText(emp),
+        rh: String(emp.rh ?? emp.RH ?? '').trim(),
+        am: String(emp.am ?? emp.AM ?? '').trim(),
+        typeStore: String(emp.typeStore ?? emp['Type Store'] ?? emp['Type of Store'] ?? '').trim(),
+        trainerHo: String(emp.trainerHo ?? emp['Trainer HO'] ?? emp['Trainer Region'] ?? '').trim(),
+        subRegion: String(emp.subRegion ?? emp['Sub Region'] ?? '').trim(),
+        region: String(emp.region ?? emp.Region ?? '').trim()
+      };
+    }
+
+    function buildStoreDirectory() {
+      const storeMap = new Map();
+
+      masterEmployees.forEach((rawEmp, idx) => {
+        const emp = normalizeMasterEmployeeRow(rawEmp, idx);
+        const storeName = emp.store;
+        if (!storeName) return;
+        const key = normalizeKeyText(storeName);
+        if (!storeMap.has(key)) {
+          storeMap.set(key, {
+            store: storeName,
+            storeTrainers: [],
+            trainerRegion: emp.trainerHo || emp.region || 'Unassigned',
+            region: emp.region || '',
+            headcount: 0
+          });
+        }
+        const entry = storeMap.get(key);
+        entry.headcount += 1;
+
+        // Strictly take Store Trainer names from Master Karyawan Positions column
+        if (isStoreTrainerPosition(emp)) {
+          const trainerFullName = emp.nama;
+          if (trainerFullName && !entry.storeTrainers.some((t) => normalizeKeyText(t) === normalizeKeyText(trainerFullName))) {
+            entry.storeTrainers.push(trainerFullName);
+          }
+        }
+        if (emp.trainerHo && entry.trainerRegion === 'Unassigned') {
+          entry.trainerRegion = emp.trainerHo;
+        }
+      });
+
+      pnrRecords.forEach((rec) => {
+        const storeName = String(rec.store || '').trim();
+        if (!storeName) return;
+        const key = normalizeKeyText(storeName);
+        if (!storeMap.has(key)) {
+          storeMap.set(key, {
+            store: storeName,
+            storeTrainers: [],
+            trainerRegion: 'Unassigned',
+            region: '',
+            headcount: Number(rec.totalEmployee) || 0
+          });
+        }
+      });
+
+      return storeMap;
+    }
+
+    function doesRecordMatchStoreEntry(rec, storeInfo) {
+      const recStore = normalizeKeyText(rec.store);
+      const targetStore = normalizeKeyText(storeInfo.store);
+
+      if (recStore && targetStore && recStore === targetStore) return true;
+
+      const targetCodeMatch = targetStore.match(/^([a-z0-9]{3,6})\b/i);
+      const recCodeMatch = recStore.match(/^([a-z0-9]{3,6})\b/i);
+      if (targetCodeMatch && recCodeMatch && targetCodeMatch[1] === recCodeMatch[1]) {
+        return true;
+      }
+
+      // Match meaningful words/tokens of store name (e.g. "Tunjungan Plaza 3" / "TP 3" / "Sunset Road")
+      const stopWords = new Set(['digimap', 'store', 'm121', 'm130', 'm229', 'surabaya', 'bali', 'jakarta', 'dan', 'the', 'of']);
+      const targetTokens = targetStore.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w && !stopWords.has(w));
+      const recTokens = recStore.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w && !stopWords.has(w));
+      if (targetTokens.length > 0 && recTokens.length > 0) {
+        const overlap = targetTokens.filter((t) => recTokens.includes(t));
+        const minLen = Math.min(targetTokens.length, recTokens.length);
+        if (overlap.length >= Math.min(2, minLen)) return true;
+      }
+
+      if (recStore.length >= 6 && targetStore.length >= 6 && (recStore.includes(targetStore) || targetStore.includes(recStore))) {
+        return true;
+      }
+
+      const recTrainer = normalizeKeyText(rec.trainerName);
+      if (recTrainer && Array.isArray(storeInfo.storeTrainers) && storeInfo.storeTrainers.length > 0) {
+        const trainerMatched = storeInfo.storeTrainers.some((stName) => {
+          const normSt = normalizeKeyText(stName);
+          return normSt && (normSt === recTrainer || normSt.includes(recTrainer) || recTrainer.includes(normSt));
+        });
+        if (trainerMatched) return true;
+      }
+
+      return false;
     }
 
     function escapeHtml(str) {
@@ -1335,7 +1765,6 @@
       }, 1500);
     }
 
-    // Resolve actual server/uploaded image URL only (never auto-generate fake images)
     function resolveEvidenceDisplayUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
       if (!url) return '';
@@ -1358,7 +1787,6 @@
       };
     }
 
-    // True only when record actually has at least 1 real photo URL/data on the server
     function recordHasAnyRealPhoto(rec) {
       const photos = getCardDisplayPhotos(rec);
       return Boolean(photos.trainingImg || photos.preImg || photos.postImg);
@@ -1370,8 +1798,8 @@
 
     function isValidSubmissionRow(row) {
       if (!row || typeof row !== 'object') return false;
-      const store = String(row['Location of training'] || row.locationOfTraining || '').trim();
-      const trainer = String(row['Trainer Name'] || row.trainerName || '').trim();
+      const store = String(row['Location of training'] || row.locationOfTraining || row.location_of_training || row.store || '').trim();
+      const trainer = String(row['Trainer Name'] || row.trainerName || row.trainer_name || row.trainer || '').trim();
       const ts = String(row['Timestamp'] || row.timestamp || '').trim();
       const mod = String(row['Modules'] || row.modules || '').trim();
       const mand = String(row['Mandatory'] || row.mandatory || '').trim();
@@ -1416,28 +1844,28 @@
       const mandatoryVal = String(row['Mandatory'] || row.mandatory || '').trim();
       const otherVal = String(row['Other'] || row.other || '').trim();
       const resolvedTopic = mandatoryVal || otherVal || modulesVal || 'Sesi Training';
-      const typeCol = row['Type of Training (Classroom/VILT/In-Store Coaching/Online)'] || row['Type of Training'] || row.typeOfTraining || 'In-Store Coaching';
-      const rawParticipants = row['Participants name'] || row.participantsName || '';
+      const typeCol = row['Type of Training (Classroom/VILT/In-Store Coaching/Online)'] || row['Type of Training'] || row.typeOfTraining || row.type_of_training || 'In-Store Coaching';
+      const rawParticipants = row['Participants name'] || row.participantsName || row.participants_name || '';
       const participantsArr = Array.isArray(rawParticipants)
         ? rawParticipants
         : String(rawParticipants).split(',').map((s) => s.trim()).filter(Boolean);
 
-      const sessionNum = parseFloat(row['Total Session'] ?? row.totalSession ?? 1) || 1;
+      const sessionNum = parseFloat(row['Total Session'] ?? row.totalSession ?? row.total_session ?? row.session ?? 1) || 1;
       const hoursNum = parseFloat(row['Hours'] ?? row.hours ?? (sessionNum * 3)) || (sessionNum * 3);
 
-      const rawPre = row['Pre-Session quiz score (AVERAGE)'] ?? row.preSessionScore ?? '';
-      const rawPost = row['Post-Session quiz score (AVERAGE)'] ?? row.postSessionScore ?? '';
+      const rawPre = row['Pre-Session quiz score (AVERAGE)'] ?? row.preSessionScore ?? row.pre_session_score ?? '';
+      const rawPost = row['Post-Session quiz score (AVERAGE)'] ?? row.postSessionScore ?? row.post_session_score ?? '';
       const parsedPre = String(rawPre).trim().toLowerCase() === 'none' ? 'None' : (parseFloat(rawPre) || 0);
       const parsedPost = String(rawPost).trim().toLowerCase() === 'none' ? 'None' : (parseFloat(rawPost) || 0);
 
       return {
         id: row._rowIndex ? `ROW-${row._rowIndex}` : `PNR-${String(idx + 1).padStart(3, '0')}`,
         timestamp: String(row['Timestamp'] || row.timestamp || ''),
-        store: String(row['Location of training'] || row.locationOfTraining || '').trim(),
-        trainerName: String(row['Trainer Name'] || row.trainerName || '').trim(),
+        store: String(row['Location of training'] || row.locationOfTraining || row.location_of_training || row.store || '').trim(),
+        trainerName: String(row['Trainer Name'] || row.trainerName || row.trainer_name || row.trainer || '').trim(),
         participants: participantsArr,
-        totalEmployee: Number(row['Total Employee'] ?? row.totalEmployee ?? 0) || 0,
-        totalStaffTrained: Number(row['Total Staff Trained'] ?? row.totalStaffTrained ?? participantsArr.length) || 0,
+        totalEmployee: Number(row['Total Employee'] ?? row.totalEmployee ?? row.total_employee ?? 0) || 0,
+        totalStaffTrained: Number(row['Total Staff Trained'] ?? row.totalStaffTrained ?? row.total_staff_trained ?? participantsArr.length) || 0,
         modules: modulesVal || (mandatoryVal ? 'Mandatory' : 'Other'),
         mandatory: mandatoryVal,
         other: otherVal,
@@ -1446,12 +1874,12 @@
         session: sessionNum,
         hours: hoursNum,
         status: String(row['Status'] || row.status || 'Delivered'),
-        comment: String(row['Any Comment'] || row.anyComment || ''),
+        comment: String(row['Any Comment'] || row.anyComment || row.any_comment || ''),
         preScore: parsedPre,
         postScore: parsedPost,
-        evidenceTrainingRaw: String(row['Evidence Training'] || row.evidenceTrainingUrl || ''),
-        evidencePreRaw: String(row['Evidence Pre'] || row.evidencePreUrl || ''),
-        evidencePostRaw: String(row['Evidence Post'] || row.evidencePostUrl || '')
+        evidenceTrainingRaw: String(row['Evidence Training'] || row.evidenceTrainingUrl || row.evidence_training || ''),
+        evidencePreRaw: String(row['Evidence Pre'] || row.evidencePreUrl || row.evidence_pre || ''),
+        evidencePostRaw: String(row['Evidence Post'] || row.evidencePostUrl || row.evidence_post || '')
       };
     }
 
@@ -1539,12 +1967,21 @@
         const data = await res.json();
         if (!data || data.ok === false) throw new Error('Respons tidak valid');
 
-        if (Array.isArray(data.employees) && data.employees.length > 0) {
-          masterEmployees = data.employees;
+        const rawSubmissions = Array.isArray(data.submissions)
+          ? data.submissions
+          : (Array.isArray(data.rows) ? data.rows : (Array.isArray(data.submit) ? data.submit : null));
+
+        const rawEmployees = Array.isArray(data.employees)
+          ? data.employees
+          : (Array.isArray(data.masterKaryawan) ? data.masterKaryawan : (Array.isArray(data.master_karyawan) ? data.master_karyawan : null));
+
+        if (Array.isArray(rawEmployees) && rawEmployees.length > 0) {
+          masterEmployees = rawEmployees.map((emp, i) => normalizeMasterEmployeeRow(emp, i));
           saveCachedEmployees(masterEmployees);
         }
-        if (Array.isArray(data.submissions)) {
-          const validRows = data.submissions.filter(isValidSubmissionRow);
+
+        if (Array.isArray(rawSubmissions)) {
+          const validRows = rawSubmissions.filter(isValidSubmissionRow);
           pnrRecords = validRows.map((r, i) => normalizeSheetSubmissionRow(r, i));
           saveCachedRecords(pnrRecords);
         }
@@ -1572,13 +2009,16 @@
       renderCollageGallery();
       populateSummaryFilters();
       renderSummaryDashboard();
+      populateDisciplineFilters();
+      renderDisciplineMatrix();
     }
 
     function switchView(viewName) {
       const views = {
         submit: document.getElementById('viewSubmit'),
         gallery: document.getElementById('viewGallery'),
-        summary: document.getElementById('viewSummary')
+        summary: document.getElementById('viewSummary'),
+        discipline: document.getElementById('viewDiscipline')
       };
 
       Object.entries(views).forEach(([key, el]) => {
@@ -1592,12 +2032,12 @@
 
         if (isMobile) {
           btn.className = isCurrent
-            ? 'nav-view-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-md cursor-pointer'
-            : 'nav-view-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer';
+            ? 'nav-view-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-md cursor-pointer'
+            : 'nav-view-btn py-2 px-1.5 rounded-xl text-[11px] font-extrabold transition-all text-slate-200 hover:bg-white/10 cursor-pointer';
         } else {
           btn.className = isCurrent
-            ? 'nav-view-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer'
-            : 'nav-view-btn px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer';
+            ? 'nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow-sm cursor-pointer'
+            : 'nav-view-btn px-3 py-2 rounded-xl text-xs font-bold transition-all text-slate-700 hover:bg-white/70 cursor-pointer';
         }
       });
 
@@ -1607,6 +2047,9 @@
       } else if (viewName === 'summary') {
         populateSummaryFilters();
         renderSummaryDashboard();
+      } else if (viewName === 'discipline') {
+        populateDisciplineFilters();
+        renderDisciplineMatrix();
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1799,10 +2242,10 @@
       document.getElementById('preScoreReqStar').classList.toggle('hidden', isBypassed);
       document.getElementById('postScoreReqStar').classList.toggle('hidden', isBypassed);
       document.getElementById('preScoreLabelText').textContent = modVal === 'Other'
-        ? 'Rata-Rata Skor Pre-Test (Bypass / Opsional untuk Other)'
+        ? 'Rata-Rata Skor Pre-Test (Opsional untuk Other)'
         : 'Rata-Rata Skor Pre-Test';
       document.getElementById('postScoreLabelText').textContent = modVal === 'Other'
-        ? 'Rata-Rata Skor Post-Test (Bypass / Opsional untuk Other)'
+        ? 'Rata-Rata Skor Post-Test (Opsional untuk Other)'
         : 'Rata-Rata Skor Post-Test';
     }
 
@@ -1880,7 +2323,6 @@
       refreshNeonHighlights();
     }
 
-    // Neon Green (filled) & Neon Pink (warning) highlights
     function setNeonState(el, state) {
       if (!el) return;
       el.classList.remove('pnr-warning-neon', 'pnr-filled-neon');
@@ -2162,41 +2604,9 @@
       if (notify) showBanner('info', 'Formulir Direset', 'Semua kolom dikembalikan ke keadaan semula.');
     }
 
-    function extractMonthLabelFromRecord(rec) {
-      const ts = String(rec.timestamp || '').trim();
-      const dmyMatch = ts.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-      if (dmyMatch) {
-        const monthIdx = parseInt(dmyMatch[2], 10) - 1;
-        const year = dmyMatch[3];
-        if (monthIdx >= 0 && monthIdx < 12) {
-          return `${INDONESIAN_MONTHS[monthIdx]} ${year}`;
-        }
-      }
-      const parsed = new Date(ts);
-      if (!isNaN(parsed.getTime())) {
-        return `${INDONESIAN_MONTHS[parsed.getMonth()]} ${parsed.getFullYear()}`;
-      }
-      return getCurrentCalendarMonthLabel();
-    }
-
-    function extractTimestampMs(rec) {
-      const ts = String(rec.timestamp || '').trim();
-      const m = ts.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
-      if (m) {
-        return new Date(
-          Number(m[3]),
-          Number(m[2]) - 1,
-          Number(m[1]),
-          Number(m[4] || 0),
-          Number(m[5] || 0),
-          Number(m[6] || 0)
-        ).getTime();
-      }
-      const d = new Date(ts);
-      return isNaN(d.getTime()) ? 0 : d.getTime();
-    }
-
-    // Gallery Filters & Rendering (Only renders records with real photos on server)
+    // =========================================================================
+    // GALERI DOKUMENTASI (ONLY RECORDS WITH REAL UPLOADED PHOTOS)
+    // =========================================================================
     function populateGalleryFilters() {
       const photoRecords = getPhotoRecords();
       const currentMonth = getCurrentCalendarMonthLabel();
@@ -2224,7 +2634,7 @@
       const storeSel = document.getElementById('galleryFilterStore');
       const prevStore = storeSel.value || 'ALL';
       const stores = Array.from(new Set(photoRecords.map((r) => r.store).filter(Boolean))).sort();
-      storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
+      storeSel.innerHTML = `<option value="ALL">Semua Store (${stores.length})</option>` +
         stores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
       if (Array.from(storeSel.options).some((o) => o.value === prevStore)) {
         storeSel.value = prevStore;
@@ -2252,7 +2662,6 @@
       const statusFilter = document.getElementById('galleryFilterStatus').value;
       const q = (document.getElementById('gallerySearchInput').value || '').trim().toLowerCase();
 
-      // Strictly filter to records that have actual images on the server
       let filtered = getPhotoRecords().filter((rec) => {
         if (monthFilter !== 'ALL' && extractMonthLabelFromRecord(rec) !== monthFilter) return false;
         if (modTopicFilter.startsWith('MOD:') && rec.modules !== modTopicFilter.slice(4)) return false;
@@ -2271,7 +2680,7 @@
         return sortOrder === 'OLDEST' ? -diff : diff;
       });
 
-      document.getElementById('galleryResultCount').textContent = `${filtered.length} Kolase Foto Ditampilkan`;
+      document.getElementById('galleryResultCount').textContent = `${filtered.length} Dokumentasi Ditampilkan`;
       const grid = document.getElementById('collageGalleryGrid');
       const empty = document.getElementById('galleryEmptyState');
 
@@ -2428,7 +2837,7 @@
       Promise.all(urls.map(loadImg)).then((loaded) => {
         const validImgs = loaded.filter(Boolean);
         if (!validImgs.length) {
-          showBanner('info', 'Info Export Gambar', 'Gunakan tampilan Detail Kolase untuk menyimpan gambar dari Google Drive.');
+          showBanner('info', 'Info Unduh Gambar', 'Gunakan tampilan Detail Dokumentasi untuk menyimpan gambar dari Google Drive.');
           return;
         }
 
@@ -2460,17 +2869,17 @@
 
         try {
           const a = document.createElement('a');
-          a.download = `${rec.id}_PlanAndResult_Kolase.png`;
+          a.download = `${rec.id}_PlanAndResult_Dokumentasi.png`;
           a.href = canvas.toDataURL('image/png');
           a.click();
         } catch (err) {
-          showBanner('info', 'Info Export Gambar', 'Gunakan tampilan Detail Kolase untuk menyimpan gambar dari Google Drive.');
+          showBanner('info', 'Info Unduh Gambar', 'Gunakan tampilan Detail Dokumentasi untuk menyimpan gambar dari Google Drive.');
         }
       });
     }
 
     // =========================================================================
-    // SUMMARY & EXPORT DASHBOARD + EXCEL MATRIX / PPT / PRINT
+    // RINGKASAN KINERJA & EXPORT DASHBOARD
     // =========================================================================
     function populateSummaryFilters() {
       const currentMonth = getCurrentCalendarMonthLabel();
@@ -2487,42 +2896,47 @@
         quarterSel.dataset.initialized = '1';
       }
 
-      const regionSel = document.getElementById('summaryFilterRegion');
-      const prevRegion = regionSel.value || 'ALL';
-      const regions = Array.from(new Set(masterEmployees.map((e) => e.region).filter(Boolean))).sort();
-      regionSel.innerHTML = `<option value="ALL">Semua Wilayah (${regions.length})</option>` +
-        regions.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
-      if (Array.from(regionSel.options).some((o) => o.value === prevRegion)) regionSel.value = prevRegion;
+      const storeDir = buildStoreDirectory();
+      const trRegSel = document.getElementById('summaryFilterTrainerRegion');
+      const prevTrReg = trRegSel.value || 'ALL';
+      const trainerRegions = Array.from(new Set(
+        Array.from(storeDir.values()).map((s) => s.trainerRegion).filter(Boolean)
+      )).sort();
+      trRegSel.innerHTML = `<option value="ALL">Semua Trainer Region (${trainerRegions.length})</option>` +
+        trainerRegions.map((tr) => `<option value="${escapeHtml(tr)}">${escapeHtml(tr)}</option>`).join('');
+      if (Array.from(trRegSel.options).some((o) => o.value === prevTrReg)) trRegSel.value = prevTrReg;
 
       const storeSel = document.getElementById('summaryFilterStore');
       const prevStore = storeSel.value || 'ALL';
-      const stores = Array.from(new Set([
-        ...masterEmployees.map((e) => e.store).filter(Boolean),
-        ...pnrRecords.map((r) => r.store).filter(Boolean)
-      ])).sort();
-      storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
+      const stores = Array.from(storeDir.values()).map((s) => s.store).sort();
+      storeSel.innerHTML = `<option value="ALL">Semua Store (${stores.length})</option>` +
         stores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
       if (Array.from(storeSel.options).some((o) => o.value === prevStore)) storeSel.value = prevStore;
     }
 
     function getFilteredSummaryRecords() {
       const monthVal = document.getElementById('summaryFilterMonth').value;
-      const regionVal = document.getElementById('summaryFilterRegion').value;
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
       const storeVal = document.getElementById('summaryFilterStore').value;
       const modVal = document.getElementById('summaryFilterModule').value;
-
-      const storeToRegion = new Map();
-      masterEmployees.forEach((e) => {
-        if (e.store && e.region) storeToRegion.set(e.store.toLowerCase(), e.region);
-      });
+      const storeDir = buildStoreDirectory();
+      const allStores = Array.from(storeDir.values());
 
       return pnrRecords.filter((rec) => {
         if (monthVal !== 'ALL' && extractMonthLabelFromRecord(rec) !== monthVal) return false;
-        if (regionVal !== 'ALL' && (storeToRegion.get(rec.store.toLowerCase()) || '') !== regionVal) return false;
-        if (storeVal !== 'ALL' && rec.store !== storeVal) return false;
+        const matchedStore = allStores.find((s) => doesRecordMatchStoreEntry(rec, s));
+        if (trRegVal !== 'ALL' && (matchedStore?.trainerRegion || 'Unassigned') !== trRegVal) return false;
+        if (storeVal !== 'ALL' && matchedStore?.store !== storeVal && rec.store !== storeVal) return false;
         if (modVal !== 'ALL' && rec.modules !== modVal) return false;
         return true;
       });
+    }
+
+    function calculateStoreMinTargetHours(totalEmployee) {
+      const b8 = Number(totalEmployee) || 0;
+      if (b8 <= 0) return 0;
+      const rawHours = 3 + ((b8 - 1) * 1.5);
+      return Math.max(0, Math.ceil(rawHours - 1e-9));
     }
 
     function renderSummaryDashboard() {
@@ -2531,124 +2945,188 @@
       const planned = records.filter((r) => r.status === 'Planning');
 
       const totalSessionsCount = records.length;
-      const completionPct = totalSessionsCount > 0 ? Math.round((delivered.length / totalSessionsCount) * 100) : 0;
-      document.getElementById('kpiCompletionRate').textContent = `${completionPct}%`;
-      document.getElementById('kpiCompletionSub').textContent = `${delivered.length} Delivered / ${planned.length} Plan`;
+      document.getElementById('kpiTotalSessions').textContent = `${totalSessionsCount}`;
+      document.getElementById('kpiTotalSessionsSub').textContent = `${delivered.length} Delivered • ${planned.length} Plan`;
 
-      const storeHeadcountMap = new Map();
-      masterEmployees.forEach((e) => {
-        if (!e.store) return;
-        storeHeadcountMap.set(e.store, (storeHeadcountMap.get(e.store) || 0) + 1);
-      });
-      const totalMasterStaff = Array.from(storeHeadcountMap.values()).reduce((a, b) => a + b, 0);
-      const totalStaffTrained = delivered.reduce((a, r) => a + (Number(r.totalStaffTrained) || 0), 0);
-      const coveragePct = totalMasterStaff > 0 ? Math.min(100, Math.round((totalStaffTrained / totalMasterStaff) * 100)) : 0;
-      document.getElementById('kpiStaffCoverage').textContent = `${coveragePct}%`;
-      document.getElementById('kpiStaffCoverageSub').textContent = `${totalStaffTrained} / ${totalMasterStaff} Karyawan`;
+      const mandatoryRecs = records.filter((r) => classifyTopicCategory(r) === 'MANDATORY');
+      const otherTrainingRecs = records.filter((r) => classifyTopicCategory(r) === 'TRAINING');
+      const otherRoleplayRecs = records.filter((r) => classifyTopicCategory(r) === 'ROLEPLAY');
 
-      const totalHours = Number(records.reduce((a, r) => a + (Number(r.hours) || 0), 0).toFixed(1));
+      const uniqueMandatoryTopics = new Set(mandatoryRecs.map((r) => r.topic).filter(Boolean)).size;
+      const uniqueOtherTrainingTopics = new Set(otherTrainingRecs.map((r) => r.topic).filter(Boolean)).size;
+      const uniqueOtherRoleplayTopics = new Set(otherRoleplayRecs.map((r) => r.topic).filter(Boolean)).size;
+
+      document.getElementById('kpiTopicMandatory').textContent = `${uniqueMandatoryTopics}`;
+      document.getElementById('kpiTopicMandatorySub').textContent = `${mandatoryRecs.length} Sesi Mandatory`;
+
+      document.getElementById('kpiTopicOtherTraining').textContent = `${uniqueOtherTrainingTopics}`;
+      document.getElementById('kpiTopicOtherTrainingSub').textContent = `${otherTrainingRecs.length} Sesi Other Training`;
+
+      document.getElementById('kpiTopicOtherRoleplay').textContent = `${uniqueOtherRoleplayTopics}`;
+      document.getElementById('kpiTopicOtherRoleplaySub').textContent = `${otherRoleplayRecs.length} Sesi Other Roleplay`;
+
+      const totalHours = Number(records.reduce((a, r) => a + (Number(r.hours) || 0), 0).toFixed(2));
       document.getElementById('kpiTotalHours').textContent = `${totalHours} Jam`;
-      document.getElementById('kpiTotalHoursSub').textContent = `${totalSessionsCount} Sesi Tercatat`;
+      document.getElementById('kpiTotalHoursSub').textContent = `Dari ${totalSessionsCount} Sesi`;
 
-      const scoredRecs = delivered.filter((r) =>
-        r.preScore !== 'None' && r.postScore !== 'None' &&
-        (Number(r.preScore) > 0 || Number(r.postScore) > 0)
-      );
-      const avgPre = scoredRecs.length ? Number((scoredRecs.reduce((a, r) => a + Number(r.preScore || 0), 0) / scoredRecs.length).toFixed(1)) : 0;
-      const avgPost = scoredRecs.length ? Number((scoredRecs.reduce((a, r) => a + Number(r.postScore || 0), 0) / scoredRecs.length).toFixed(1)) : 0;
-      const avgGain = Number((avgPost - avgPre).toFixed(1));
-      document.getElementById('kpiLearningGain').textContent = `${avgGain >= 0 ? '+' + avgGain : avgGain}`;
-      document.getElementById('kpiLearningGainSub').textContent = `Pre ${avgPre} → Post ${avgPost}`;
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
+      const storeVal = document.getElementById('summaryFilterStore').value;
+      const storeDir = buildStoreDirectory();
 
-      const activeStoreSet = new Set(records.map((r) => r.store).filter(Boolean));
-      const totalMasterStores = storeHeadcountMap.size;
-      document.getElementById('kpiActiveStores').textContent = `${activeStoreSet.size}`;
-      document.getElementById('kpiActiveStoresSub').textContent = `Dari ${totalMasterStores} Toko Master`;
+      const scopedStoresWithTrainer = Array.from(storeDir.values()).filter((s) => {
+        if (s.storeTrainers.length === 0) return false;
+        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
+        return true;
+      });
 
-      // Store & Trainer Recap Table
-      const recapMap = new Map();
-      records.forEach((r) => {
-        const key = `${r.store}||${r.trainerName}`;
-        if (!recapMap.has(key)) {
-          recapMap.set(key, {
-            store: r.store,
-            trainerName: r.trainerName,
-            plan: 0,
-            delivered: 0,
+      let totalMinTargetHours = 0;
+      let totalScopedEmployees = 0;
+
+      scopedStoresWithTrainer.forEach((s) => {
+        const latestRec = records.find((r) => doesRecordMatchStoreEntry(r, s) && Number(r.totalEmployee) > 0);
+        const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
+        const minTarget = calculateStoreMinTargetHours(empCount);
+        totalScopedEmployees += empCount;
+        totalMinTargetHours += minTarget;
+      });
+
+      const storeTrainerStoreCount = scopedStoresWithTrainer.length;
+      document.getElementById('kpiMinTargetHours').textContent = `${totalMinTargetHours} Jam`;
+      document.getElementById('kpiMinTargetHoursSub').textContent = `${storeTrainerStoreCount} Store (${totalScopedEmployees} Emp)`;
+
+      const achievementPct = totalMinTargetHours > 0
+        ? Math.round((totalHours / totalMinTargetHours) * 100)
+        : 0;
+      document.getElementById('kpiAchievementPct').textContent = `${achievementPct}%`;
+      document.getElementById('kpiAchievementSub').textContent = `${totalHours} / ${totalMinTargetHours} Jam Min Target`;
+      document.getElementById('summaryStoreTrainerCountBadge').textContent = `${storeTrainerStoreCount} Store dengan Store Trainer`;
+
+      const recapRows = [];
+      const claimedRecordIds = new Set();
+
+      scopedStoresWithTrainer.forEach((s) => {
+        const matchedRecs = records.filter((r) => doesRecordMatchStoreEntry(r, s));
+        matchedRecs.forEach((r) => claimedRecordIds.add(r.id));
+
+        const latestRec = matchedRecs.find((r) => Number(r.totalEmployee) > 0);
+        const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
+        const minTarget = calculateStoreMinTargetHours(empCount);
+
+        let mandatoryCount = 0;
+        let otherTrainCount = 0;
+        let roleplayCount = 0;
+        let hours = 0;
+
+        matchedRecs.forEach((r) => {
+          const cat = classifyTopicCategory(r);
+          if (cat === 'MANDATORY') mandatoryCount += 1;
+          else if (cat === 'ROLEPLAY') roleplayCount += 1;
+          else otherTrainCount += 1;
+          hours = Number((hours + (Number(r.hours) || 0)).toFixed(2));
+        });
+
+        recapRows.push({
+          store: s.store,
+          trainerName: s.storeTrainers.join(', '),
+          empCount,
+          sessions: matchedRecs.length,
+          mandatoryCount,
+          otherTrainCount,
+          roleplayCount,
+          hours,
+          minTargetHours: minTarget
+        });
+      });
+
+      const extraMap = new Map();
+      records.filter((r) => !claimedRecordIds.has(r.id)).forEach((r) => {
+        const key = normalizeKeyText(r.store || r.trainerName || 'Lainnya');
+        if (!extraMap.has(key)) {
+          const empCount = Number(r.totalEmployee) || 0;
+          extraMap.set(key, {
+            store: r.store || '-',
+            trainerName: r.trainerName || '-',
+            empCount,
+            sessions: 0,
+            mandatoryCount: 0,
+            otherTrainCount: 0,
+            roleplayCount: 0,
             hours: 0,
-            trained: 0,
-            preSum: 0,
-            postSum: 0,
-            scoreCount: 0
+            minTargetHours: 0
           });
         }
-        const entry = recapMap.get(key);
-        if (r.status === 'Delivered') entry.delivered += 1;
-        else entry.plan += 1;
-        entry.hours = Number((entry.hours + (Number(r.hours) || 0)).toFixed(1));
-        entry.trained += Number(r.totalStaffTrained) || 0;
-        if (r.preScore !== 'None' && r.postScore !== 'None' && (Number(r.preScore) > 0 || Number(r.postScore) > 0)) {
-          entry.preSum += Number(r.preScore) || 0;
-          entry.postSum += Number(r.postScore) || 0;
-          entry.scoreCount += 1;
-        }
+        const entry = extraMap.get(key);
+        entry.sessions += 1;
+        const cat = classifyTopicCategory(r);
+        if (cat === 'MANDATORY') entry.mandatoryCount += 1;
+        else if (cat === 'ROLEPLAY') entry.roleplayCount += 1;
+        else entry.otherTrainCount += 1;
+        entry.hours = Number((entry.hours + (Number(r.hours) || 0)).toFixed(2));
       });
+      extraMap.forEach((v) => recapRows.push(v));
 
       const tbody = document.getElementById('summaryStoreRecapBody');
-      const rows = Array.from(recapMap.values());
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
+      recapRows.sort((a, b) => b.hours - a.hours || a.store.localeCompare(b.store));
+      if (!recapRows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
       } else {
-        tbody.innerHTML = rows.map((row) => {
-          const pAvg = row.scoreCount ? Math.round(row.preSum / row.scoreCount) : '-';
-          const poAvg = row.scoreCount ? Math.round(row.postSum / row.scoreCount) : '-';
+        tbody.innerHTML = recapRows.map((row) => {
+          const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
+          const achBadgeClass = ach >= 100
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+            : (ach >= 50 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-pink-100 text-pink-800 border-pink-300');
           return `
             <tr class="hover:bg-sky-50/50">
               <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(row.store)}</td>
               <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(row.trainerName)}</td>
-              <td class="py-2.5 px-3 font-bold"><span class="text-orange-600">${row.plan} Plan</span> / <span class="text-emerald-700">${row.delivered} Deliv</span></td>
-              <td class="py-2.5 px-3 font-extrabold text-sky-800">${row.hours} Jam</td>
-              <td class="py-2.5 px-3 font-bold text-slate-800">${row.trained}</td>
-              <td class="py-2.5 px-3 font-extrabold text-emerald-700">${pAvg} → ${poAvg}</td>
+              <td class="py-2.5 px-3 text-center font-bold text-slate-700">${row.empCount}</td>
+              <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${row.sessions}</td>
+              <td class="py-2.5 px-3 text-center font-bold text-xs">
+                <span class="text-emerald-700">${row.mandatoryCount} M</span> •
+                <span class="text-sky-700">${row.otherTrainCount} T</span> •
+                <span class="text-orange-600">${row.roleplayCount} R</span>
+              </td>
+              <td class="py-2.5 px-3 text-center font-extrabold text-orange-700">${row.hours} Jam</td>
+              <td class="py-2.5 px-3 text-center font-extrabold text-amber-800">${row.minTargetHours} Jam</td>
+              <td class="py-2.5 px-3 text-center">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${achBadgeClass}">${ach}%</span>
+              </td>
             </tr>
           `;
         }).join('');
       }
 
-      // Training Manager Audit Lists
       const pendingListEl = document.getElementById('auditPendingPlanningList');
       pendingListEl.innerHTML = planned.length
         ? planned.map((p) => `<div class="p-2 rounded-xl bg-orange-50 border border-orange-200 font-semibold">${escapeHtml(p.store)} • ${escapeHtml(p.topic)} (${escapeHtml(p.trainerName)})</div>`).join('')
         : `<p class="text-slate-500 italic">Semua sesi pada periode ini sudah berstatus Delivered.</p>`;
 
-      const zeroStores = Array.from(storeHeadcountMap.keys()).filter((s) => !activeStoreSet.has(s));
+      const zeroStores = scopedStoresWithTrainer.filter((s) => !records.some((r) => doesRecordMatchStoreEntry(r, s)));
       const zeroListEl = document.getElementById('auditZeroActivityList');
       zeroListEl.innerHTML = zeroStores.length
-        ? zeroStores.map((s) => `<div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 font-semibold">${escapeHtml(s)}</div>`).join('')
-        : `<p class="text-slate-500 italic">Seluruh toko terdaftar telah memiliki aktivitas.</p>`;
+        ? zeroStores.map((s) => `<div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 font-semibold">${escapeHtml(s.store)} <span class="text-slate-500 font-normal">(${escapeHtml(s.storeTrainers.join(', '))})</span></div>`).join('')
+        : `<p class="text-slate-500 italic">Seluruh Store dengan Store Trainer telah memiliki aktivitas.</p>`;
     }
 
-    // Export Excel Matrix Recap (.xls) matching the quarterly Apple Mandatory Training Recap layout
     function exportSummaryExcelMatrix() {
       const quarterKey = document.getElementById('summaryQuarterSelect').value || 'Q4';
       const monthIndices = QUARTER_MONTH_MAP[quarterKey] || [9, 10, 11];
       const storeVal = document.getElementById('summaryFilterStore').value;
-      const regionVal = document.getElementById('summaryFilterRegion').value;
-
-      const storeToRegion = new Map();
-      masterEmployees.forEach((e) => {
-        if (e.store && e.region) storeToRegion.set(e.store.toLowerCase(), e.region);
-      });
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
+      const storeDir = buildStoreDirectory();
+      const allStores = Array.from(storeDir.values());
 
       const scopedRecords = pnrRecords.filter((rec) => {
-        if (regionVal !== 'ALL' && (storeToRegion.get(rec.store.toLowerCase()) || '') !== regionVal) return false;
-        if (storeVal !== 'ALL' && rec.store !== storeVal) return false;
+        const matchedStore = allStores.find((s) => doesRecordMatchStoreEntry(rec, s));
+        if (trRegVal !== 'ALL' && (matchedStore?.trainerRegion || 'Unassigned') !== trRegVal) return false;
+        if (storeVal !== 'ALL' && matchedStore?.store !== storeVal && rec.store !== storeVal) return false;
         return true;
       });
 
       const titleScope = storeVal !== 'ALL'
         ? storeVal
-        : (regionVal !== 'ALL' ? `Region ${regionVal}` : 'All Stores');
+        : (trRegVal !== 'ALL' ? `Trainer Region ${trRegVal}` : 'All Stores');
 
       const mandatoryRows = MATRIX_MANDATORY_TOPICS.map((item) => ({ ...item }));
       const extraMandatory = Array.from(new Set(
@@ -2792,10 +3270,10 @@
               <td>${records.length}</td><td>${delivered}</td><td>${planned}</td><td>${totalHours} Jam</td><td>${totalTrained}</td>
             </tr>
           </table>
-          <h2 style="font-size:20px;color:#0369a1;">Detail Pelaksanaan Per Toko &amp; Trainer</h2>
+          <h2 style="font-size:20px;color:#0369a1;">Detail Pelaksanaan Per Store &amp; Trainer</h2>
           <table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:13px;">
             <tr style="background:#fff7ed;">
-              <th>Lokasi Pelatihan (Store)</th><th>Nama Trainer</th><th>Kategori</th><th>Topik</th><th>Metode</th><th>Jam</th><th>Status</th><th>Pre → Post</th>
+              <th>Lokasi Store</th><th>Nama Trainer</th><th>Kategori</th><th>Topik</th><th>Metode</th><th>Jam</th><th>Status</th><th>Pre → Post</th>
             </tr>
             ${records.map((r) => `
               <tr>
@@ -2818,6 +3296,218 @@
       const filename = `PlanAndResult_Presentasi_${periodLabel.replace(/\s+/g, '_')}.ppt`;
       triggerBlobDownload(blob, filename);
       showBanner('success', 'Export PPT Presentasi Berhasil', `Deck presentasi <strong>${escapeHtml(filename)}</strong> telah diunduh dan siap dibuka di PowerPoint.`);
+    }
+
+    // =========================================================================
+    // KEDISIPLINAN PELATIHAN (DAILY MATRIX 01 - 31)
+    // =========================================================================
+    function populateDisciplineFilters() {
+      const currentMonth = getCurrentCalendarMonthLabel();
+      const monthSel = document.getElementById('disciplineFilterMonth');
+      const prevMonth = monthSel.value;
+      const monthsSet = new Set([currentMonth, ...pnrRecords.map(extractMonthLabelFromRecord)]);
+      monthSel.innerHTML = Array.from(monthsSet)
+        .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
+        .join('');
+      monthSel.value = prevMonth && Array.from(monthsSet).includes(prevMonth) ? prevMonth : currentMonth;
+
+      const storeDir = buildStoreDirectory();
+      const trRegSel = document.getElementById('disciplineFilterTrainerRegion');
+      const prevTrReg = trRegSel.value || 'ALL';
+      const trainerRegions = Array.from(new Set(
+        Array.from(storeDir.values()).map((s) => s.trainerRegion).filter(Boolean)
+      )).sort();
+      trRegSel.innerHTML = `<option value="ALL">Semua Trainer Region (${trainerRegions.length})</option>` +
+        trainerRegions.map((tr) => `<option value="${escapeHtml(tr)}">${escapeHtml(tr)}</option>`).join('');
+      if (Array.from(trRegSel.options).some((o) => o.value === prevTrReg)) trRegSel.value = prevTrReg;
+    }
+
+    function renderDisciplineMatrix() {
+      const selectedMonth = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
+      const trRegVal = document.getElementById('disciplineFilterTrainerRegion').value;
+      const actFilter = document.getElementById('disciplineFilterActivityType').value;
+      const searchQ = (document.getElementById('disciplineSearchStore').value || '').trim().toLowerCase();
+
+      const { monthIdx, year } = parseMonthYearFromLabel(selectedMonth);
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+      document.getElementById('disciplineActivePeriodTitle').textContent = `${selectedMonth} (${daysInMonth} Hari)`;
+
+      const dayHeaders = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dd = String(d).padStart(2, '0');
+        dayHeaders.push(`<th class="py-3 px-2 text-center font-extrabold text-sky-900 border-l border-sky-200 min-w-[38px]">${dd}</th>`);
+      }
+
+      document.getElementById('disciplineMatrixHead').innerHTML = `
+        <tr class="bg-sky-100/90 border-b-2 border-sky-300 text-sky-950">
+          <th class="sticky-col-no bg-sky-100 py-3 px-2.5 text-center font-extrabold w-[44px]">NO</th>
+          <th class="sticky-col-store bg-sky-100 py-3 px-3 text-left font-extrabold min-w-[230px] border-r border-sky-200">KODE / NAMA STORE</th>
+          <th class="py-3 px-3 text-center font-extrabold min-w-[92px] bg-sky-100/90">TOTAL SESI</th>
+          ${dayHeaders.join('')}
+        </tr>
+      `;
+
+      const storeDir = buildStoreDirectory();
+      const scopedStores = Array.from(storeDir.values())
+        .filter((s) => {
+          if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+          if (searchQ) {
+            const hay = `${s.store} ${s.storeTrainers.join(' ')} ${s.trainerRegion}`.toLowerCase();
+            if (!hay.includes(searchQ)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => a.store.localeCompare(b.store));
+
+      const monthRecords = pnrRecords.filter((rec) => {
+        const parts = extractDatePartsFromRecord(rec);
+        if (parts.monthIdx !== monthIdx || parts.year !== year) return false;
+        const cat = classifyTopicCategory(rec);
+        if (actFilter !== 'ALL' && cat !== actFilter) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('disciplineMatrixBody');
+      if (!scopedStores.length) {
+        tbody.innerHTML = `<tr><td colspan="${3 + daysInMonth}" class="py-8 text-center text-xs text-slate-500">Tidak ada store yang cocok dengan filter Kedisiplinan Pelatihan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = scopedStores.map((storeInfo, idx) => {
+        const storeRecs = monthRecords.filter((r) => doesRecordMatchStoreEntry(r, storeInfo));
+        const byDay = new Map();
+        storeRecs.forEach((r) => {
+          const { day } = extractDatePartsFromRecord(r);
+          if (!byDay.has(day)) byDay.set(day, []);
+          byDay.get(day).push(r);
+        });
+
+        const dayCellsHtml = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dayRecs = byDay.get(d) || [];
+          if (!dayRecs.length) {
+            dayCellsHtml.push(`<td class="py-2 px-1 text-center border-l border-slate-100 text-slate-300">-</td>`);
+          } else {
+            const codes = Array.from(new Set(dayRecs.map((r) => {
+              const c = classifyTopicCategory(r);
+              return c === 'MANDATORY' ? 'M' : (c === 'ROLEPLAY' ? 'R' : 'T');
+            })));
+            const hasRoleplay = codes.includes('R');
+            const hasMandatory = codes.includes('M');
+            const cellBg = hasMandatory
+              ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+              : (hasRoleplay ? 'bg-orange-500 text-white hover:bg-orange-600' : 'bg-sky-500 text-white hover:bg-sky-600');
+            dayCellsHtml.push(`
+              <td class="py-1.5 px-1 text-center border-l border-slate-200">
+                <button
+                  type="button"
+                  data-disc-store="${escapeHtml(storeInfo.store)}"
+                  data-disc-day="${d}"
+                  title="${escapeHtml(dayRecs.map((r) => `${r.trainerName}: ${r.topic}`).join(' | '))}"
+                  class="discipline-day-btn w-7 h-7 rounded-lg font-extrabold text-[11px] shadow-2xs transition cursor-pointer ${cellBg}">
+                  ${codes.join('+')}
+                </button>
+              </td>
+            `);
+          }
+        }
+
+        const trainerSub = storeInfo.storeTrainers.length > 0
+          ? storeInfo.storeTrainers.join(', ')
+          : 'Belum ada Store Trainer';
+
+        // Calculate store hours & achievement power gauge for the active month
+        const storeHours = Number(storeRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
+        const latestEmpRec = storeRecs.find((r) => Number(r.totalEmployee) > 0);
+        const empForTarget = storeInfo.headcount > 0 ? storeInfo.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
+        const minTargetHours = storeInfo.storeTrainers.length > 0 ? calculateStoreMinTargetHours(empForTarget) : 0;
+        const rawGaugePct = minTargetHours > 0
+          ? Math.round((storeHours / minTargetHours) * 100)
+          : (storeRecs.length > 0 ? 100 : 0);
+        const clampedGaugeWidth = Math.max(0, Math.min(100, rawGaugePct));
+        const gaugeBarClass = rawGaugePct >= 100
+          ? 'bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500'
+          : (rawGaugePct >= 50
+            ? 'bg-gradient-to-r from-amber-400 to-orange-500'
+            : (rawGaugePct > 0 ? 'bg-gradient-to-r from-pink-500 to-orange-500' : 'bg-slate-200'));
+        const gaugeTextClass = rawGaugePct >= 100
+          ? 'text-emerald-700'
+          : (rawGaugePct >= 50 ? 'text-amber-700' : (rawGaugePct > 0 ? 'text-pink-700' : 'text-slate-400'));
+        const gaugeSubLabel = minTargetHours > 0
+          ? `${storeHours}/${minTargetHours}j (${rawGaugePct}%)`
+          : `${storeHours}j`;
+
+        return `
+          <tr class="hover:bg-sky-50/50">
+            <td class="sticky-col-no bg-white py-2.5 px-2.5 text-center font-extrabold text-slate-700">${idx + 1}</td>
+            <td class="sticky-col-store bg-white py-2.5 px-3 border-r border-slate-200">
+              <div class="font-extrabold text-slate-900 text-xs">${escapeHtml(storeInfo.store)}</div>
+              <div class="text-[10px] font-semibold text-slate-500">${escapeHtml(trainerSub)}</div>
+            </td>
+            <td class="py-2 px-2.5 text-center min-w-[116px] ${storeRecs.length > 0 ? 'bg-emerald-50/40' : ''}" title="Total Sesi: ${storeRecs.length} | Pencapaian Jam: ${escapeHtml(gaugeSubLabel)}">
+              <div class="flex items-center justify-center gap-1.5">
+                <span class="font-extrabold text-xs ${storeRecs.length > 0 ? 'text-slate-900' : 'text-slate-400'}">${storeRecs.length}</span>
+                <span class="text-[10px] font-extrabold ${gaugeTextClass}">${rawGaugePct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200/90 overflow-hidden mt-1 border border-slate-300/60">
+                <div class="h-full rounded-full transition-all duration-300 ${gaugeBarClass}" style="width: ${clampedGaugeWidth}%;"></div>
+              </div>
+              <div class="text-[9px] font-bold text-slate-500 mt-0.5 tabular-nums">${escapeHtml(gaugeSubLabel)}</div>
+            </td>
+            ${dayCellsHtml.join('')}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDisciplineCellDetail(storeName, dayNum) {
+      const selectedMonth = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
+      const actFilter = document.getElementById('disciplineFilterActivityType').value;
+      const { monthIdx, year } = parseMonthYearFromLabel(selectedMonth);
+      const storeDir = buildStoreDirectory();
+      const storeInfo = storeDir.get(normalizeKeyText(storeName)) || { store: storeName, storeTrainers: [] };
+
+      const matches = pnrRecords.filter((rec) => {
+        if (!doesRecordMatchStoreEntry(rec, storeInfo)) return false;
+        const parts = extractDatePartsFromRecord(rec);
+        if (parts.day !== Number(dayNum) || parts.monthIdx !== monthIdx || parts.year !== year) return false;
+        const cat = classifyTopicCategory(rec);
+        if (actFilter !== 'ALL' && cat !== actFilter) return false;
+        return true;
+      });
+
+      if (!matches.length) return;
+
+      const dd = String(dayNum).padStart(2, '0');
+      document.getElementById('disciplinePopupTitle').textContent = `${storeName} — Tanggal ${dd} ${selectedMonth}`;
+      document.getElementById('disciplinePopupSubtitle').textContent = `${matches.length} Kegiatan Pelatihan / Roleplay tercatat pada tanggal ini`;
+
+      document.getElementById('disciplinePopupList').innerHTML = matches.map((rec) => {
+        const cat = classifyTopicCategory(rec);
+        const badgeLabel = cat === 'MANDATORY' ? 'Mandatory (M)' : (cat === 'ROLEPLAY' ? 'Other Roleplay (R)' : 'Other Training (T)');
+        const badgeColor = cat === 'MANDATORY'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+          : (cat === 'ROLEPLAY' ? 'bg-orange-100 text-orange-800 border-orange-300' : 'bg-sky-100 text-sky-800 border-sky-300');
+        return `
+          <div class="rounded-2xl bg-orange-50/60 border border-orange-200 p-3.5 text-xs space-y-1">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${badgeColor}">${badgeLabel}</span>
+              <span class="font-extrabold text-slate-700">${escapeHtml(rec.status)} • ${rec.hours} Jam</span>
+            </div>
+            <p class="font-extrabold text-slate-900 text-sm">${escapeHtml(rec.topic)}</p>
+            <p class="text-slate-700">Trainer: <strong>${escapeHtml(rec.trainerName)}</strong> • Metode: ${escapeHtml(rec.trainingType)}</p>
+            <p class="text-slate-600">Peserta (${rec.totalStaffTrained}/${rec.totalEmployee}): ${escapeHtml((rec.participants || []).join(', ') || '-')}</p>
+            ${rec.comment ? `<p class="text-slate-600 italic">Catatan: ${escapeHtml(rec.comment)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('disciplineCellDetailCard')?.classList.add('hidden');
+      document.getElementById('disciplinePopupModal').classList.remove('hidden');
+    }
+
+    function closeDisciplinePopupModal() {
+      document.getElementById('disciplinePopupModal')?.classList.add('hidden');
     }
 
     function showBanner(type, title, htmlMessage) {
@@ -2844,16 +3534,13 @@
 
     // Bind all events cleanly
     function bindAllEvents() {
-      // Top & bottom navigation buttons
       document.querySelectorAll('.nav-view-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
       });
 
-      // Unified Sync button
       const syncBtn = document.getElementById('btnSyncNowUnified');
       if (syncBtn) syncBtn.addEventListener('click', () => syncWithGasBackend('manual'));
 
-      // Syarat & Ketentuan modal open/close
       const openTnc = () => document.getElementById('tncModal').classList.remove('hidden');
       const closeTnc = () => document.getElementById('tncModal').classList.add('hidden');
       document.getElementById('btnOpenTncHeader').addEventListener('click', openTnc);
@@ -2865,12 +3552,10 @@
         refreshNeonHighlights();
       });
 
-      // Banner close
       document.getElementById('btnCloseBanner').addEventListener('click', () => {
         document.getElementById('statusBanner').classList.add('hidden');
       });
 
-      // Email auto-suggest
       const emailInput = document.getElementById('trainerEmailInput');
       emailInput.addEventListener('input', () => { handleEmailInput(); refreshNeonHighlights(); });
       emailInput.addEventListener('focus', handleEmailInput);
@@ -2895,7 +3580,6 @@
         }
       });
 
-      // Participants checklist & custom participant
       document.getElementById('btnSelectAllParticipants').addEventListener('click', () => {
         document.querySelectorAll('.participant-checkbox').forEach((cb) => { cb.checked = true; });
         syncCheckedParticipants();
@@ -2918,7 +3602,6 @@
         if (e.key === 'Enter') { e.preventDefault(); addCustomParticipant(); }
       });
 
-      // Module, topic, session, status, scores & comment
       document.getElementById('modulesSelect').addEventListener('change', handleModuleChange);
       document.getElementById('topicSelect').addEventListener('change', handleTopicChange);
       document.getElementById('totalSessionSelect').addEventListener('change', calculateHoursFormula);
@@ -2943,7 +3626,6 @@
         document.getElementById(id).addEventListener('input', () => refreshNeonHighlights());
       });
 
-      // Upload triggers & drag/drop
       document.querySelectorAll('[data-trigger-file]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = document.getElementById(btn.getAttribute('data-trigger-file'));
@@ -2974,11 +3656,9 @@
         });
       });
 
-      // Form submit & reset
       document.getElementById('pnrSubmitForm').addEventListener('submit', handleFormSubmit);
       document.getElementById('btnResetForm').addEventListener('click', () => resetFormState(true));
 
-      // Gallery filters & delegated card actions
       ['galleryFilterMonth', 'galleryFilterModuleTopic', 'galleryFilterStore', 'gallerySortOrder', 'galleryFilterStatus'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderCollageGallery);
       });
@@ -3002,10 +3682,10 @@
         document.getElementById('collageLightboxModal').classList.add('hidden');
       });
 
-      // Summary filters & exports
-      ['summaryFilterMonth', 'summaryFilterRegion', 'summaryFilterStore', 'summaryFilterModule'].forEach((id) => {
+      ['summaryFilterMonth', 'summaryFilterTrainerRegion', 'summaryFilterStore', 'summaryFilterModule'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderSummaryDashboard);
       });
+
       const exportDropdown = document.getElementById('summaryExportDropdown');
       if (exportDropdown) {
         exportDropdown.addEventListener('change', (e) => {
@@ -3016,6 +3696,27 @@
           else if (action === 'pdf') window.print();
         });
       }
+
+      ['disciplineFilterMonth', 'disciplineFilterTrainerRegion', 'disciplineFilterActivityType'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => {
+          closeDisciplinePopupModal();
+          renderDisciplineMatrix();
+        });
+      });
+      document.getElementById('disciplineSearchStore').addEventListener('input', renderDisciplineMatrix);
+      document.getElementById('disciplineMatrixBody').addEventListener('click', (e) => {
+        const dayBtn = e.target.closest('.discipline-day-btn');
+        if (dayBtn) {
+          openDisciplineCellDetail(
+            dayBtn.getAttribute('data-disc-store'),
+            dayBtn.getAttribute('data-disc-day')
+          );
+        }
+      });
+      document.getElementById('btnCloseDisciplinePopup').addEventListener('click', closeDisciplinePopupModal);
+      document.getElementById('disciplinePopupModal').addEventListener('click', (e) => {
+        if (e.target.id === 'disciplinePopupModal') closeDisciplinePopupModal();
+      });
     }
 
     // Initialize on load
