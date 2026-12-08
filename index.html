@@ -576,6 +576,7 @@
                 id="preScoreSelect"
                 class="w-full pnr-orange-field px-4 py-3 text-sm font-bold">
                 <option value="">-- Pilih Nilai Pre --</option>
+                <option value="None">None</option>
                 <option value="0">0</option>
                 <option value="10">10</option>
                 <option value="20">20</option>
@@ -611,6 +612,7 @@
                 id="postScoreSelect"
                 class="w-full pnr-orange-field px-4 py-3 text-sm font-bold">
                 <option value="">-- Pilih Nilai Post --</option>
+                <option value="None">None</option>
                 <option value="0">0</option>
                 <option value="10">10</option>
                 <option value="20">20</option>
@@ -647,14 +649,20 @@
           </div>
 
           <div>
-            <label for="anyCommentInput" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
+            <label for="anyCommentSelect" class="block text-xs sm:text-sm font-extrabold text-slate-800 mb-1.5">
               Catatan &amp; Evaluasi Sesi <span class="text-orange-600">*</span>
             </label>
+            <select
+              id="anyCommentSelect"
+              class="w-full pnr-orange-field px-4 py-3 text-sm font-bold">
+              <option value="All good" selected>All good</option>
+              <option value="Other">Other (Ketik detail komentar...)</option>
+            </select>
             <textarea
               id="anyCommentInput"
               rows="2"
-              placeholder="Catat rencana sesi bulan berjalan (Planning) atau hasil evaluasi & tindak lanjut sesi (Delivered)..."
-              class="w-full pnr-orange-field px-4 py-3 text-sm font-medium"></textarea>
+              placeholder="Ketik detail rencana sesi bulan berjalan (Planning) atau hasil evaluasi & tindak lanjut sesi (Delivered)..."
+              class="hidden mt-2.5 w-full pnr-orange-field px-4 py-3 text-sm font-medium"></textarea>
           </div>
 
           <!-- Planning Notice when Status === Planning -->
@@ -791,7 +799,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: GALERI KOLASE                                                 -->
+    <!-- VIEW 2: GALERI KOLASE (HANYA SESI YANG MEMILIKI GAMBAR DI SERVER)      -->
     <!-- ===================================================================== -->
     <section id="viewGallery" class="hidden space-y-6">
       <div class="rounded-3xl bg-white/95 border-2 border-sky-200 p-4 sm:p-5 shadow-md space-y-4">
@@ -846,7 +854,7 @@
               <option value="Delivered">Delivered</option>
             </select>
             <span id="galleryResultCount" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">
-              0 Kolase Ditampilkan
+              0 Kolase Foto Ditampilkan
             </span>
           </div>
           <button
@@ -860,9 +868,9 @@
 
       <div id="collageGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-      <div id="galleryEmptyState" class="hidden rounded-3xl bg-white/90 border-2 border-dashed border-orange-400 p-10 text-center space-y-3">
-        <p class="text-base font-extrabold text-slate-800">Belum ada kolase yang cocok dengan filter</p>
-        <p class="text-xs sm:text-sm text-slate-500">Silakan ubah filter atau submit data baru di Formulir Plan &amp; Result.</p>
+      <div id="galleryEmptyState" class="hidden rounded-3xl bg-white/90 border-2 border-dashed border-orange-400 p-10 text-center space-y-2">
+        <p class="text-base font-extrabold text-slate-800">Tidak ada foto bukti di server untuk filter ini</p>
+        <p class="text-xs sm:text-sm text-slate-500">Galeri Kolase hanya menampilkan sesi yang memiliki foto bukti tersimpan di Google Drive / server.</p>
       </div>
     </section>
 
@@ -1041,7 +1049,7 @@
     </nav>
   </div>
 
-  <!-- Lightbox Modal for 3-Evidence Collage -->
+  <!-- Lightbox Modal for Real Uploaded Photos Only -->
   <div id="collageLightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto">
     <div class="bg-white rounded-3xl border-2 border-orange-500 max-w-5xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
@@ -1053,16 +1061,16 @@
           ✕ Tutup
         </button>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/40 p-2.5">
+      <div id="lightboxPhotosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div id="lightboxTrainingWrap" class="hidden rounded-2xl border-2 border-emerald-400 bg-emerald-50/40 p-2.5">
           <p class="text-xs font-extrabold text-emerald-800 mb-2">1. Dokumentasi Kegiatan Pelatihan</p>
           <img id="lightboxTrainingImg" src="" alt="Dokumentasi Kegiatan Pelatihan" class="w-full h-60 object-contain rounded-xl bg-white" />
         </div>
-        <div class="rounded-2xl border-2 border-sky-400 bg-sky-50/40 p-2.5">
+        <div id="lightboxPreWrap" class="hidden rounded-2xl border-2 border-sky-400 bg-sky-50/40 p-2.5">
           <p class="text-xs font-extrabold text-sky-800 mb-2">2. Bukti Rekap Skor Pre-Test</p>
           <img id="lightboxPreImg" src="" alt="Bukti Rekap Skor Pre-Test" class="w-full h-60 object-contain rounded-xl bg-white" />
         </div>
-        <div class="rounded-2xl border-2 border-orange-400 bg-orange-50/40 p-2.5">
+        <div id="lightboxPostWrap" class="hidden rounded-2xl border-2 border-orange-400 bg-orange-50/40 p-2.5">
           <p class="text-xs font-extrabold text-orange-800 mb-2">3. Bukti Rekap Skor Post-Test</p>
           <img id="lightboxPostImg" src="" alt="Bukti Rekap Skor Post-Test" class="w-full h-60 object-contain rounded-xl bg-white" />
         </div>
@@ -1117,8 +1125,8 @@
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyEXOBdKIbC-J-9yGMv6oVl176AQaPDgZJBTPdmJy3juDgRsbGEdNLLMBdabW5jg813UQ/exec';
     const STORAGE_KEYS = {
-      RECORDS: 'pnr2027_records_rebuild_v2',
-      EMPLOYEES: 'pnr2027_employees_rebuild_v2'
+      RECORDS: 'pnr2027_records_rebuild_v5',
+      EMPLOYEES: 'pnr2027_employees_rebuild_v5'
     };
 
     const FALLBACK_EMPLOYEES = [
@@ -1193,32 +1201,6 @@
         'Custom Topic (Ketik Manual)'
       ]
     };
-
-    const INITIAL_PNR_RECORDS = [
-      {
-        id: 'PNR-2026-001',
-        timestamp: '05/12/2026 10:15:00',
-        store: 'M121 Digimap Tunjungan Plaza 3 Surabaya',
-        trainerName: 'Frandy Wijaya',
-        participants: ['Frandy Wijaya', 'Dimas Pratama', 'Ayu Lestari'],
-        totalEmployee: 22,
-        totalStaffTrained: 3,
-        modules: 'Mandatory',
-        mandatory: 'Apple Watch dan Airpods Whats new Nov 2026',
-        other: '',
-        topic: 'Apple Watch dan Airpods Whats new Nov 2026',
-        trainingType: 'Classroom',
-        session: 1,
-        hours: 3,
-        status: 'Delivered',
-        comment: 'Sesi berjalan lancar, peserta antusias mencoba fitur baru.',
-        preScore: 55,
-        postScore: 90,
-        evidenceTrainingRaw: '',
-        evidencePreRaw: '',
-        evidencePostRaw: ''
-      }
-    ];
 
     let masterEmployees = [];
     let pnrRecords = [];
@@ -1339,10 +1321,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    function escapeXml(str) {
-      return escapeHtml(str);
-    }
-
     function triggerBlobDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -1357,32 +1335,10 @@
       }, 1500);
     }
 
-    function createSampleSvgDataUrl(title, subtitle, accentColor, bgColor, badgeText) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bgColor}"/>
-              <stop offset="100%" stop-color="#ffffff"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="500" rx="28" fill="url(#g)"/>
-          <rect x="24" y="24" width="752" height="452" rx="20" fill="none" stroke="${accentColor}" stroke-width="4" stroke-dasharray="12 8"/>
-          <rect x="56" y="54" width="250" height="38" rx="19" fill="${accentColor}"/>
-          <text x="181" y="79" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">${escapeXml(badgeText)}</text>
-          <text x="56" y="185" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" fill="#0f172a">${escapeXml(title)}</text>
-          <text x="56" y="230" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" fill="#334155">${escapeXml(subtitle)}</text>
-          <rect x="56" y="275" width="688" height="130" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-          <text x="80" y="320" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="${accentColor}">Plan And Result Verification</text>
-          <text x="80" y="356" font-family="Inter, Arial, sans-serif" font-size="16" fill="#475569">• Terintegrasi dengan Google Spreadsheet PNR 2027</text>
-        </svg>
-      `.trim();
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    function resolveEvidenceDisplayUrl(rawUrl, fallbackTitle, fallbackSub, accent, bg, badge) {
+    // Resolve actual server/uploaded image URL only (never auto-generate fake images)
+    function resolveEvidenceDisplayUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
-      if (!url) return createSampleSvgDataUrl(fallbackTitle, fallbackSub, accent, bg, badge);
+      if (!url) return '';
       if (url.startsWith('data:image/')) return url;
 
       const patterns = [/\/file\/d\/([a-zA-Z0-9_-]+)/, /[?&]id=([a-zA-Z0-9_-]+)/, /\/d\/([a-zA-Z0-9_-]+)/];
@@ -1390,7 +1346,37 @@
         const m = url.match(regex);
         if (m && m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
       }
-      return url;
+      if (/^https?:\/\//i.test(url)) return url;
+      return '';
+    }
+
+    function getCardDisplayPhotos(rec) {
+      return {
+        trainingImg: resolveEvidenceDisplayUrl(rec.evidenceTrainingRaw),
+        preImg: resolveEvidenceDisplayUrl(rec.evidencePreRaw),
+        postImg: resolveEvidenceDisplayUrl(rec.evidencePostRaw)
+      };
+    }
+
+    // True only when record actually has at least 1 real photo URL/data on the server
+    function recordHasAnyRealPhoto(rec) {
+      const photos = getCardDisplayPhotos(rec);
+      return Boolean(photos.trainingImg || photos.preImg || photos.postImg);
+    }
+
+    function getPhotoRecords() {
+      return pnrRecords.filter(recordHasAnyRealPhoto);
+    }
+
+    function isValidSubmissionRow(row) {
+      if (!row || typeof row !== 'object') return false;
+      const store = String(row['Location of training'] || row.locationOfTraining || '').trim();
+      const trainer = String(row['Trainer Name'] || row.trainerName || '').trim();
+      const ts = String(row['Timestamp'] || row.timestamp || '').trim();
+      const mod = String(row['Modules'] || row.modules || '').trim();
+      const mand = String(row['Mandatory'] || row.mandatory || '').trim();
+      const oth = String(row['Other'] || row.other || '').trim();
+      return Boolean((store || trainer) && (ts || mod || mand || oth));
     }
 
     function loadCachedEmployees() {
@@ -1413,10 +1399,12 @@
         const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed)) {
+            return parsed.filter((r) => Boolean(r && (r.store || r.trainerName) && (r.timestamp || r.topic)));
+          }
         }
       } catch (e) {}
-      return [...INITIAL_PNR_RECORDS];
+      return [];
     }
 
     function saveCachedRecords(list) {
@@ -1437,11 +1425,16 @@
       const sessionNum = parseFloat(row['Total Session'] ?? row.totalSession ?? 1) || 1;
       const hoursNum = parseFloat(row['Hours'] ?? row.hours ?? (sessionNum * 3)) || (sessionNum * 3);
 
+      const rawPre = row['Pre-Session quiz score (AVERAGE)'] ?? row.preSessionScore ?? '';
+      const rawPost = row['Post-Session quiz score (AVERAGE)'] ?? row.postSessionScore ?? '';
+      const parsedPre = String(rawPre).trim().toLowerCase() === 'none' ? 'None' : (parseFloat(rawPre) || 0);
+      const parsedPost = String(rawPost).trim().toLowerCase() === 'none' ? 'None' : (parseFloat(rawPost) || 0);
+
       return {
         id: row._rowIndex ? `ROW-${row._rowIndex}` : `PNR-${String(idx + 1).padStart(3, '0')}`,
         timestamp: String(row['Timestamp'] || row.timestamp || ''),
-        store: String(row['Location of training'] || row.locationOfTraining || 'Digimap Store'),
-        trainerName: String(row['Trainer Name'] || row.trainerName || 'Trainer'),
+        store: String(row['Location of training'] || row.locationOfTraining || '').trim(),
+        trainerName: String(row['Trainer Name'] || row.trainerName || '').trim(),
         participants: participantsArr,
         totalEmployee: Number(row['Total Employee'] ?? row.totalEmployee ?? 0) || 0,
         totalStaffTrained: Number(row['Total Staff Trained'] ?? row.totalStaffTrained ?? participantsArr.length) || 0,
@@ -1454,8 +1447,8 @@
         hours: hoursNum,
         status: String(row['Status'] || row.status || 'Delivered'),
         comment: String(row['Any Comment'] || row.anyComment || ''),
-        preScore: parseFloat(row['Pre-Session quiz score (AVERAGE)'] ?? row.preSessionScore ?? 0) || 0,
-        postScore: parseFloat(row['Post-Session quiz score (AVERAGE)'] ?? row.postSessionScore ?? 0) || 0,
+        preScore: parsedPre,
+        postScore: parsedPost,
         evidenceTrainingRaw: String(row['Evidence Training'] || row.evidenceTrainingUrl || ''),
         evidencePreRaw: String(row['Evidence Pre'] || row.evidencePreUrl || ''),
         evidencePostRaw: String(row['Evidence Post'] || row.evidencePostUrl || '')
@@ -1551,20 +1544,22 @@
           saveCachedEmployees(masterEmployees);
         }
         if (Array.isArray(data.submissions)) {
-          pnrRecords = data.submissions.map((r, i) => normalizeSheetSubmissionRow(r, i));
+          const validRows = data.submissions.filter(isValidSubmissionRow);
+          pnrRecords = validRows.map((r, i) => normalizeSheetSubmissionRow(r, i));
           saveCachedRecords(pnrRecords);
         }
 
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
         if (source === 'manual') {
-          showBanner('success', 'Sinkronisasi Selesai (100%)', `Data terbaru dimuat dalam ${document.getElementById('syncProgressTimer').textContent}.`);
+          const photoCount = getPhotoRecords().length;
+          showBanner('success', 'Sinkronisasi Selesai (100%)', `Sebanyak <strong>${pnrRecords.length}</strong> data sesi (${photoCount} sesi berfoto) dimuat dalam ${document.getElementById('syncProgressTimer').textContent}.`);
         }
       } catch (err) {
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
         if (source === 'manual') {
-          showBanner('info', 'Sinkronisasi Selesai (100%)', `Menampilkan data tersimpan dalam ${document.getElementById('syncProgressTimer').textContent}.`);
+          showBanner('info', 'Sinkronisasi Selesai (100%)', `Menampilkan ${pnrRecords.length} data tersimpan dalam ${document.getElementById('syncProgressTimer').textContent}.`);
         }
       } finally {
         isSyncActive = false;
@@ -1618,10 +1613,11 @@
     }
 
     function updateGalleryBadges() {
+      const photoCount = getPhotoRecords().length;
       const d = document.getElementById('desktopGalleryCount');
       const m = document.getElementById('mobileGalleryCount');
-      if (d) d.textContent = pnrRecords.length;
-      if (m) m.textContent = pnrRecords.length;
+      if (d) d.textContent = photoCount;
+      if (m) m.textContent = photoCount;
     }
 
     // SEED Registered Email Auto-Suggest & Auto-Lock Store/Trainer/Roster
@@ -1839,6 +1835,7 @@
     function getActiveScoreValue(which) {
       const sel = document.getElementById(which === 'pre' ? 'preScoreSelect' : 'postScoreSelect');
       const cus = document.getElementById(which === 'pre' ? 'preScoreCustomInput' : 'postScoreCustomInput');
+      if (sel.value === 'None') return 'None';
       if (sel.value === 'custom') {
         const n = parseFloat(cus.value);
         return Number.isFinite(n) ? n : null;
@@ -1852,12 +1849,35 @@
       const pre = getActiveScoreValue('pre');
       const post = getActiveScoreValue('post');
       const badge = document.getElementById('scoreGainBadge');
+      if (pre === 'None' || post === 'None') {
+        badge.textContent = `Pre: ${pre ?? '-'} → Post: ${post ?? '-'} (Tanpa Skor)`;
+        return;
+      }
       if (pre === null || post === null) {
         badge.textContent = `Pre: ${pre ?? '-'} → Post: ${post ?? '-'}`;
         return;
       }
       const gain = Number((post - pre).toFixed(1));
       badge.textContent = `Pre: ${pre} → Post: ${post} (${gain >= 0 ? '+' + gain : gain} Gain)`;
+    }
+
+    function getActiveCommentValue() {
+      const sel = document.getElementById('anyCommentSelect');
+      if (!sel) return '';
+      if (sel.value === 'All good') return 'All good';
+      if (sel.value === 'Other') {
+        return (document.getElementById('anyCommentInput').value || '').trim();
+      }
+      return '';
+    }
+
+    function handleCommentSelectChange() {
+      const sel = document.getElementById('anyCommentSelect');
+      const inp = document.getElementById('anyCommentInput');
+      const isOther = sel.value === 'Other';
+      inp.classList.toggle('hidden', !isOther);
+      if (isOther) inp.focus();
+      refreshNeonHighlights();
     }
 
     // Neon Green (filled) & Neon Pink (warning) highlights
@@ -1876,6 +1896,7 @@
       const trainedEl = document.getElementById('totalStaffTrainedManual');
       const modEl = document.getElementById('modulesSelect');
       const topicEl = document.getElementById('topicSelect');
+      const commentSelEl = document.getElementById('anyCommentSelect');
       const commentEl = document.getElementById('anyCommentInput');
 
       setNeonState(emailEl, warningIds.has('trainerEmailInput') ? 'warning' : (emailEl.value.trim() ? 'filled' : null));
@@ -1885,6 +1906,7 @@
       setNeonState(trainedEl, warningIds.has('totalStaffTrainedManual') ? 'warning' : (getCheckedParticipants().length > 0 || Number(trainedEl.value) > 0 ? 'filled' : null));
       setNeonState(modEl, warningIds.has('modulesSelect') ? 'warning' : (modEl.value ? 'filled' : null));
       setNeonState(topicEl, warningIds.has('topicSelect') ? 'warning' : (topicEl.value ? 'filled' : null));
+      setNeonState(commentSelEl, commentSelEl.value ? 'filled' : null);
       setNeonState(commentEl, warningIds.has('anyCommentInput') ? 'warning' : (commentEl.value.trim() ? 'filled' : null));
 
       const checklistBox = document.getElementById('participantsChecklistBox');
@@ -1978,7 +2000,7 @@
       const session = parseFloat(document.getElementById('totalSessionSelect').value || '1');
       const hours = Number((session * 3).toFixed(2));
       const status = document.getElementById('statusSelect').value;
-      const comment = (document.getElementById('anyCommentInput').value || '').trim();
+      const comment = getActiveCommentValue();
       const tncChecked = document.getElementById('tncAgreeCheckbox').checked;
 
       const missing = [];
@@ -1992,7 +2014,10 @@
       if (totalTrainedVal === '' || Number(totalTrainedVal) < 0) { missing.push('Total Peserta Terlatih'); warnIds.add('totalStaffTrainedManual'); }
       if (!modules) { missing.push('Kategori Modul'); warnIds.add('modulesSelect'); }
       if (!topic) { missing.push('Topik Materi'); warnIds.add('topicSelect'); }
-      if (!comment) { missing.push('Catatan & Evaluasi Sesi'); warnIds.add('anyCommentInput'); }
+      if (!comment) {
+        missing.push('Detail Catatan & Evaluasi Sesi (Other)');
+        warnIds.add('anyCommentInput');
+      }
 
       const isDelivered = status === 'Delivered';
       const isScoreBypassed = modules === 'Other' || !isDelivered;
@@ -2028,6 +2053,8 @@
       }
 
       const startTime = startSyncProgressBar();
+      const storedPreScore = (preVal === null || preVal === 'None') ? (preVal === 'None' ? 'None' : 0) : preVal;
+      const storedPostScore = (postVal === null || postVal === 'None') ? (postVal === 'None' ? 'None' : 0) : postVal;
       const payload = {
         locationOfTraining: store,
         trainerName,
@@ -2042,8 +2069,8 @@
         hours,
         status,
         anyComment: comment,
-        preSessionScore: preVal ?? 0,
-        postSessionScore: postVal ?? 0,
+        preSessionScore: storedPreScore,
+        postSessionScore: storedPostScore,
         evidenceTrainingBase64: uploadedEvidences.training.base64,
         evidenceTrainingName: uploadedEvidences.training.name,
         evidenceTrainingMime: uploadedEvidences.training.mime,
@@ -2064,6 +2091,12 @@
         });
       } catch (err) {}
 
+      const submittedHasPhotos = Boolean(
+        uploadedEvidences.training.base64 ||
+        uploadedEvidences.pre.base64 ||
+        uploadedEvidences.post.base64
+      );
+
       pnrRecords.unshift({
         id: `PNR-${Date.now().toString().slice(-4)}`,
         timestamp: new Date().toLocaleString('id-ID'),
@@ -2081,8 +2114,8 @@
         hours,
         status,
         comment,
-        preScore: preVal ?? 0,
-        postScore: postVal ?? 0,
+        preScore: storedPreScore,
+        postScore: storedPostScore,
         evidenceTrainingRaw: uploadedEvidences.training.base64,
         evidencePreRaw: uploadedEvidences.pre.base64,
         evidencePostRaw: uploadedEvidences.post.base64
@@ -2097,7 +2130,11 @@
         'Data Berhasil Disimpan',
         `Status <strong>${escapeHtml(status)}</strong> untuk <strong>${escapeHtml(store)}</strong> (${hours} Jam) telah dicatat. Jika terdapat kesalahan submit, segera hubungi <strong>Trainer Region</strong> masing-masing untuk revisi.`
       );
-      switchView('gallery');
+      if (submittedHasPhotos) {
+        switchView('gallery');
+      } else {
+        switchView('summary');
+      }
     }
 
     function resetFormState(notify = true) {
@@ -2110,6 +2147,8 @@
       document.getElementById('customTopicWrapper').classList.add('hidden');
       document.getElementById('preScoreCustomInput').classList.add('hidden');
       document.getElementById('postScoreCustomInput').classList.add('hidden');
+      document.getElementById('anyCommentSelect').value = 'All good';
+      document.getElementById('anyCommentInput').classList.add('hidden');
       document.getElementById('autoFillBadge').classList.add('hidden');
       clearUploadedPhoto('training');
       clearUploadedPhoto('pre');
@@ -2123,7 +2162,6 @@
       if (notify) showBanner('info', 'Formulir Direset', 'Semua kolom dikembalikan ke keadaan semula.');
     }
 
-    // Parse timestamp into month label ("Desember 2026")
     function extractMonthLabelFromRecord(rec) {
       const ts = String(rec.timestamp || '').trim();
       const dmyMatch = ts.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
@@ -2158,20 +2196,21 @@
       return isNaN(d.getTime()) ? 0 : d.getTime();
     }
 
-    // Gallery Filters & Rendering
+    // Gallery Filters & Rendering (Only renders records with real photos on server)
     function populateGalleryFilters() {
+      const photoRecords = getPhotoRecords();
       const currentMonth = getCurrentCalendarMonthLabel();
       const monthSel = document.getElementById('galleryFilterMonth');
       const prevMonth = monthSel.value;
 
-      const monthsSet = new Set([currentMonth, ...pnrRecords.map(extractMonthLabelFromRecord)]);
+      const monthsSet = new Set([currentMonth, ...photoRecords.map(extractMonthLabelFromRecord)]);
       monthSel.innerHTML = `<option value="ALL">Semua Periode Bulan</option>` +
         Array.from(monthsSet).map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
       monthSel.value = (prevMonth && Array.from(monthsSet).includes(prevMonth)) || prevMonth === 'ALL' ? prevMonth : currentMonth;
 
       const modTopicSel = document.getElementById('galleryFilterModuleTopic');
       const prevModTopic = modTopicSel.value || 'ALL';
-      const uniqueTopics = Array.from(new Set(pnrRecords.map((r) => r.topic).filter(Boolean))).sort();
+      const uniqueTopics = Array.from(new Set(photoRecords.map((r) => r.topic).filter(Boolean))).sort();
       modTopicSel.innerHTML = `
         <option value="ALL">Semua Modul &amp; Topik</option>
         <option value="MOD:Mandatory">Kategori: Mandatory</option>
@@ -2184,10 +2223,7 @@
 
       const storeSel = document.getElementById('galleryFilterStore');
       const prevStore = storeSel.value || 'ALL';
-      const stores = Array.from(new Set([
-        ...masterEmployees.map((e) => e.store).filter(Boolean),
-        ...pnrRecords.map((r) => r.store).filter(Boolean)
-      ])).sort();
+      const stores = Array.from(new Set(photoRecords.map((r) => r.store).filter(Boolean))).sort();
       storeSel.innerHTML = `<option value="ALL">Semua Toko (${stores.length})</option>` +
         stores.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
       if (Array.from(storeSel.options).some((o) => o.value === prevStore)) {
@@ -2195,12 +2231,17 @@
       }
     }
 
-    function getCardDisplayPhotos(rec) {
-      return {
-        trainingImg: resolveEvidenceDisplayUrl(rec.evidenceTrainingRaw, rec.store, `${rec.trainerName} • ${rec.topic}`, '#10b981', '#d1fae5', '1. EVIDENCE TRAINING'),
-        preImg: resolveEvidenceDisplayUrl(rec.evidencePreRaw, `Pre Score: ${rec.preScore}`, rec.store, '#0ea5e9', '#e0f2fe', '2. EVIDENCE PRE'),
-        postImg: resolveEvidenceDisplayUrl(rec.evidencePostRaw, `Post Score: ${rec.postScore}`, `Status: ${rec.status}`, '#f97316', '#ffedd5', '3. EVIDENCE POST')
-      };
+    function formatScoreSummary(preScore, postScore) {
+      if (preScore === 'None' || postScore === 'None') {
+        return `${preScore ?? '-'} → ${postScore ?? '-'}`;
+      }
+      const preNum = Number(preScore);
+      const postNum = Number(postScore);
+      if (Number.isFinite(preNum) && Number.isFinite(postNum)) {
+        const gain = Number((postNum - preNum).toFixed(1));
+        return `${preNum}→${postNum} (${gain >= 0 ? '+' + gain : gain})`;
+      }
+      return `${preScore ?? '-'} → ${postScore ?? '-'}`;
     }
 
     function renderCollageGallery() {
@@ -2211,7 +2252,8 @@
       const statusFilter = document.getElementById('galleryFilterStatus').value;
       const q = (document.getElementById('gallerySearchInput').value || '').trim().toLowerCase();
 
-      let filtered = pnrRecords.filter((rec) => {
+      // Strictly filter to records that have actual images on the server
+      let filtered = getPhotoRecords().filter((rec) => {
         if (monthFilter !== 'ALL' && extractMonthLabelFromRecord(rec) !== monthFilter) return false;
         if (modTopicFilter.startsWith('MOD:') && rec.modules !== modTopicFilter.slice(4)) return false;
         if (modTopicFilter.startsWith('TOPIC:') && rec.topic !== modTopicFilter.slice(6)) return false;
@@ -2229,7 +2271,7 @@
         return sortOrder === 'OLDEST' ? -diff : diff;
       });
 
-      document.getElementById('galleryResultCount').textContent = `${filtered.length} Kolase Ditampilkan`;
+      document.getElementById('galleryResultCount').textContent = `${filtered.length} Kolase Foto Ditampilkan`;
       const grid = document.getElementById('collageGalleryGrid');
       const empty = document.getElementById('galleryEmptyState');
 
@@ -2243,7 +2285,21 @@
       grid.innerHTML = filtered.map((rec) => {
         const photos = getCardDisplayPhotos(rec);
         const isDelivered = rec.status === 'Delivered';
-        const gain = Number(((rec.postScore || 0) - (rec.preScore || 0)).toFixed(1));
+        const scoreSummary = formatScoreSummary(rec.preScore, rec.postScore);
+        const photoItems = [];
+        if (photos.trainingImg) {
+          photoItems.push({ label: '1. DOKUMENTASI TRAINING', border: 'border-emerald-300', bg: 'bg-emerald-600', url: photos.trainingImg });
+        }
+        if (photos.preImg) {
+          photoItems.push({ label: `2. PRE (${rec.preScore})`, border: 'border-sky-300', bg: 'bg-sky-600', url: photos.preImg });
+        }
+        if (photos.postImg) {
+          photoItems.push({ label: `3. POST (${rec.postScore})`, border: 'border-orange-300', bg: 'bg-orange-500', url: photos.postImg });
+        }
+
+        const primaryPhoto = photoItems[0];
+        const secondaryPhotos = photoItems.slice(1);
+
         return `
           <article class="pnr-gallery-card-neon-blue rounded-2xl bg-white/95 transition-all overflow-hidden flex flex-col justify-between">
             <div class="p-3 bg-gradient-to-r from-emerald-50 via-white to-sky-50 border-b border-slate-100">
@@ -2266,23 +2322,25 @@
             <div class="p-3 space-y-2">
               <div class="rounded-xl border border-sky-300 bg-sky-50/40 p-2 space-y-1.5">
                 <div class="flex items-center justify-between px-0.5 text-[10px] font-extrabold">
-                  <span class="text-sky-900">KOLASE 3 BUKTI</span>
-                  <span class="text-emerald-700">${rec.preScore}→${rec.postScore} (${gain >= 0 ? '+' + gain : gain})</span>
+                  <span class="text-sky-900">BUKTI FOTO (${photoItems.length})</span>
+                  <span class="text-emerald-700">${escapeHtml(scoreSummary)}</span>
                 </div>
-                <div class="rounded-lg overflow-hidden border border-emerald-300 bg-white">
-                  <div class="px-2 py-0.5 bg-emerald-600 text-white text-[9px] font-extrabold">1. DOKUMENTASI TRAINING</div>
-                  <img src="${photos.trainingImg}" alt="Dokumentasi Pelatihan" class="w-full h-28 object-cover" />
-                </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <div class="rounded-lg overflow-hidden border border-sky-300 bg-white">
-                    <div class="px-1.5 py-0.5 bg-sky-600 text-white text-[9px] font-extrabold truncate">2. PRE (${rec.preScore})</div>
-                    <img src="${photos.preImg}" alt="Bukti Pre-Test" class="w-full h-20 object-cover" />
+                ${primaryPhoto ? `
+                  <div class="rounded-lg overflow-hidden border ${primaryPhoto.border} bg-white">
+                    <div class="px-2 py-0.5 ${primaryPhoto.bg} text-white text-[9px] font-extrabold">${escapeHtml(primaryPhoto.label)}</div>
+                    <img src="${escapeHtml(primaryPhoto.url)}" alt="${escapeHtml(primaryPhoto.label)}" class="w-full h-32 object-cover" />
                   </div>
-                  <div class="rounded-lg overflow-hidden border border-orange-300 bg-white">
-                    <div class="px-1.5 py-0.5 bg-orange-500 text-white text-[9px] font-extrabold truncate">3. POST (${rec.postScore})</div>
-                    <img src="${photos.postImg}" alt="Bukti Post-Test" class="w-full h-20 object-cover" />
+                ` : ''}
+                ${secondaryPhotos.length > 0 ? `
+                  <div class="grid ${secondaryPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5">
+                    ${secondaryPhotos.map((item) => `
+                      <div class="rounded-lg overflow-hidden border ${item.border} bg-white">
+                        <div class="px-1.5 py-0.5 ${item.bg} text-white text-[9px] font-extrabold truncate">${escapeHtml(item.label)}</div>
+                        <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}" class="w-full h-20 object-cover" />
+                      </div>
+                    `).join('')}
                   </div>
-                </div>
+                ` : ''}
               </div>
 
               <div class="rounded-lg bg-sky-50/80 border border-sky-200 p-2 text-[11px] leading-snug">
@@ -2294,7 +2352,7 @@
 
             <div class="px-3 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-1.5">
               <button type="button" data-open-lightbox="${escapeHtml(rec.id)}" class="btn-open-lightbox px-2.5 py-1.5 rounded-lg bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-[11px] font-extrabold cursor-pointer">
-                🔍 Perbesar
+                🔍 Detail
               </button>
               <button type="button" data-download-png="${escapeHtml(rec.id)}" class="btn-download-png px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-[11px] font-extrabold cursor-pointer">
                 ⬇ PNG
@@ -2311,9 +2369,38 @@
       const photos = getCardDisplayPhotos(rec);
       document.getElementById('lightboxTitle').textContent = `${rec.topic} — ${rec.store}`;
       document.getElementById('lightboxSubtitle').textContent = `Trainer: ${rec.trainerName} • ${rec.timestamp} • Status: ${rec.status}`;
-      document.getElementById('lightboxTrainingImg').src = photos.trainingImg;
-      document.getElementById('lightboxPreImg').src = photos.preImg;
-      document.getElementById('lightboxPostImg').src = photos.postImg;
+
+      const tWrap = document.getElementById('lightboxTrainingWrap');
+      const pWrap = document.getElementById('lightboxPreWrap');
+      const poWrap = document.getElementById('lightboxPostWrap');
+
+      if (photos.trainingImg) {
+        document.getElementById('lightboxTrainingImg').src = photos.trainingImg;
+        tWrap.classList.remove('hidden');
+      } else {
+        tWrap.classList.add('hidden');
+      }
+
+      if (photos.preImg) {
+        document.getElementById('lightboxPreImg').src = photos.preImg;
+        pWrap.classList.remove('hidden');
+      } else {
+        pWrap.classList.add('hidden');
+      }
+
+      if (photos.postImg) {
+        document.getElementById('lightboxPostImg').src = photos.postImg;
+        poWrap.classList.remove('hidden');
+      } else {
+        poWrap.classList.add('hidden');
+      }
+
+      const activeCount = [photos.trainingImg, photos.preImg, photos.postImg].filter(Boolean).length;
+      const gridEl = document.getElementById('lightboxPhotosGrid');
+      gridEl.className = activeCount === 1
+        ? 'grid grid-cols-1 gap-3.5'
+        : (activeCount === 2 ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5' : 'grid grid-cols-1 md:grid-cols-3 gap-3.5');
+
       document.getElementById('lightboxMeta').innerHTML = `
         <div><strong>Kategori &amp; Metode:</strong> ${escapeHtml(rec.modules)} (${escapeHtml(rec.topic)}) • ${escapeHtml(rec.trainingType)} • ${rec.session} sesi (${rec.hours} Jam)</div>
         <div><strong>Peserta (${rec.totalStaffTrained}/${rec.totalEmployee}):</strong> ${escapeHtml((rec.participants || []).join(', ') || '-')}</div>
@@ -2327,20 +2414,8 @@
       const rec = pnrRecords.find((r) => r.id === recordId);
       if (!rec) return;
       const photos = getCardDisplayPhotos(rec);
-      const canvas = document.createElement('canvas');
-      canvas.width = 1400;
-      canvas.height = 860;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ecfdf5';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(30, 24, 1340, 100);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 24px Inter, Arial, sans-serif';
-      ctx.fillText(`Plan And Result • ${rec.store}`, 56, 66);
-      ctx.fillStyle = '#fdba74';
-      ctx.font = '700 16px Inter, Arial, sans-serif';
-      ctx.fillText(`Trainer: ${rec.trainerName} | ${rec.topic} | Status: ${rec.status} | ${rec.hours} Jam`, 56, 100);
+      const urls = [photos.trainingImg, photos.preImg, photos.postImg].filter(Boolean);
+      if (!urls.length) return;
 
       const loadImg = (src) => new Promise((resolve) => {
         const img = new Image();
@@ -2350,23 +2425,52 @@
         img.src = src;
       });
 
-      Promise.all([loadImg(photos.trainingImg), loadImg(photos.preImg), loadImg(photos.postImg)]).then(([i1, i2, i3]) => {
-        if (i1) ctx.drawImage(i1, 30, 146, 680, 680);
-        if (i2) ctx.drawImage(i2, 730, 146, 640, 330);
-        if (i3) ctx.drawImage(i3, 730, 496, 640, 330);
+      Promise.all(urls.map(loadImg)).then((loaded) => {
+        const validImgs = loaded.filter(Boolean);
+        if (!validImgs.length) {
+          showBanner('info', 'Info Export Gambar', 'Gunakan tampilan Detail Kolase untuk menyimpan gambar dari Google Drive.');
+          return;
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1400;
+        canvas.height = 860;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(30, 24, 1340, 100);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 24px Inter, Arial, sans-serif';
+        ctx.fillText(`Plan And Result • ${rec.store}`, 56, 66);
+        ctx.fillStyle = '#fdba74';
+        ctx.font = '700 16px Inter, Arial, sans-serif';
+        ctx.fillText(`Trainer: ${rec.trainerName} | ${rec.topic} | Status: ${rec.status} | ${rec.hours} Jam`, 56, 100);
+
+        if (validImgs.length === 1) {
+          ctx.drawImage(validImgs[0], 30, 146, 1340, 680);
+        } else if (validImgs.length === 2) {
+          ctx.drawImage(validImgs[0], 30, 146, 660, 680);
+          ctx.drawImage(validImgs[1], 710, 146, 660, 680);
+        } else {
+          ctx.drawImage(validImgs[0], 30, 146, 680, 680);
+          ctx.drawImage(validImgs[1], 730, 146, 640, 330);
+          ctx.drawImage(validImgs[2], 730, 496, 640, 330);
+        }
+
         try {
           const a = document.createElement('a');
           a.download = `${rec.id}_PlanAndResult_Kolase.png`;
           a.href = canvas.toDataURL('image/png');
           a.click();
         } catch (err) {
-          showBanner('info', 'Info Export Gambar', 'Gunakan tampilan Perbesar Kolase untuk menyimpan gambar dari Google Drive.');
+          showBanner('info', 'Info Export Gambar', 'Gunakan tampilan Detail Kolase untuk menyimpan gambar dari Google Drive.');
         }
       });
     }
 
     // =========================================================================
-    // SUMMARY & EXPORT DASHBOARD + EXCEL MATRIX / PPT / CSV / PRINT
+    // SUMMARY & EXPORT DASHBOARD + EXCEL MATRIX / PPT / PRINT
     // =========================================================================
     function populateSummaryFilters() {
       const currentMonth = getCurrentCalendarMonthLabel();
@@ -2446,7 +2550,10 @@
       document.getElementById('kpiTotalHours').textContent = `${totalHours} Jam`;
       document.getElementById('kpiTotalHoursSub').textContent = `${totalSessionsCount} Sesi Tercatat`;
 
-      const scoredRecs = delivered.filter((r) => Number(r.preScore) > 0 || Number(r.postScore) > 0);
+      const scoredRecs = delivered.filter((r) =>
+        r.preScore !== 'None' && r.postScore !== 'None' &&
+        (Number(r.preScore) > 0 || Number(r.postScore) > 0)
+      );
       const avgPre = scoredRecs.length ? Number((scoredRecs.reduce((a, r) => a + Number(r.preScore || 0), 0) / scoredRecs.length).toFixed(1)) : 0;
       const avgPost = scoredRecs.length ? Number((scoredRecs.reduce((a, r) => a + Number(r.postScore || 0), 0) / scoredRecs.length).toFixed(1)) : 0;
       const avgGain = Number((avgPost - avgPre).toFixed(1));
@@ -2480,7 +2587,7 @@
         else entry.plan += 1;
         entry.hours = Number((entry.hours + (Number(r.hours) || 0)).toFixed(1));
         entry.trained += Number(r.totalStaffTrained) || 0;
-        if (Number(r.preScore) > 0 || Number(r.postScore) > 0) {
+        if (r.preScore !== 'None' && r.postScore !== 'None' && (Number(r.preScore) > 0 || Number(r.postScore) > 0)) {
           entry.preSum += Number(r.preScore) || 0;
           entry.postSum += Number(r.postScore) || 0;
           entry.scoreCount += 1;
@@ -2699,7 +2806,7 @@
                 <td>${escapeHtml(r.trainingType)}</td>
                 <td>${r.hours}</td>
                 <td>${escapeHtml(r.status)}</td>
-                <td>${r.preScore} → ${r.postScore}</td>
+                <td>${escapeHtml(String(r.preScore))} → ${escapeHtml(String(r.postScore))}</td>
               </tr>
             `).join('')}
           </table>
@@ -2831,6 +2938,7 @@
       ['preScoreCustomInput', 'postScoreCustomInput'].forEach((id) => {
         document.getElementById(id).addEventListener('input', updateScoreGainPreview);
       });
+      document.getElementById('anyCommentSelect').addEventListener('change', handleCommentSelectChange);
       ['totalEmployeeManual', 'totalStaffTrainedManual', 'anyCommentInput'].forEach((id) => {
         document.getElementById(id).addEventListener('input', () => refreshNeonHighlights());
       });
