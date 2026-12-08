@@ -793,7 +793,7 @@
               Data tersimpan ke Google Spreadsheet <strong>Submit</strong> dan otomatis tampil di <strong>Galeri Dokumentasi</strong>, <strong>Ringkasan Kinerja</strong> &amp; <strong>Kedisiplinan Pelatihan</strong>.
             </p>
             <p class="text-[11px] sm:text-xs font-semibold text-orange-800 bg-orange-50 border border-orange-200 rounded-xl px-3 py-1.5 inline-block">
-              ℹ️ Jika terjadi kesalahan penginputan/submit, segera hubungi <strong>Trainer Region</strong> masing-masing untuk melakukan revisi data.
+              ℹ️ Jika terjadi kesalahan penginputan/submit, segera hubungi <strong>Trainer Region</strong> masing-masing untuk revisi data.
             </p>
           </div>
           <div class="flex items-center gap-2.5 w-full sm:w-auto">
@@ -1059,7 +1059,7 @@
             Kedisiplinan Pelatihan Harian
           </h2>
           <p class="text-xs sm:text-sm text-sky-50 mt-1">
-            Pemantauan jadwal dan realisasi kegiatan <strong>Training</strong> maupun <strong>Roleplay</strong> sepanjang bulan berjalan per store &amp; Store Trainer (Tanggal 01 – 31).
+            Pemantauan jadwal dan realisasi kegiatan <strong>Training</strong> maupun <strong>Roleplay</strong> sepanjang bulan berjalan per kode store (Tanggal 01 – 31).
           </p>
         </div>
 
@@ -1109,7 +1109,7 @@
             Matriks Kegiatan Harian — <span id="disciplineActivePeriodTitle" class="text-orange-700"></span>
           </div>
           <div class="text-slate-600 font-semibold">
-            Dicocokkan berdasarkan <strong>Nama Store</strong> &amp; <strong>Nama Store Trainer</strong> • Klik sel berwarna untuk detail
+            Dicocokkan berdasarkan <strong>Kode Toko</strong> • Klik sel berwarna untuk detail
           </div>
         </div>
 
@@ -1277,8 +1277,8 @@
   <script>
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyEXOBdKIbC-J-9yGMv6oVl176AQaPDgZJBTPdmJy3juDgRsbGEdNLLMBdabW5jg813UQ/exec';
     const STORAGE_KEYS = {
-      RECORDS: 'pnr2027_records_rebuild_v9',
-      EMPLOYEES: 'pnr2027_employees_rebuild_v9'
+      RECORDS: 'pnr2027_records_rebuild_v10',
+      EMPLOYEES: 'pnr2027_employees_rebuild_v10'
     };
 
     const FALLBACK_EMPLOYEES = [
@@ -1444,6 +1444,16 @@
       return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
 
+    // Extract leading store code (e.g., "M121", "S045", "D012") from store name/string
+    function extractStoreCode(val) {
+      const raw = String(val || '').trim().toUpperCase();
+      if (!raw) return '';
+      const leadingMatch = raw.match(/^([A-Z]{1,3}\d{2,5})\b/);
+      if (leadingMatch && leadingMatch[1]) return leadingMatch[1];
+      const tokenMatch = raw.match(/\b([A-Z]{1,3}\d{2,5})\b/);
+      return tokenMatch && tokenMatch[1] ? tokenMatch[1] : '';
+    }
+
     function getCurrentCalendarMonthLabel() {
       const now = new Date();
       return `${INDONESIAN_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
@@ -1507,20 +1517,8 @@
           day = p1;
           monthIdx = p2 - 1;
         } else if (p2 > 12 && p1 >= 1 && p1 <= 12) {
-          // Only treat p1 as month when p2 is clearly a day > 12 (e.g., 12/25/2026)
           monthIdx = p1 - 1;
           day = p2;
-        } else if (p1 >= 1 && p1 <= 12 && p2 >= 1 && p2 <= 12) {
-          const now = new Date();
-          const curM = now.getMonth();
-          // If p2 matches active month (e.g., 12 = December) and p1 is a day in active month (1..8), keep DD/MM/YYYY
-          if (p2 - 1 === curM && p1 >= 1 && p1 <= 31) {
-            day = p1;
-            monthIdx = p2 - 1;
-          } else {
-            day = p1;
-            monthIdx = p2 - 1;
-          }
         }
 
         if (day >= 1 && day <= 31 && monthIdx >= 0 && monthIdx < 12) {
@@ -1657,15 +1655,31 @@
 
     function buildStoreDirectory() {
       const storeMap = new Map();
+      const codeToKeyMap = new Map();
+
+      function resolveBucketKey(storeName) {
+        const norm = normalizeKeyText(storeName);
+        const code = extractStoreCode(storeName);
+        if (code && codeToKeyMap.has(code)) {
+          return codeToKeyMap.get(code);
+        }
+        return norm;
+      }
 
       masterEmployees.forEach((rawEmp, idx) => {
         const emp = normalizeMasterEmployeeRow(rawEmp, idx);
         const storeName = emp.store;
         if (!storeName) return;
-        const key = normalizeKeyText(storeName);
+        const key = resolveBucketKey(storeName);
+        const code = extractStoreCode(storeName);
+        if (code && !codeToKeyMap.has(code)) {
+          codeToKeyMap.set(code, key);
+        }
+
         if (!storeMap.has(key)) {
           storeMap.set(key, {
             store: storeName,
+            storeCode: code,
             storeTrainers: [],
             trainerRegion: emp.trainerHo || emp.region || 'Unassigned',
             region: emp.region || '',
@@ -1673,6 +1687,7 @@
           });
         }
         const entry = storeMap.get(key);
+        if (!entry.storeCode && code) entry.storeCode = code;
         entry.headcount += 1;
 
         // Strictly take Store Trainer names from Master Karyawan Positions column
@@ -1690,10 +1705,15 @@
       pnrRecords.forEach((rec) => {
         const storeName = String(rec.store || '').trim();
         if (!storeName) return;
-        const key = normalizeKeyText(storeName);
+        const key = resolveBucketKey(storeName);
+        const code = extractStoreCode(storeName);
+        if (code && !codeToKeyMap.has(code)) {
+          codeToKeyMap.set(code, key);
+        }
         if (!storeMap.has(key)) {
           storeMap.set(key, {
             store: storeName,
+            storeCode: code,
             storeTrainers: [],
             trainerRegion: 'Unassigned',
             region: '',
@@ -1705,42 +1725,20 @@
       return storeMap;
     }
 
+    // Store-code-first matching so daily discipline calendar matches accurately by store code
     function doesRecordMatchStoreEntry(rec, storeInfo) {
+      const targetCode = String(storeInfo.storeCode || extractStoreCode(storeInfo.store) || '').trim().toUpperCase();
+      const recCode = String(rec.storeCode || extractStoreCode(rec.store) || '').trim().toUpperCase();
+
+      // Primary match: exact store code (e.g. M121 == M121)
+      if (targetCode) {
+        return Boolean(recCode && recCode === targetCode);
+      }
+
+      // Fallback only when store has no alphanumeric store code
       const recStore = normalizeKeyText(rec.store);
       const targetStore = normalizeKeyText(storeInfo.store);
-
-      if (recStore && targetStore && recStore === targetStore) return true;
-
-      const targetCodeMatch = targetStore.match(/^([a-z0-9]{3,6})\b/i);
-      const recCodeMatch = recStore.match(/^([a-z0-9]{3,6})\b/i);
-      if (targetCodeMatch && recCodeMatch && targetCodeMatch[1] === recCodeMatch[1]) {
-        return true;
-      }
-
-      // Match meaningful words/tokens of store name (e.g. "Tunjungan Plaza 3" / "TP 3" / "Sunset Road")
-      const stopWords = new Set(['digimap', 'store', 'm121', 'm130', 'm229', 'surabaya', 'bali', 'jakarta', 'dan', 'the', 'of']);
-      const targetTokens = targetStore.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w && !stopWords.has(w));
-      const recTokens = recStore.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w && !stopWords.has(w));
-      if (targetTokens.length > 0 && recTokens.length > 0) {
-        const overlap = targetTokens.filter((t) => recTokens.includes(t));
-        const minLen = Math.min(targetTokens.length, recTokens.length);
-        if (overlap.length >= Math.min(2, minLen)) return true;
-      }
-
-      if (recStore.length >= 6 && targetStore.length >= 6 && (recStore.includes(targetStore) || targetStore.includes(recStore))) {
-        return true;
-      }
-
-      const recTrainer = normalizeKeyText(rec.trainerName);
-      if (recTrainer && Array.isArray(storeInfo.storeTrainers) && storeInfo.storeTrainers.length > 0) {
-        const trainerMatched = storeInfo.storeTrainers.some((stName) => {
-          const normSt = normalizeKeyText(stName);
-          return normSt && (normSt === recTrainer || normSt.includes(recTrainer) || recTrainer.includes(normSt));
-        });
-        if (trainerMatched) return true;
-      }
-
-      return false;
+      return Boolean(recStore && targetStore && recStore === targetStore);
     }
 
     function escapeHtml(str) {
@@ -1858,10 +1856,13 @@
       const parsedPre = String(rawPre).trim().toLowerCase() === 'none' ? 'None' : (parseFloat(rawPre) || 0);
       const parsedPost = String(rawPost).trim().toLowerCase() === 'none' ? 'None' : (parseFloat(rawPost) || 0);
 
+      const storeVal = String(row['Location of training'] || row.locationOfTraining || row.location_of_training || row.store || '').trim();
+
       return {
         id: row._rowIndex ? `ROW-${row._rowIndex}` : `PNR-${String(idx + 1).padStart(3, '0')}`,
         timestamp: String(row['Timestamp'] || row.timestamp || ''),
-        store: String(row['Location of training'] || row.locationOfTraining || row.location_of_training || row.store || '').trim(),
+        store: storeVal,
+        storeCode: extractStoreCode(storeVal),
         trainerName: String(row['Trainer Name'] || row.trainerName || row.trainer_name || row.trainer || '').trim(),
         participants: participantsArr,
         totalEmployee: Number(row['Total Employee'] ?? row.totalEmployee ?? row.total_employee ?? 0) || 0,
@@ -2543,6 +2544,7 @@
         id: `PNR-${Date.now().toString().slice(-4)}`,
         timestamp: new Date().toLocaleString('id-ID'),
         store,
+        storeCode: extractStoreCode(store),
         trainerName,
         participants: checkedParticipants,
         totalEmployee: Number(totalEmpVal),
@@ -3041,7 +3043,7 @@
 
       const extraMap = new Map();
       records.filter((r) => !claimedRecordIds.has(r.id)).forEach((r) => {
-        const key = normalizeKeyText(r.store || r.trainerName || 'Lainnya');
+        const key = extractStoreCode(r.store) || normalizeKeyText(r.store || r.trainerName || 'Lainnya');
         if (!extraMap.has(key)) {
           const empCount = Number(r.totalEmployee) || 0;
           extraMap.set(key, {
@@ -3352,7 +3354,7 @@
         .filter((s) => {
           if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
           if (searchQ) {
-            const hay = `${s.store} ${s.storeTrainers.join(' ')} ${s.trainerRegion}`.toLowerCase();
+            const hay = `${s.storeCode || ''} ${s.store} ${s.storeTrainers.join(' ')} ${s.trainerRegion}`.toLowerCase();
             if (!hay.includes(searchQ)) return false;
           }
           return true;
@@ -3402,6 +3404,7 @@
                 <button
                   type="button"
                   data-disc-store="${escapeHtml(storeInfo.store)}"
+                  data-disc-code="${escapeHtml(storeInfo.storeCode || '')}"
                   data-disc-day="${d}"
                   title="${escapeHtml(dayRecs.map((r) => `${r.trainerName}: ${r.topic}`).join(' | '))}"
                   class="discipline-day-btn w-7 h-7 rounded-lg font-extrabold text-[11px] shadow-2xs transition cursor-pointer ${cellBg}">
@@ -3416,7 +3419,6 @@
           ? storeInfo.storeTrainers.join(', ')
           : 'Belum ada Store Trainer';
 
-        // Calculate store hours & achievement power gauge for the active month
         const storeHours = Number(storeRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
         const latestEmpRec = storeRecs.find((r) => Number(r.totalEmployee) > 0);
         const empForTarget = storeInfo.headcount > 0 ? storeInfo.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
@@ -3460,12 +3462,12 @@
       }).join('');
     }
 
-    function openDisciplineCellDetail(storeName, dayNum) {
+    function openDisciplineCellDetail(storeName, dayNum, explicitCode = '') {
       const selectedMonth = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
       const actFilter = document.getElementById('disciplineFilterActivityType').value;
       const { monthIdx, year } = parseMonthYearFromLabel(selectedMonth);
-      const storeDir = buildStoreDirectory();
-      const storeInfo = storeDir.get(normalizeKeyText(storeName)) || { store: storeName, storeTrainers: [] };
+      const storeCode = String(explicitCode || extractStoreCode(storeName) || '').trim().toUpperCase();
+      const storeInfo = { store: storeName, storeCode, storeTrainers: [] };
 
       const matches = pnrRecords.filter((rec) => {
         if (!doesRecordMatchStoreEntry(rec, storeInfo)) return false;
@@ -3479,7 +3481,7 @@
       if (!matches.length) return;
 
       const dd = String(dayNum).padStart(2, '0');
-      document.getElementById('disciplinePopupTitle').textContent = `${storeName} — Tanggal ${dd} ${selectedMonth}`;
+      document.getElementById('disciplinePopupTitle').textContent = `${storeCode ? `[${storeCode}] ` : ''}${storeName} — Tanggal ${dd} ${selectedMonth}`;
       document.getElementById('disciplinePopupSubtitle').textContent = `${matches.length} Kegiatan Pelatihan / Roleplay tercatat pada tanggal ini`;
 
       document.getElementById('disciplinePopupList').innerHTML = matches.map((rec) => {
@@ -3709,7 +3711,8 @@
         if (dayBtn) {
           openDisciplineCellDetail(
             dayBtn.getAttribute('data-disc-store'),
-            dayBtn.getAttribute('data-disc-day')
+            dayBtn.getAttribute('data-disc-day'),
+            dayBtn.getAttribute('data-disc-code') || ''
           );
         }
       });
