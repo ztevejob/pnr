@@ -650,7 +650,7 @@
               <div>
                 <h2 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight">Status Pelaksanaan, Evaluasi Skor &amp; Bukti Dokumentasi</h2>
                 <p id="statusWorkflowHint" class="text-[11px] text-slate-500">
-                  <strong>Planning</strong> = rencana bulan berjalan (tanpa upload foto). <strong>Delivered</strong> = laporan realisasi setelah sesi berjalan.
+                  <strong>Planning</strong> = rencana bulan berjalan (nilai Pre &amp; Post otomatis <strong>None</strong>, tanpa upload foto). <strong>Delivered</strong> = laporan realisasi setelah sesi berjalan.
                 </p>
               </div>
             </div>
@@ -2752,6 +2752,16 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       refreshNeonHighlights();
     }
 
+    function setScoreSelectToNone(which) {
+      const sel = document.getElementById(which === 'pre' ? 'preScoreSelect' : 'postScoreSelect');
+      const cus = document.getElementById(which === 'pre' ? 'preScoreCustomInput' : 'postScoreCustomInput');
+      if (sel) sel.value = 'None';
+      if (cus) {
+        cus.value = '';
+        cus.classList.add('hidden');
+      }
+    }
+
     function handleStatusChange() {
       const st = document.getElementById('statusSelect').value;
       const isPlanning = st === 'Planning';
@@ -2765,6 +2775,9 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         clearUploadedPhoto('training');
         clearUploadedPhoto('pre');
         clearUploadedPhoto('post');
+        setScoreSelectToNone('pre');
+        setScoreSelectToNone('post');
+        updateScoreGainPreview();
       }
       updateScoreBypassState();
       refreshNeonHighlights();
@@ -5367,7 +5380,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       syncWithGasBackend();
     }
 
-    document.addEventListener('DOMContentLoaded', initApp);
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
