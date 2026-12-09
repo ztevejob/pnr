@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plan And Result 2027 — Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel</title>
+  <title>Plan And Result 2026 — Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -297,7 +297,7 @@
       </span>
 
       <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight bg-gradient-to-r from-white via-emerald-100 to-sky-200 bg-clip-text text-transparent">
-        Plan And Result 2027
+        Plan And Result 2026
       </h1>
       <p class="text-xs sm:text-sm font-medium text-slate-200/90 mt-2 max-w-sm">
         Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
@@ -358,33 +358,28 @@
     </div>
   </div>
 
-  <!-- Header Navigasi Utama (Responsif: 2 Baris Rapi di Handphone agar Banner Tidak Tertutup Tombol) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-200/80 shadow-sm">
+  <!-- Header Navigasi Utama (Responsif 2 Baris pada < 640px agar tombol tidak menutup banner) -->
+  <header class="sticky top-0 z-40 bg-white border-b border-emerald-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-      <!-- Baris 1 (Mobile) / Kiri (Desktop): Logo Brand, Judul & Subjudul Penuh -->
-      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+      <!-- Logo Brand, Judul & Subjudul -->
+      <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center text-white shadow-md shrink-0">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="font-display font-extrabold text-base sm:text-xl leading-tight bg-gradient-to-r from-emerald-700 via-sky-700 to-orange-600 bg-clip-text text-transparent">
-              Plan And Result
-            </span>
-            <span class="sm:hidden px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[9px] font-extrabold tracking-wide">
-              2027
-            </span>
-          </div>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-600 leading-snug line-clamp-1 sm:truncate">
+          <span class="font-display font-extrabold text-base sm:text-xl bg-gradient-to-r from-emerald-700 via-sky-700 to-orange-600 bg-clip-text text-transparent block truncate">
+            Plan And Result
+          </span>
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-600 truncate">
             Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
           </p>
         </div>
       </div>
 
-      <!-- Baris 2 (Mobile) / Kanan (Desktop): Navigasi Desktop + Tombol Sync Data & Syarat & Ketentuan -->
-      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto pt-1.5 sm:pt-0 border-t border-slate-100 sm:border-t-0 shrink-0">
+      <!-- Navigasi Desktop + Tombol Sync Inline Progress 118px + Syarat & Ketentuan -->
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 flex-nowrap shrink-0 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100">
         <nav aria-label="Navigasi Utama Desktop" class="hidden md:flex items-center flex-nowrap bg-sky-100/90 p-1 rounded-2xl border border-sky-200 shrink-0">
           <button
             id="desktopNavSubmit"
@@ -416,12 +411,12 @@
           </button>
         </nav>
 
-        <!-- Tombol Sync Responsif (Fleksibel di Mobile, 118px di Desktop) dengan Indikator Progres Inline -->
+        <!-- Tombol Sync Lebar Tetap 118px dengan Indikator Progres Inline -->
         <button
           id="btnSyncNowUnified"
           type="button"
           title="Klik untuk sinkronisasi data dengan Google Spreadsheet"
-          class="relative overflow-hidden flex-1 sm:flex-initial sm:w-[118px] sm:min-w-[118px] sm:max-w-[118px] h-8 sm:h-9 px-2.5 sm:px-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer flex flex-col items-center justify-center shadow-2xs select-none">
+          class="relative overflow-hidden w-[118px] min-w-[118px] max-w-[118px] h-9 px-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer flex flex-col items-center justify-center shadow-2xs select-none shrink-0">
           <div
             id="syncProgressFill"
             class="hidden absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-200/85 via-sky-200/85 to-orange-200/85 transition-all duration-150 pointer-events-none"
@@ -447,7 +442,7 @@
         <button
           id="btnOpenTncHeader"
           type="button"
-          class="flex-1 sm:flex-initial px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer flex items-center justify-center">
+          class="flex-1 sm:flex-initial px-2.5 sm:px-3 h-9 rounded-xl text-xs font-bold whitespace-nowrap bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer shrink-0">
           Syarat &amp; Ketentuan
         </button>
       </div>
@@ -1590,35 +1585,52 @@
     </nav>
   </div>
 
-  <!-- Modal Lightbox Bukti Foto -->
-  <div id="collageLightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs p-4 flex items-center justify-center overflow-y-auto">
-    <div class="bg-white rounded-3xl border-2 border-orange-500 max-w-5xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-        <div>
-          <h3 id="lightboxTitle" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
-          <p id="lightboxSubtitle" class="text-xs text-slate-600"></p>
+  <!-- Modal Pembesar Foto (Interactive Photo Magnifier) -->
+  <div id="photoMagnifierModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center overflow-y-auto">
+    <div class="bg-slate-900 text-white rounded-3xl border-2 border-sky-400 max-w-5xl w-full p-4 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="min-w-0 flex-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 mb-1">
+            Pembesar Foto
+          </span>
+          <h3 id="magnifierTitle" class="text-base sm:text-xl font-extrabold text-white truncate"></h3>
+          <p id="magnifierSubtitle" class="text-xs text-slate-300 mt-0.5 truncate"></p>
         </div>
-        <button id="btnCloseLightbox" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
-          ✕ Tutup
-        </button>
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <button id="btnMagnifierZoomOut" type="button" title="Perkecil Foto" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-extrabold cursor-pointer">
+            ➖ Perkecil
+          </button>
+          <span id="magnifierZoomLabel" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/40 text-xs font-extrabold min-w-[3.5rem] text-center tabular-nums">
+            1x
+          </span>
+          <button id="btnMagnifierZoomIn" type="button" title="Perbesar Foto" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-extrabold cursor-pointer">
+            ➕ Perbesar
+          </button>
+          <button id="btnMagnifierReset" type="button" title="Reset Ukuran Asli" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-extrabold cursor-pointer">
+            ↺ Reset
+          </button>
+          <button id="btnCloseMagnifier" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 text-rose-200 border border-rose-500/50 text-xs font-extrabold cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
       </div>
-      <div id="lightboxPhotosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        <div id="lightboxTrainingWrap" class="hidden rounded-2xl border-2 border-emerald-400 bg-emerald-50/40 p-2.5">
-          <p class="text-xs font-extrabold text-emerald-800 mb-2">1. Dokumentasi Kegiatan Pelatihan</p>
-          <img id="lightboxTrainingImg" src="" alt="Dokumentasi Kegiatan Pelatihan" class="w-full h-60 object-contain rounded-xl bg-white" />
-        </div>
-        <div id="lightboxPreWrap" class="hidden rounded-2xl border-2 border-sky-400 bg-sky-50/40 p-2.5">
-          <p class="text-xs font-extrabold text-sky-800 mb-2">2. Bukti Rekap Skor Pre-Test</p>
-          <img id="lightboxPreImg" src="" alt="Bukti Rekap Skor Pre-Test" class="w-full h-60 object-contain rounded-xl bg-white" />
-        </div>
-        <div id="lightboxPostWrap" class="hidden rounded-2xl border-2 border-orange-400 bg-orange-50/40 p-2.5">
-          <p class="text-xs font-extrabold text-orange-800 mb-2">3. Bukti Rekap Skor Post-Test</p>
-          <img id="lightboxPostImg" src="" alt="Bukti Rekap Skor Post-Test" class="w-full h-60 object-contain rounded-xl bg-white" />
+
+      <div id="magnifierViewport" class="relative rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[300px] sm:min-h-[440px] max-h-[70vh] select-none">
+        <img
+          id="magnifierImage"
+          src=""
+          alt="Foto Diperbesar"
+          draggable="false"
+          class="max-w-full max-h-[66vh] object-contain rounded-xl transition-transform duration-150 ease-out cursor-zoom-in"
+        />
+        <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700 text-[11px] text-slate-300 whitespace-nowrap">
+          Klik foto untuk zoom (1x → 1.5x → 2x → 3x) • Seret saat zoom • Tekan Esc untuk menutup
         </div>
       </div>
-      <div id="lightboxMeta" class="rounded-2xl bg-orange-50 border border-orange-300 p-3.5 text-xs text-slate-700 space-y-1"></div>
-      <div class="flex justify-end">
-        <button id="lightboxDownloadBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <p id="magnifierMetaText" class="text-xs text-slate-300"></p>
+        <button id="magnifierDownloadBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
           ⬇ Unduh Dokumentasi PNG
         </button>
       </div>
@@ -2532,7 +2544,7 @@
     }
 
     /**
-     * Mulai indikator progres inline di dalam tombol Sync.
+     * Mulai indikator progres inline di dalam tombol Sync 118px.
      */
     function startSyncProgressBar() {
       const fillEl = document.getElementById('syncProgressFill');
@@ -3760,13 +3772,21 @@
             <div class="p-3 space-y-2">
               <div class="rounded-xl border border-sky-300 bg-sky-50/40 p-2 space-y-1.5">
                 <div class="flex items-center justify-between px-0.5 text-[10px] font-extrabold">
-                  <span class="text-sky-900">BUKTI FOTO (${photoItems.length})</span>
+                  <span class="text-sky-900">BUKTI FOTO (${photoItems.length}) • KLIK UNTUK ZOOM</span>
                   <span class="text-emerald-700">${escapeHtml(scoreSummary)}</span>
                 </div>
                 ${primaryPhoto ? `
                   <div class="rounded-lg overflow-hidden border ${primaryPhoto.border} bg-white">
                     <div class="px-2 py-0.5 ${primaryPhoto.bg} text-white text-[9px] font-extrabold">${escapeHtml(primaryPhoto.label)}</div>
-                    <img src="${escapeHtml(primaryPhoto.url)}" alt="${escapeHtml(primaryPhoto.label)}" class="w-full h-32 object-cover" />
+                    <img
+                      src="${escapeHtml(primaryPhoto.url)}"
+                      alt="${escapeHtml(primaryPhoto.label)}"
+                      title="Klik untuk memperbesar foto"
+                      data-magnify-record="${escapeHtml(rec.id)}"
+                      data-magnify-src="${escapeHtml(primaryPhoto.url)}"
+                      data-magnify-label="${escapeHtml(primaryPhoto.label)}"
+                      class="js-magnify-photo w-full h-32 object-cover cursor-zoom-in hover:brightness-105 transition"
+                    />
                   </div>
                 ` : ''}
                 ${secondaryPhotos.length > 0 ? `
@@ -3774,7 +3794,15 @@
                     ${secondaryPhotos.map((item) => `
                       <div class="rounded-lg overflow-hidden border ${item.border} bg-white">
                         <div class="px-1.5 py-0.5 ${item.bg} text-white text-[9px] font-extrabold truncate">${escapeHtml(item.label)}</div>
-                        <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label)}" class="w-full h-20 object-cover" />
+                        <img
+                          src="${escapeHtml(item.url)}"
+                          alt="${escapeHtml(item.label)}"
+                          title="Klik untuk memperbesar foto"
+                          data-magnify-record="${escapeHtml(rec.id)}"
+                          data-magnify-src="${escapeHtml(item.url)}"
+                          data-magnify-label="${escapeHtml(item.label)}"
+                          class="js-magnify-photo w-full h-20 object-cover cursor-zoom-in hover:brightness-105 transition"
+                        />
                       </div>
                     `).join('')}
                   </div>
@@ -3789,8 +3817,8 @@
             </div>
 
             <div class="px-3 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-1.5">
-              <button type="button" data-open-lightbox="${escapeHtml(rec.id)}" class="btn-open-lightbox px-2.5 py-1.5 rounded-lg bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-[11px] font-extrabold cursor-pointer">
-                🔍 Detail
+              <button type="button" data-magnify-record="${escapeHtml(rec.id)}" class="js-magnify-photo px-2.5 py-1.5 rounded-lg bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-[11px] font-extrabold cursor-pointer">
+                🔍 Perbesar Foto
               </button>
               <button type="button" data-download-png="${escapeHtml(rec.id)}" class="btn-download-png px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-[11px] font-extrabold cursor-pointer">
                 ⬇ PNG
@@ -3801,51 +3829,97 @@
       }).join('');
     }
 
-    function openCollageLightbox(recordId) {
+    const MAGNIFIER_ZOOM_LEVELS = [1, 1.5, 2, 3];
+    let magnifierState = {
+      recordId: '',
+      zoomIndex: 0,
+      panX: 0,
+      panY: 0,
+      isDragging: false,
+      startX: 0,
+      startY: 0,
+      movedDuringPointer: false
+    };
+
+    function applyMagnifierTransform() {
+      const imgEl = document.getElementById('magnifierImage');
+      const lblEl = document.getElementById('magnifierZoomLabel');
+      if (!imgEl || !lblEl) return;
+
+      const scale = MAGNIFIER_ZOOM_LEVELS[magnifierState.zoomIndex] || 1;
+      if (scale <= 1) {
+        magnifierState.panX = 0;
+        magnifierState.panY = 0;
+      }
+      lblEl.textContent = `${scale}x`;
+      imgEl.style.transform = `translate(${magnifierState.panX}px, ${magnifierState.panY}px) scale(${scale})`;
+
+      imgEl.classList.remove('cursor-zoom-in', 'cursor-grab', 'cursor-grabbing');
+      if (scale > 1) {
+        imgEl.classList.add(magnifierState.isDragging ? 'cursor-grabbing' : 'cursor-grab');
+      } else {
+        imgEl.classList.add('cursor-zoom-in');
+      }
+    }
+
+    function openPhotoMagnifierForRecord(recordId, explicitSrc = '', explicitLabel = '') {
       const rec = pnrRecords.find((r) => r.id === recordId);
       if (!rec) return;
       const photos = getCardDisplayPhotos(rec);
-      document.getElementById('lightboxTitle').textContent = `${rec.topic} — ${rec.store}`;
-      document.getElementById('lightboxSubtitle').textContent = `Trainer: ${rec.trainerName} • ${rec.timestamp} • Status: ${rec.status}`;
+      const chosenSrc = explicitSrc || photos.trainingImg || photos.preImg || photos.postImg;
+      if (!chosenSrc) return;
 
-      const tWrap = document.getElementById('lightboxTrainingWrap');
-      const pWrap = document.getElementById('lightboxPreWrap');
-      const poWrap = document.getElementById('lightboxPostWrap');
+      const chosenLabel = explicitLabel || (
+        photos.trainingImg === chosenSrc
+          ? '1. Dokumentasi Kegiatan Pelatihan'
+          : (photos.preImg === chosenSrc ? '2. Bukti Rekap Skor Pre-Test' : '3. Bukti Rekap Skor Post-Test')
+      );
 
-      if (photos.trainingImg) {
-        document.getElementById('lightboxTrainingImg').src = photos.trainingImg;
-        tWrap.classList.remove('hidden');
-      } else {
-        tWrap.classList.add('hidden');
+      magnifierState.recordId = rec.id;
+      magnifierState.zoomIndex = 0;
+      magnifierState.panX = 0;
+      magnifierState.panY = 0;
+      magnifierState.isDragging = false;
+      magnifierState.movedDuringPointer = false;
+
+      document.getElementById('magnifierTitle').textContent = `${chosenLabel} — ${rec.store}`;
+      document.getElementById('magnifierSubtitle').textContent = `Trainer: ${rec.trainerName} • ${rec.topic} • ${rec.timestamp} • Status: ${rec.status}`;
+      document.getElementById('magnifierMetaText').textContent =
+        `Peserta (${rec.totalStaffTrained}/${rec.totalEmployee}): ${(rec.participants || []).join(', ') || '-'} • Skor: ${formatScoreSummary(rec.preScore, rec.postScore)}`;
+      document.getElementById('magnifierImage').src = chosenSrc;
+      document.getElementById('magnifierDownloadBtn').onclick = () => downloadCollageAsPng(rec.id);
+
+      applyMagnifierTransform();
+      document.getElementById('photoMagnifierModal').classList.remove('hidden');
+    }
+
+    function closePhotoMagnifier() {
+      const modal = document.getElementById('photoMagnifierModal');
+      const imgEl = document.getElementById('magnifierImage');
+      if (modal) modal.classList.add('hidden');
+      magnifierState.isDragging = false;
+      if (imgEl) imgEl.src = '';
+    }
+
+    function zoomInMagnifier() {
+      if (magnifierState.zoomIndex < MAGNIFIER_ZOOM_LEVELS.length - 1) {
+        magnifierState.zoomIndex += 1;
+        applyMagnifierTransform();
       }
+    }
 
-      if (photos.preImg) {
-        document.getElementById('lightboxPreImg').src = photos.preImg;
-        pWrap.classList.remove('hidden');
-      } else {
-        pWrap.classList.add('hidden');
+    function zoomOutMagnifier() {
+      if (magnifierState.zoomIndex > 0) {
+        magnifierState.zoomIndex -= 1;
+        applyMagnifierTransform();
       }
+    }
 
-      if (photos.postImg) {
-        document.getElementById('lightboxPostImg').src = photos.postImg;
-        poWrap.classList.remove('hidden');
-      } else {
-        poWrap.classList.add('hidden');
-      }
-
-      const activeCount = [photos.trainingImg, photos.preImg, photos.postImg].filter(Boolean).length;
-      const gridEl = document.getElementById('lightboxPhotosGrid');
-      gridEl.className = activeCount === 1
-        ? 'grid grid-cols-1 gap-3.5'
-        : (activeCount === 2 ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5' : 'grid grid-cols-1 md:grid-cols-3 gap-3.5');
-
-      document.getElementById('lightboxMeta').innerHTML = `
-        <div><strong>Kategori &amp; Metode:</strong> ${escapeHtml(rec.modules)} (${escapeHtml(rec.topic)}) • ${escapeHtml(rec.trainingType)} • ${rec.session} sesi (${rec.hours} Jam)</div>
-        <div><strong>Peserta (${rec.totalStaffTrained}/${rec.totalEmployee}):</strong> ${escapeHtml((rec.participants || []).join(', ') || '-')}</div>
-        ${rec.comment ? `<div><strong>Catatan:</strong> ${escapeHtml(rec.comment)}</div>` : ''}
-      `;
-      document.getElementById('lightboxDownloadBtn').onclick = () => downloadCollageAsPng(rec.id);
-      document.getElementById('collageLightboxModal').classList.remove('hidden');
+    function resetMagnifier() {
+      magnifierState.zoomIndex = 0;
+      magnifierState.panX = 0;
+      magnifierState.panY = 0;
+      applyMagnifierTransform();
     }
 
     function downloadCollageAsPng(recordId) {
@@ -3866,7 +3940,7 @@
       Promise.all(urls.map(loadImg)).then((loaded) => {
         const validImgs = loaded.filter(Boolean);
         if (!validImgs.length) {
-          showBanner('info', 'Info Unduh Gambar', 'Gunakan tampilan Detail Dokumentasi untuk menyimpan gambar dari Google Drive.');
+          showBanner('info', 'Info Unduh Gambar', 'Gunakan tampilan Pembesar Foto untuk melihat gambar dari Google Drive.');
           return;
         }
 
@@ -3902,7 +3976,7 @@
           a.href = canvas.toDataURL('image/png');
           a.click();
         } catch (err) {
-          showBanner('info', 'Info Unduh Gambar', 'Gunakan tampilan Detail Dokumentasi untuk menyimpan gambar dari Google Drive.');
+          showBanner('info', 'Info Unduh Gambar', 'Gunakan tampilan Pembesar Foto untuk melihat gambar dari Google Drive.');
         }
       });
     }
@@ -4405,82 +4479,75 @@
           animation: false,
           cutout: '52%',
           plugins: {
-            legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } },
+            legend: { position: 'right', labels: { boxWidth: 12, font: { size: 10.5, weight: 'bold' } } },
             datalabels: {
               color: '#ffffff',
-              font: { size: 10, weight: 'bold' },
-              textAlign: 'center',
+              font: { size: 9.5, weight: 'bold' },
               formatter: (val, ctx) => {
-                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
-                if (total <= 0 || val <= 0) return '';
+                const total = (ctx.dataset.data || []).reduce((a, b) => a + (Number(b) || 0), 0);
+                if (!val || total <= 0) return '';
                 const pct = Math.round((val / total) * 100);
-                return `${val}j\n(${pct}%)`;
+                return pct >= 6 ? `${val}j\n(${pct}%)` : '';
               }
             },
             tooltip: {
               callbacks: {
-                label: (ctx) => {
-                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
-                  const pct = total > 0 ? Math.round((ctx.parsed / total) * 100) : 0;
-                  return `${ctx.label}: ${ctx.parsed} Jam (${pct}%)`;
-                }
+                label: (ctx) => `${ctx.label}: ${ctx.parsed} Jam`
               }
             }
           }
         }
       }));
 
-      const scoreGroups = [
+      const scoreCats = [
         { key: 'MANDATORY', label: 'Mandatory' },
         { key: 'TRAINING', label: 'Other Training' },
         { key: 'ROLEPLAY', label: 'Other Roleplay' }
       ];
-
-      let allPreSum = 0, allPostSum = 0, allScoreCnt = 0;
-      const preAvgs = [];
-      const postAvgs = [];
-
-      scoreGroups.forEach((grp) => {
-        const acc = scoreAcc[grp.key];
-        if (!acc || !acc.cnt) {
-          preAvgs.push(0);
-          postAvgs.push(0);
-        } else {
-          preAvgs.push(Number((acc.preSum / acc.cnt).toFixed(1)));
-          postAvgs.push(Number((acc.postSum / acc.cnt).toFixed(1)));
-          allPreSum += acc.preSum;
-          allPostSum += acc.postSum;
-          allScoreCnt += acc.cnt;
-        }
+      const avgPreArr = scoreCats.map((c) => {
+        const g = scoreAcc[c.key];
+        return g.cnt > 0 ? Number((g.preSum / g.cnt).toFixed(1)) : 0;
+      });
+      const avgPostArr = scoreCats.map((c) => {
+        const g = scoreAcc[c.key];
+        return g.cnt > 0 ? Number((g.postSum / g.cnt).toFixed(1)) : 0;
       });
 
-      const overallGain = allScoreCnt > 0 ? Number(((allPostSum - allPreSum) / allScoreCnt).toFixed(1)) : 0;
+      const totalScoredCount = scoreAcc.MANDATORY.cnt + scoreAcc.TRAINING.cnt + scoreAcc.ROLEPLAY.cnt;
+      const overallPreAvg = totalScoredCount > 0
+        ? (scoreAcc.MANDATORY.preSum + scoreAcc.TRAINING.preSum + scoreAcc.ROLEPLAY.preSum) / totalScoredCount
+        : 0;
+      const overallPostAvg = totalScoredCount > 0
+        ? (scoreAcc.MANDATORY.postSum + scoreAcc.TRAINING.postSum + scoreAcc.ROLEPLAY.postSum) / totalScoredCount
+        : 0;
+      const overallGain = Number((overallPostAvg - overallPreAvg).toFixed(1));
+
       const gainBadge = document.getElementById('chartScoreGainBadge');
       if (gainBadge) {
-        gainBadge.textContent = allScoreCnt > 0
-          ? `${overallGain >= 0 ? '+' + overallGain : overallGain} Avg Gain`
-          : 'Belum ada skor';
+        gainBadge.textContent = totalScoredCount > 0
+          ? `${overallGain >= 0 ? '+' : ''}${overallGain} Avg Gain (${totalScoredCount} sesi)`
+          : 'Belum ada skor kuis';
       }
 
       upsertChartInstance('scoreEffectiveness', 'chartScoreEffectivenessCanvas', () => ({
         type: 'bar',
         plugins: chartPlugins,
         data: {
-          labels: scoreGroups.map((g) => g.label),
+          labels: scoreCats.map((c) => `${c.label} (${scoreAcc[c.key].cnt})`),
           datasets: [
             {
               label: 'Avg Pre-Test',
-              data: preAvgs,
+              data: avgPreArr,
               backgroundColor: 'rgba(148, 163, 184, 0.85)',
-              borderColor: '#475569',
+              borderColor: '#64748b',
               borderWidth: 1.5,
               borderRadius: 6
             },
             {
               label: 'Avg Post-Test',
-              data: postAvgs,
-              backgroundColor: 'rgba(16, 185, 129, 0.88)',
-              borderColor: '#059669',
+              data: avgPostArr,
+              backgroundColor: 'rgba(79, 70, 229, 0.85)',
+              borderColor: '#4338ca',
               borderWidth: 1.5,
               borderRadius: 6
             }
@@ -4498,865 +4565,987 @@
               align: 'end',
               offset: -2,
               color: '#0f172a',
-              font: { size: 10, weight: 'bold' },
-              formatter: (val) => (val > 0 ? `${val}` : '0')
-            },
-            tooltip: {
-              callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y} Poin`
-              }
+              font: { size: 9.5, weight: 'bold' },
+              formatter: (val) => (val > 0 ? `${val}` : '')
             }
           },
           scales: {
             x: { ticks: { font: { size: 10, weight: 'bold' } }, grid: { display: false } },
-            y: { beginAtZero: true, max: 110, ticks: { font: { size: 10 }, stepSize: 20 }, title: { display: true, text: 'Skor (0-100)', font: { size: 10, weight: 'bold' } } }
+            y: { beginAtZero: true, max: 112, ticks: { stepSize: 20, font: { size: 10 } }, title: { display: true, text: 'Skor (0-100)', font: { size: 10, weight: 'bold' } } }
           }
         }
       }));
     }
 
-    function renderSummaryDashboard() {
-      const baseRecords = getScopedSummaryBaseRecords();
-      const records = getFilteredSummaryRecords();
+    let lastZeroActivityWaMessage = '';
+
+    function buildZeroActivityWaMessage() {
+      const monthVal = document.getElementById('summaryFilterMonth')?.value || 'ALL';
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion')?.value || 'ALL';
+      const storeVal = document.getElementById('summaryFilterStore')?.value || 'ALL';
+      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
       const storeDir = buildStoreDirectory();
+      const baseRecords = getScopedSummaryBaseRecords();
+      const activeRecords = statusVal === 'ALL'
+        ? baseRecords
+        : baseRecords.filter((r) => String(r.status || '').trim().toLowerCase() === statusVal.toLowerCase());
+
+      const recordsByBucket = new Map();
+      activeRecords.forEach((rec) => {
+        const bKey = getStoreBucketKeyForRecord(rec);
+        if (!bKey) return;
+        if (!recordsByBucket.has(bKey)) recordsByBucket.set(bKey, []);
+        recordsByBucket.get(bKey).push(rec);
+      });
+
+      const zeroStores = Array.from(storeDir.values())
+        .filter((s) => s.storeTrainers.length > 0)
+        .filter((s) => trRegVal === 'ALL' || s.trainerRegion === trRegVal)
+        .filter((s) => storeVal === 'ALL' || s.store === storeVal)
+        .filter((s) => (recordsByBucket.get(s._bucketKey) || []).length === 0)
+        .sort((a, b) => a.store.localeCompare(b.store));
+
+      if (!zeroStores.length) {
+        return '';
+      }
+
+      const lines = [
+        `*REKAP STORE TANPA AKTIVITAS (${statusVal.toUpperCase()})*`,
+        `Periode: *${monthVal === 'ALL' ? 'Semua Periode' : monthVal}*`,
+        trRegVal !== 'ALL' ? `Trainer Region: *${trRegVal}*` : null,
+        `Total Store: *${zeroStores.length} Store*`,
+        ``
+      ].filter(Boolean);
+
+      zeroStores.forEach((s, idx) => {
+        const trainerText = s.storeTrainers.join(', ');
+        const regText = s.trainerRegion && s.trainerRegion !== 'Unassigned' ? ` [${s.trainerRegion}]` : '';
+        lines.push(`${idx + 1}. ${s.store} — *${trainerText}*${regText}`);
+      });
+
+      return lines.join('\n');
+    }
+
+    function openWaCopyPopupModal(messageText, storeCount) {
+      const modal = document.getElementById('waCopyPopupModal');
+      const titleEl = document.getElementById('waCopyModalTitle');
+      const subtitleEl = document.getElementById('waCopyModalSubtitle');
+      const badgeIcon = document.getElementById('waCopyModalBadgeIcon');
+      const countPill = document.getElementById('waCopyModalCountPill');
+      const previewEl = document.getElementById('waCopyModalPreview');
+      if (!modal || !previewEl) return;
+
+      if (storeCount > 0) {
+        badgeIcon.textContent = '✓';
+        badgeIcon.className = 'w-9 h-9 rounded-2xl bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center shrink-0';
+        titleEl.textContent = 'Tersalin ke Clipboard (Format WA)';
+        subtitleEl.textContent = 'Daftar store tanpa aktivitas siap ditempel (paste) ke grup atau chat WhatsApp.';
+        countPill.textContent = `${storeCount} Store`;
+        countPill.className = 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold';
+        previewEl.textContent = messageText;
+      } else {
+        badgeIcon.textContent = '★';
+        badgeIcon.className = 'w-9 h-9 rounded-2xl bg-sky-600 text-white font-extrabold text-base flex items-center justify-center shrink-0';
+        titleEl.textContent = 'Semua Store Sudah Ada Aktivitas';
+        subtitleEl.textContent = 'Tidak ada store dengan Store Trainer yang berstatus 0 aktivitas pada filter terpilih.';
+        countPill.textContent = '0 Store';
+        countPill.className = 'px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-extrabold';
+        previewEl.textContent = 'Semua store pada cakupan filter ini sudah memiliki aktivitas pelatihan.';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeWaCopyPopupModal() {
+      const modal = document.getElementById('waCopyPopupModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyTextToClipboardFallback(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(() => copyViaExecCommand(text));
+      }
+      return Promise.resolve(copyViaExecCommand(text));
+    }
+
+    function copyViaExecCommand(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function handleCopyZeroActivityWa() {
+      const msg = buildZeroActivityWaMessage();
+      if (!msg) {
+        openWaCopyPopupModal('', 0);
+        return;
+      }
+      lastZeroActivityWaMessage = msg;
+      const storeCount = msg.split('\n').filter((line) => /^\d+\.\s/.test(line.trim())).length;
+      await copyTextToClipboardFallback(msg);
+      openWaCopyPopupModal(msg, storeCount);
+    }
+
+    function renderSummaryDashboard() {
+      const monthVal = document.getElementById('summaryFilterMonth').value;
       const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
       const storeVal = document.getElementById('summaryFilterStore').value;
       const modVal = document.getElementById('summaryFilterModule').value;
       const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
-      const monthVal = document.getElementById('summaryFilterMonth').value;
-      const monthCount = monthVal === 'ALL' ? Math.max(1, new Set(pnrRecords.map(extractMonthLabelFromRecord)).size) : 1;
+      const storeDir = buildStoreDirectory();
 
-      const baseByStoreBucket = new Map();
-      baseRecords.forEach((rec) => {
-        const bKey = getStoreBucketKeyForRecord(rec);
-        if (!baseByStoreBucket.has(bKey)) baseByStoreBucket.set(bKey, []);
-        baseByStoreBucket.get(bKey).push(rec);
-      });
+      const baseRecords = getScopedSummaryBaseRecords();
+      const records = getFilteredSummaryRecords();
 
-      const recordsByStoreBucket = new Map();
-      records.forEach((rec) => {
-        const bKey = getStoreBucketKeyForRecord(rec);
-        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
-        recordsByStoreBucket.get(bKey).push(rec);
-      });
-
-      let deliveredBaseCount = 0;
-      let deliveredBaseHours = 0;
-      let planningBaseCount = 0;
-      let planningBaseHours = 0;
-      let totalBaseHours = 0;
-
+      let deliveredCount = 0, deliveredHours = 0;
+      let planningCount = 0, planningHours = 0;
       baseRecords.forEach((r) => {
-        const st = String(r.status || '').trim().toLowerCase();
+        const stLower = String(r.status || '').trim().toLowerCase();
         const h = Number(r.hours) || 0;
-        totalBaseHours += h;
-        if (st === 'delivered') {
-          deliveredBaseCount += 1;
-          deliveredBaseHours += h;
-        } else if (st === 'planning') {
-          planningBaseCount += 1;
-          planningBaseHours += h;
+        if (stLower === 'planning') {
+          planningCount += 1;
+          planningHours = Number((planningHours + h).toFixed(2));
+        } else {
+          deliveredCount += 1;
+          deliveredHours = Number((deliveredHours + h).toFixed(2));
         }
       });
 
-      deliveredBaseHours = Number(deliveredBaseHours.toFixed(2));
-      planningBaseHours = Number(planningBaseHours.toFixed(2));
-      totalBaseHours = Number(totalBaseHours.toFixed(2));
-
+      const allBaseCount = baseRecords.length;
+      const allBaseHours = Number((deliveredHours + planningHours).toFixed(2));
       const activeBadgeEl = document.getElementById('summaryStatusActiveBadge');
       if (activeBadgeEl) {
         activeBadgeEl.textContent = statusVal === 'ALL'
-          ? 'Filter Aktif: Semua Status'
+          ? 'Filter Aktif: Semua Status (Delivered + Planning)'
           : `Filter Aktif: ${statusVal}`;
-        activeBadgeEl.className = statusVal === 'Planning'
-          ? 'px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-extrabold text-[10px]'
-          : (statusVal === 'ALL'
-            ? 'px-2.5 py-0.5 rounded-full bg-sky-700 text-white font-extrabold text-[10px]'
-            : 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px]');
       }
-
       const breakdownBadgesEl = document.getElementById('summaryStatusBreakdownBadges');
       if (breakdownBadgesEl) {
         breakdownBadgesEl.innerHTML = `
           <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300">
-            ✓ Delivered: ${deliveredBaseCount} Sesi (${deliveredBaseHours} Jam)
+            ✓ Delivered: ${deliveredCount} Sesi (${deliveredHours} Jam)
           </span>
           <span class="px-2.5 py-0.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-300">
-            📅 Planning: ${planningBaseCount} Sesi (${planningBaseHours} Jam)
+            📅 Planning: ${planningCount} Sesi (${planningHours} Jam)
           </span>
           <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-900 border border-sky-300">
-            Total Semua Status: ${baseRecords.length} Sesi (${totalBaseHours} Jam)
+            Total Semua Status: ${allBaseCount} Sesi (${allBaseHours} Jam)
           </span>
         `;
       }
 
-      let mandatoryCount = 0;
-      let otherTrainingCount = 0;
-      let otherRoleplayCount = 0;
+      const recordsByStoreBucket = new Map();
+      records.forEach((rec) => {
+        const bKey = getStoreBucketKeyForRecord(rec);
+        if (!bKey) return;
+        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
+        recordsByStoreBucket.get(bKey).push(rec);
+      });
+
+      let mandCount = 0, otherTrainCount = 0, otherRoleplayCount = 0;
+      let mandHours = 0, otherTrainHours = 0, otherRoleplayHours = 0;
       let totalHours = 0;
 
       records.forEach((r) => {
         const cat = classifyTopicCategory(r);
-        if (cat === 'MANDATORY') mandatoryCount += 1;
-        else if (cat === 'ROLEPLAY') otherRoleplayCount += 1;
-        else otherTrainingCount += 1;
-        totalHours += Number(r.hours) || 0;
+        const h = Number(r.hours) || 0;
+        totalHours += h;
+        if (cat === 'MANDATORY') { mandCount += 1; mandHours += h; }
+        else if (cat === 'ROLEPLAY') { otherRoleplayCount += 1; otherRoleplayHours += h; }
+        else { otherTrainCount += 1; otherTrainHours += h; }
       });
+
       totalHours = Number(totalHours.toFixed(2));
+      mandHours = Number(mandHours.toFixed(2));
+      otherTrainHours = Number(otherTrainHours.toFixed(2));
+      otherRoleplayHours = Number(otherRoleplayHours.toFixed(2));
 
       const allStores = Array.from(storeDir.values());
-      const scopedStores = allStores.filter((s) => {
-        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
-        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
-        return true;
-      });
+      const scopedStores = allStores
+        .filter((s) => s.storeTrainers.length > 0)
+        .filter((s) => trRegVal === 'ALL' || s.trainerRegion === trRegVal)
+        .filter((s) => storeVal === 'ALL' || s.store === storeVal)
+        .sort((a, b) => a.store.localeCompare(b.store));
 
-      const storesWithTrainer = scopedStores.filter((s) => s.storeTrainers.length > 0);
-      const storesWithoutTrainer = scopedStores.filter((s) => s.storeTrainers.length === 0);
+      const noTrainerStores = allStores
+        .filter((s) => s.storeTrainers.length === 0)
+        .filter((s) => trRegVal === 'ALL' || s.trainerRegion === trRegVal)
+        .filter((s) => storeVal === 'ALL' || s.store === storeVal)
+        .sort((a, b) => a.store.localeCompare(b.store));
 
-      let totalTrainingCoreTargetHours = 0;
-      let totalRoleplayCoreTargetHours = 0;
-      let totalMinTargetHours = 0;
-      let totalMaxTargetHours = 0;
-      let totalCoreAchievedHours = 0;
-      const storeRowsData = [];
+      let totalMinTarget = 0;
+      let totalMaxTarget = 0;
+      let totalTrainingTargetSum = 0;
+      let totalRoleplayTargetSum = 0;
+      let totalTrainingHoursCappedSum = 0;
+      let totalRoleplayHoursCappedSum = 0;
 
-      storesWithTrainer.forEach((s) => {
-        const matchedRecs = recordsByStoreBucket.get(s._bucketKey) || [];
-        const baseMatchedRecs = baseByStoreBucket.get(s._bucketKey) || [];
-        const latestRec = baseMatchedRecs.find((r) => Number(r.totalEmployee) > 0);
-        const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
+      const storeRowSummaries = scopedStores.map((s) => {
+        const matched = recordsByStoreBucket.get(s._bucketKey) || [];
+        const latestRecWithEmp = matched.find((r) => Number(r.totalEmployee) > 0);
+        const empCount = s.headcount > 0 ? s.headcount : (latestRecWithEmp ? Number(latestRecWithEmp.totalEmployee) : 0);
 
-        const coreSum = calculateStoreCoreTargetSummary(empCount, matchedRecs);
-        const minTarget = Number((coreSum.combinedCoreTarget * monthCount).toFixed(2));
-        const maxTarget = Number((calculateStoreMaxTargetHours(empCount) * monthCount).toFixed(2));
-        const trainTargetPeriod = Number((coreSum.trainingTarget * monthCount).toFixed(2));
-        const roleTargetPeriod = Number((coreSum.roleplayTarget * monthCount).toFixed(2));
-
-        totalTrainingCoreTargetHours += trainTargetPeriod;
-        totalRoleplayCoreTargetHours += roleTargetPeriod;
-        totalMinTargetHours += minTarget;
-        totalMaxTargetHours += maxTarget;
-
-        let mandS = 0, trainS = 0, roleS = 0, hoursSum = 0;
-        matchedRecs.forEach((r) => {
+        let sMand = 0, sTrain = 0, sRole = 0, sHours = 0;
+        matched.forEach((r) => {
           const cat = classifyTopicCategory(r);
-          if (cat === 'MANDATORY') mandS += 1;
-          else if (cat === 'ROLEPLAY') roleS += 1;
-          else trainS += 1;
-          hoursSum += Number(r.hours) || 0;
+          if (cat === 'MANDATORY') sMand += 1;
+          else if (cat === 'ROLEPLAY') sRole += 1;
+          else sTrain += 1;
+          sHours += Number(r.hours) || 0;
         });
-        hoursSum = Number(hoursSum.toFixed(2));
 
-        const trainAchievedStore = Math.min(coreSum.trainingHours, trainTargetPeriod);
-        const roleAchievedStore = Math.min(coreSum.cappedRoleplayEffectiveHours, roleTargetPeriod);
-        totalCoreAchievedHours += (trainAchievedStore + roleAchievedStore);
+        const minT = calculateStoreMinTargetHours(empCount);
+        const maxT = calculateStoreMaxTargetHours(empCount);
+        const coreInfo = calculateStoreCoreTargetSummary(empCount, matched);
 
-        const achPct = coreSum.coreAchievementPct;
-        storeRowsData.push({
+        totalMinTarget += minT;
+        totalMaxTarget += maxT;
+        totalTrainingTargetSum += coreInfo.trainingTarget;
+        totalRoleplayTargetSum += coreInfo.roleplayTarget;
+        totalTrainingHoursCappedSum += Math.min(coreInfo.trainingHours, coreInfo.trainingTarget);
+        totalRoleplayHoursCappedSum += coreInfo.cappedRoleplayEffectiveHours;
+
+        return {
           ...s,
           empCount,
-          sessions: matchedRecs.length,
-          mandS,
-          trainS,
-          roleS,
-          hoursSum,
-          minTarget,
-          maxTarget,
-          achPct,
-          coreSum
-        });
+          sessionCount: matched.length,
+          mandCount: sMand,
+          trainCount: sTrain,
+          roleCount: sRole,
+          hours: Number(sHours.toFixed(2)),
+          minTarget: minT,
+          maxTarget: maxT,
+          achievementPct: coreInfo.coreAchievementPct,
+          coreInfo
+        };
       });
 
-      totalTrainingCoreTargetHours = Number(totalTrainingCoreTargetHours.toFixed(2));
-      totalRoleplayCoreTargetHours = Number(totalRoleplayCoreTargetHours.toFixed(2));
-      totalMinTargetHours = Number(totalMinTargetHours.toFixed(2));
-      totalMaxTargetHours = Number(totalMaxTargetHours.toFixed(2));
-      totalCoreAchievedHours = Number(totalCoreAchievedHours.toFixed(2));
-      const overallAch = totalMinTargetHours > 0 ? Math.round((totalCoreAchievedHours / totalMinTargetHours) * 100) : 0;
+      const combinedAchievedForScore = totalTrainingHoursCappedSum + totalRoleplayHoursCappedSum;
+      const achPct = totalMinTarget > 0
+        ? Math.round((combinedAchievedForScore / totalMinTarget) * 100)
+        : 0;
+      const statusLabelText = statusVal === 'ALL' ? 'Semua Status' : statusVal;
 
       document.getElementById('kpiTotalSessions').textContent = records.length;
-      document.getElementById('kpiTotalSessionsSub').textContent = statusVal === 'ALL' ? 'Semua status' : `Status: ${statusVal}`;
-      document.getElementById('kpiTopicMandatory').textContent = mandatoryCount;
-      document.getElementById('kpiTopicMandatorySub').textContent = `${mandatoryCount} Sesi Mandatory`;
-      document.getElementById('kpiTopicOtherTraining').textContent = otherTrainingCount;
-      document.getElementById('kpiTopicOtherTrainingSub').textContent = `${otherTrainingCount} Sesi Other Training`;
-      document.getElementById('kpiTopicOtherRoleplay').textContent = otherRoleplayCount;
+      document.getElementById('kpiTotalSessionsSub').textContent = `Status: ${statusLabelText} • ${scopedStores.length} Store Trainer`;
+      document.getElementById('kpiTopicMandatory').textContent = mandHours;
+      document.getElementById('kpiTopicMandatorySub').textContent = `${mandCount} Sesi Mandatory`;
+      document.getElementById('kpiTopicOtherTraining').textContent = otherTrainHours;
+      document.getElementById('kpiTopicOtherTrainingSub').textContent = `${otherTrainCount} Sesi Other Training`;
+      document.getElementById('kpiTopicOtherRoleplay').textContent = otherRoleplayHours;
       document.getElementById('kpiTopicOtherRoleplaySub').textContent = `${otherRoleplayCount} Sesi Roleplay`;
       document.getElementById('kpiTotalHours').textContent = `${totalHours} Jam`;
-      document.getElementById('kpiTotalHoursSub').textContent = `Dari ${records.length} sesi`;
+      document.getElementById('kpiTotalHoursSub').textContent = `${statusLabelText} • Inti: ${Number(combinedAchievedForScore.toFixed(2))}j`;
+      document.getElementById('kpiMinTargetHours').innerHTML =
+        `<span class="whitespace-nowrap">T:${totalTrainingTargetSum}j</span><span class="text-amber-500">•</span><span class="whitespace-nowrap">R:${totalRoleplayTargetSum}j</span>`;
+      document.getElementById('kpiMinTargetHoursSub').innerHTML =
+        `<span class="font-bold text-slate-700 block">Inti ${totalMinTarget}j</span><span class="text-slate-500 block">${scopedStores.length} Store • Other T opsional</span>`;
+      document.getElementById('kpiAchievementPct').textContent = `${achPct}%`;
+      document.getElementById('kpiAchievementSub').textContent = `Inti ${Number(combinedAchievedForScore.toFixed(2))}j / ${totalMinTarget}j (${statusLabelText})`;
+      document.getElementById('kpiTargetRangeSummary').textContent =
+        `Target Inti: T ${totalTrainingTargetSum}j + R ${totalRoleplayTargetSum}j = ${totalMinTarget}j • Max Ideal: ${totalMaxTarget} Jam (${scopedStores.length} Store Trainer)`;
 
-      const minTargetEl = document.getElementById('kpiMinTargetHours');
-      const minTargetSubEl = document.getElementById('kpiMinTargetHoursSub');
-      if (minTargetEl) {
-        minTargetEl.innerHTML = `
-          <span class="whitespace-nowrap">T:${totalTrainingCoreTargetHours}j</span>
-          <span class="text-amber-500">•</span>
-          <span class="whitespace-nowrap">R:${totalRoleplayCoreTargetHours}j</span>
-        `;
-      }
-      if (minTargetSubEl) {
-        minTargetSubEl.innerHTML = `
-          <span class="font-bold text-slate-700 block">Inti ${totalMinTargetHours}j</span>
-          <span class="text-slate-500 block">${storesWithTrainer.length} Store • Other T opsional</span>
-        `;
-      }
+      document.getElementById('summaryStoreTrainerCountBadge').textContent =
+        `${scopedStores.length} Toko dengan Store Trainer`;
 
-      document.getElementById('kpiAchievementPct').textContent = `${overallAch}%`;
-      document.getElementById('kpiAchievementSub').textContent = `${totalCoreAchievedHours}j / ${totalMinTargetHours}j Inti`;
-      document.getElementById('kpiTargetRangeSummary').textContent = `Target Inti: Training ${totalTrainingCoreTargetHours}j + Roleplay ${totalRoleplayCoreTargetHours}j = ${totalMinTargetHours} Jam • Max Ideal: ${totalMaxTargetHours} Jam (Other Training opsional)`;
-      document.getElementById('summaryStoreTrainerCountBadge').textContent = `${storesWithTrainer.length} Toko dengan Store Trainer`;
-
-      storeRowsData.sort((a, b) => b.achPct - a.achPct || b.hoursSum - a.hoursSum);
       const tbody = document.getElementById('summaryStoreRecapBody');
-      if (!storeRowsData.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-5 text-center text-xs text-slate-500 font-semibold">Tidak ada toko dengan Store Trainer pada filter ini.</td></tr>`;
+      if (!storeRowSummaries.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-xs text-slate-500">Tidak ada toko dengan Store Trainer pada filter ini.</td></tr>`;
       } else {
-        tbody.innerHTML = storeRowsData.map((row) => {
-          const cs = row.coreSum;
-          const isComplete = cs && cs.trainingPct >= 100 && cs.roleplayPct >= 100;
-          const badgeCls = isComplete
-            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-            : (row.achPct >= 60 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-pink-100 text-pink-800 border-pink-300');
-          const breakdownMini = cs
-            ? `<div class="text-[9px] font-bold text-slate-600 mt-0.5 whitespace-nowrap">T:${cs.trainingHours}/${cs.trainingTarget}j • R:${cs.cappedRoleplayEffectiveHours}/${cs.roleplayTarget}j (${cs.coveredRoleplayCount}/${row.empCount})</div>`
-            : '';
+        tbody.innerHTML = storeRowSummaries.map((row) => {
+          const badgeCls = row.achievementPct >= 100
+            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+            : (row.achievementPct >= 50
+              ? 'bg-amber-100 text-amber-800 border border-amber-300'
+              : 'bg-pink-100 text-pink-800 border border-pink-300');
+          const ci = row.coreInfo;
+          const rpDetail = `${ci.cappedRoleplayEffectiveHours}/${ci.roleplayTarget}j (${ci.coveredRoleplayCount}/${row.empCount} staf)`;
           return `
-            <tr class="hover:bg-sky-50/60">
+            <tr class="hover:bg-sky-50/50 transition">
               <td class="py-1.5 px-2.5 font-extrabold text-slate-900">
-                ${escapeHtml(row.store)}
-                <span class="block text-[10px] font-semibold text-sky-700">${escapeHtml(row.trainerRegion)}</span>
+                <div>${escapeHtml(row.store)}</div>
+                <div class="text-[10px] font-semibold text-slate-500">
+                  Region: ${escapeHtml(row.trainerRegion)} • T: ${ci.trainingHours}/${ci.trainingTarget}j (${ci.trainingPct}%) • R 1-on-1: ${escapeHtml(rpDetail)}
+                </div>
               </td>
               <td class="py-1.5 px-2.5 font-bold text-emerald-800">${escapeHtml(row.storeTrainers.join(', '))}</td>
-              <td class="py-1.5 px-2 text-center font-bold">${row.empCount}</td>
-              <td class="py-1.5 px-2 text-center font-extrabold text-sky-700">${row.sessions}</td>
-              <td class="py-1.5 px-2 text-center font-semibold text-slate-700 whitespace-nowrap">${row.mandS} / ${row.trainS} / ${row.roleS}</td>
-              <td class="py-1.5 px-2 text-center font-extrabold text-orange-600 whitespace-nowrap">
-                ${row.hoursSum} Jam
-                ${breakdownMini}
-              </td>
-              <td class="py-1.5 px-2 text-center font-bold text-amber-700 whitespace-nowrap">${row.minTarget} Jam</td>
-              <td class="py-1.5 px-2 text-center font-bold text-slate-700 whitespace-nowrap">${row.maxTarget} Jam</td>
-              <td class="py-1.5 px-2 text-center">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeCls}">
-                  ${row.achPct}%
-                </span>
+              <td class="py-1.5 px-2 text-center font-bold text-slate-700">${row.empCount}</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-sky-700">${row.sessionCount}</td>
+              <td class="py-1.5 px-2 text-center font-bold text-slate-700 whitespace-nowrap">${row.mandCount}/${row.trainCount}/${row.roleCount}</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-orange-700 whitespace-nowrap">${row.hours}j</td>
+              <td class="py-1.5 px-2 text-center font-bold text-slate-700 whitespace-nowrap">${row.minTarget}j</td>
+              <td class="py-1.5 px-2 text-center font-bold text-slate-500 whitespace-nowrap">${row.maxTarget}j</td>
+              <td class="py-1.5 px-2 text-center whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${row.achievementPct}%</span>
               </td>
             </tr>
           `;
         }).join('');
       }
 
-      const pendingPlanning = baseRecords.filter((r) => String(r.status || '').trim().toLowerCase() === 'planning');
-      const zeroActivityStores = storeRowsData.filter((s) => s.sessions === 0);
+      const planningRecords = baseRecords.filter((r) => String(r.status || '').trim().toLowerCase() === 'planning');
+      document.getElementById('auditPendingPlanningList').innerHTML = planningRecords.length
+        ? planningRecords.slice(0, 20).map((r) => `
+          <div class="p-2 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900 truncate">${escapeHtml(r.store)} — ${escapeHtml(r.topic)}</span>
+            <span class="font-extrabold text-orange-700 shrink-0">${escapeHtml(String(r.hours))}j</span>
+          </div>
+        `).join('')
+        : `<p class="text-emerald-700 font-bold">✓ Tidak ada sesi Planning tertunda pada cakupan ini.</p>`;
 
-      document.getElementById('auditPendingPlanningList').innerHTML = pendingPlanning.length
-        ? pendingPlanning.slice(0, 12).map((r) => `<div class="p-1.5 rounded-lg bg-orange-50 border border-orange-200"><strong>${escapeHtml(r.store)}</strong> — ${escapeHtml(r.topic)} (${escapeHtml(r.trainerName)})</div>`).join('')
-        : `<p class="text-emerald-700 font-semibold">Semua rencana telah direalisasikan.</p>`;
+      const zeroStores = storeRowSummaries.filter((r) => r.sessionCount === 0);
+      lastZeroActivityWaMessage = buildZeroActivityWaMessage();
+      document.getElementById('auditZeroActivityList').innerHTML = zeroStores.length
+        ? zeroStores.map((r) => `
+          <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900 truncate">${escapeHtml(r.store)}</span>
+            <span class="text-[10px] font-extrabold text-emerald-800 shrink-0">${escapeHtml(r.storeTrainers.join(', '))}</span>
+          </div>
+        `).join('')
+        : `<p class="text-emerald-700 font-bold">✓ Semua store dengan Store Trainer sudah memiliki aktivitas (${statusLabelText}).</p>`;
 
-      document.getElementById('auditZeroActivityList').innerHTML = zeroActivityStores.length
-        ? zeroActivityStores.map((s) => `<div class="p-1.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong>${escapeHtml(s.store)}</strong> — Trainer: ${escapeHtml(s.storeTrainers.join(', '))}</div>`).join('')
-        : `<p class="text-emerald-700 font-semibold">Seluruh toko dengan Store Trainer memiliki aktivitas.</p>`;
-
-      document.getElementById('auditNoTrainerCountBadge').textContent = `${storesWithoutTrainer.length} Toko`;
-      document.getElementById('auditNoTrainerList').innerHTML = storesWithoutTrainer.length
-        ? storesWithoutTrainer.map((s) => `<div class="p-1.5 rounded-lg bg-pink-50 border border-pink-200"><strong>${escapeHtml(s.store)}</strong> <span class="text-pink-700 font-semibold">(${escapeHtml(s.trainerRegion)} • ${s.headcount} Emp)</span></div>`).join('')
-        : `<p class="text-emerald-700 font-semibold">Seluruh toko telah memiliki Store Trainer.</p>`;
+      const noTrainerBadgeEl = document.getElementById('auditNoTrainerCountBadge');
+      if (noTrainerBadgeEl) {
+        noTrainerBadgeEl.textContent = `${noTrainerStores.length} Toko`;
+      }
+      document.getElementById('auditNoTrainerList').innerHTML = noTrainerStores.length
+        ? noTrainerStores.map((s) => `
+          <div class="p-2 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900 truncate">${escapeHtml(s.store)}</span>
+            <span class="text-[10px] font-extrabold text-pink-700 shrink-0">${escapeHtml(s.trainerRegion)}</span>
+          </div>
+        `).join('')
+        : `<p class="text-emerald-700 font-bold">✓ Semua toko sudah memiliki Store Trainer.</p>`;
 
       renderManagementCharts(records, baseRecords, storeDir, trRegVal, storeVal, modVal, statusVal, recordsByStoreBucket);
     }
 
-    function openWaCopyModal(title, subtitle, previewText, storeCount, isError = false) {
-      const modal = document.getElementById('waCopyPopupModal');
-      const iconEl = document.getElementById('waCopyModalBadgeIcon');
-      const titleEl = document.getElementById('waCopyModalTitle');
-      const subEl = document.getElementById('waCopyModalSubtitle');
-      const pillEl = document.getElementById('waCopyModalCountPill');
-      const previewEl = document.getElementById('waCopyModalPreview');
-      if (!modal) return;
+    let lastDisciplineCellMap = new Map();
 
-      iconEl.textContent = isError ? '!' : '✓';
-      iconEl.className = isError
-        ? 'w-9 h-9 rounded-2xl bg-amber-500 text-white font-extrabold text-base flex items-center justify-center shrink-0'
-        : 'w-9 h-9 rounded-2xl bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center shrink-0';
-      titleEl.textContent = title;
-      subEl.textContent = subtitle;
-      pillEl.textContent = `${storeCount} Store`;
-      pillEl.className = isError
-        ? 'px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold'
-        : 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold';
-      previewEl.textContent = previewText;
+    function getDisciplineShortLabel(rec) {
+      const cat = classifyTopicCategory(rec);
+      const tType = String(rec.trainingType || '').toLowerCase();
+      let modeTag = 'In-Store';
+      if (tType.includes('vilt')) modeTag = 'VILT';
+      else if (tType.includes('classroom')) modeTag = 'Class';
+      else if (tType.includes('online')) modeTag = 'Online';
 
-      modal.classList.remove('hidden');
+      if (cat === 'MANDATORY') {
+        const shortTopic = String(rec.topic || '').toLowerCase().includes('iphone') ? 'iPhone' : 'Watch/AirPods';
+        return `M:${shortTopic} (${modeTag})`;
+      }
+      if (cat === 'ROLEPLAY') {
+        const cleaned = String(rec.topic || '').replace(/^selling skill\s*/i, '').replace(/^roleplay\s*/i, '').trim();
+        return `R:${cleaned || 'Roleplay'} (${modeTag})`;
+      }
+      const cleanedTrain = String(rec.topic || '').replace(/\(new staff\)/i, '').trim();
+      return `T:${cleanedTrain || 'Training'} (${modeTag})`;
     }
 
-    function copyZeroActivityStoresForWhatsApp() {
-      const baseRecords = getScopedSummaryBaseRecords();
-      const records = getFilteredSummaryRecords();
-      const storeDir = buildStoreDirectory();
-      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
-      const storeVal = document.getElementById('summaryFilterStore').value;
-      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
-      const monthVal = document.getElementById('summaryFilterMonth').value;
-      const monthCount = monthVal === 'ALL' ? Math.max(1, new Set(pnrRecords.map(extractMonthLabelFromRecord)).size) : 1;
-
-      const recordsByStoreBucket = new Map();
-      records.forEach((rec) => {
-        const bKey = getStoreBucketKeyForRecord(rec);
-        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
-        recordsByStoreBucket.get(bKey).push(rec);
-      });
-
-      const baseByStoreBucket = new Map();
-      baseRecords.forEach((rec) => {
-        const bKey = getStoreBucketKeyForRecord(rec);
-        if (!baseByStoreBucket.has(bKey)) baseByStoreBucket.set(bKey, []);
-        baseByStoreBucket.get(bKey).push(rec);
-      });
-
-      const scopedStores = Array.from(storeDir.values()).filter((s) => {
-        if (s.storeTrainers.length === 0) return false;
-        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
-        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
-        return true;
-      });
-
-      const zeroActivityStores = scopedStores.filter((s) => {
-        const matched = recordsByStoreBucket.get(s._bucketKey) || [];
-        return matched.length === 0;
-      });
-
-      if (!zeroActivityStores.length) {
-        openWaCopyModal(
-          'Semua Store Aktif!',
-          'Tidak ada store dengan Store Trainer tanpa aktivitas pada filter periode ini.',
-          'Seluruh store pada filter periode ini sudah memiliki aktivitas pelatihan.',
-          0,
-          true
-        );
-        return;
+    function getDisciplinePillStyle(rec) {
+      const cat = classifyTopicCategory(rec);
+      if (cat === 'MANDATORY') {
+        return {
+          bg: '#86efac',
+          border: '#16a34a',
+          color: '#052e16',
+          excelBg: '#bbf7d0'
+        };
       }
-
-      const periodLabel = monthVal === 'ALL' ? 'Semua Periode' : monthVal;
-      const regionLabel = trRegVal === 'ALL' ? 'Semua Trainer Region' : trRegVal;
-      const statusLabel = statusVal === 'ALL' ? 'Semua Status' : statusVal;
-
-      const lines = [
-        `*REMINDER STORE TANPA AKTIVITAS PELATIHAN*`,
-        `Periode: *${periodLabel}*`,
-        `Trainer Region: *${regionLabel}*`,
-        `Filter Status: *${statusLabel}*`,
-        `Total Store Belum Ada Aktivitas: *${zeroActivityStores.length} Store*`,
-        ``,
-        ...zeroActivityStores.map((s, idx) => {
-          const baseMatched = baseByStoreBucket.get(s._bucketKey) || [];
-          const latestRec = baseMatched.find((r) => Number(r.totalEmployee) > 0);
-          const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
-          const minTarget = Number((calculateStoreMinTargetHours(empCount) * monthCount).toFixed(2));
-          return `${idx + 1}. *${s.store}*\n   • Store Trainer: ${s.storeTrainers.join(', ')}\n   • Trainer Region: ${s.trainerRegion}\n   • Emp: ${empCount} | Min Target: ${minTarget} Jam`;
-        }),
-        ``,
-        `Mohon segera melakukan input *Plan And Result* sesuai jadwal pelatihan bulan berjalan. Terima kasih.`
-      ];
-
-      const waText = lines.join('\n');
-
-      const copyWithTextareaFallback = (text) => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-        } catch (err) {}
-        document.body.removeChild(ta);
+      if (cat === 'ROLEPLAY') {
+        return {
+          bg: '#c4b5fd',
+          border: '#7c3aed',
+          color: '#2e1065',
+          excelBg: '#ddd6fe'
+        };
+      }
+      return {
+        bg: '#7dd3fc',
+        border: '#0284c7',
+        color: '#082f49',
+        excelBg: '#bae6fd'
       };
+    }
 
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(waText)
-          .then(() => {
-            openWaCopyModal(
-              'Berhasil Disalin ke Clipboard!',
-              `${zeroActivityStores.length} store tanpa aktivitas siap ditempel (paste) ke WhatsApp.`,
-              waText,
-              zeroActivityStores.length,
-              false
-            );
-          })
-          .catch(() => {
-            copyWithTextareaFallback(waText);
-            openWaCopyModal(
-              'Berhasil Disalin ke Clipboard!',
-              `${zeroActivityStores.length} store tanpa aktivitas siap ditempel (paste) ke WhatsApp.`,
-              waText,
-              zeroActivityStores.length,
-              false
-            );
-          });
-      } else {
-        copyWithTextareaFallback(waText);
-        openWaCopyModal(
-          'Berhasil Disalin ke Clipboard!',
-          `${zeroActivityStores.length} store tanpa aktivitas siap ditempel (paste) ke WhatsApp.`,
-          waText,
-          zeroActivityStores.length,
-          false
-        );
+    function populateDisciplineTopicOptions() {
+      const activitySel = document.getElementById('disciplineFilterActivityType');
+      if (!activitySel) return;
+      const prevVal = activitySel.value || 'ALL';
+      const options = [
+        { value: 'ALL', label: 'Semua Kegiatan (M, T & R)' },
+        { value: 'MANDATORY', label: 'Mandatory Saja (M)' },
+        { value: 'TRAINING', label: 'Other Training Saja (T)' },
+        { value: 'ROLEPLAY', label: 'Other Roleplay Saja (R)' }
+      ];
+      MATRIX_MANDATORY_TOPICS.forEach((item) => {
+        options.push({
+          value: `TOPIC:${item.topic}`,
+          label: `M: ${item.topic} (${item.defaultType})`
+        });
+      });
+      MATRIX_OTHER_TOPICS.forEach((item) => {
+        options.push({
+          value: `TOPIC:${item.topic}`,
+          label: `O: ${item.topic} (${item.defaultType})`
+        });
+      });
+      activitySel.innerHTML = options
+        .map((opt) => `<option value="${escapeHtml(opt.value)}">${escapeHtml(opt.label)}</option>`)
+        .join('');
+      if (Array.from(activitySel.options).some((o) => o.value === prevVal)) {
+        activitySel.value = prevVal;
       }
     }
 
-    let currentDisciplineCellsMap = new Map();
-
-    function getDaysInIndonesianMonth(monthLabel) {
-      const { monthIdx, year } = parseMonthYearFromLabel(monthLabel);
-      return new Date(year, monthIdx + 1, 0).getDate();
-    }
-
-    function renderDisciplineMatrix() {
+    function computeDisciplineMatrixData() {
       const monthLabel = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
-      const trRegFilter = document.getElementById('disciplineFilterTrainerRegion').value;
-      const trStatusFilter = document.getElementById('disciplineFilterTrainerStatus').value;
-      const actTypeFilter = document.getElementById('disciplineFilterActivityType').value;
+      const trRegFilter = document.getElementById('disciplineFilterTrainerRegion').value || 'ALL';
+      const trainerStatusFilter = document.getElementById('disciplineFilterTrainerStatus').value || 'ALL';
+      const activityFilter = document.getElementById('disciplineFilterActivityType').value || 'ALL';
       const statusFilter = document.getElementById('disciplineFilterStatus')?.value || 'Delivered';
       const searchQ = (document.getElementById('disciplineSearchStore').value || '').trim().toLowerCase();
 
       const { monthIdx, year } = parseMonthYearFromLabel(monthLabel);
-      const daysInMonth = getDaysInIndonesianMonth(monthLabel);
-      document.getElementById('disciplineActivePeriodTitle').textContent = `${monthLabel} (01 - ${String(daysInMonth).padStart(2, '0')})`;
-
+      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
       const storeDir = buildStoreDirectory();
-      let storesList = Array.from(storeDir.values()).sort((a, b) => a.store.localeCompare(b.store));
+
+      let stores = Array.from(storeDir.values()).sort((a, b) => a.store.localeCompare(b.store));
 
       if (trRegFilter !== 'ALL') {
-        storesList = storesList.filter((s) => s.trainerRegion === trRegFilter);
+        stores = stores.filter((s) => (s.trainerRegion || 'Unassigned') === trRegFilter);
       }
-      if (trStatusFilter === 'NO_TRAINER') {
-        storesList = storesList.filter((s) => s.storeTrainers.length === 0);
-      } else if (trStatusFilter === 'HAS_TRAINER') {
-        storesList = storesList.filter((s) => s.storeTrainers.length > 0);
-      }
-      if (searchQ) {
-        storesList = storesList.filter((s) =>
-          s.store.toLowerCase().includes(searchQ) ||
-          (s.storeCode && s.storeCode.toLowerCase().includes(searchQ)) ||
-          s.storeTrainers.join(' ').toLowerCase().includes(searchQ) ||
-          s.trainerRegion.toLowerCase().includes(searchQ)
-        );
+
+      if (trainerStatusFilter === 'NO_TRAINER') {
+        stores = stores.filter((s) => s.storeTrainers.length === 0);
+      } else if (trainerStatusFilter === 'HAS_TRAINER') {
+        stores = stores.filter((s) => s.storeTrainers.length > 0);
       }
 
       const monthRecords = pnrRecords.filter((rec) => {
+        if (statusFilter !== 'ALL' && String(rec.status || '').trim().toLowerCase() !== statusFilter.toLowerCase()) {
+          return false;
+        }
         const parts = extractDatePartsFromRecord(rec);
         if (parts.monthIdx !== monthIdx || parts.year !== year) return false;
-        if (statusFilter !== 'ALL' && String(rec.status || '').trim().toLowerCase() !== statusFilter.toLowerCase()) return false;
-        if (actTypeFilter !== 'ALL' && classifyTopicCategory(rec) !== actTypeFilter) return false;
+        const cat = classifyTopicCategory(rec);
+        if (activityFilter === 'MANDATORY' && cat !== 'MANDATORY') return false;
+        if (activityFilter === 'TRAINING' && cat !== 'TRAINING') return false;
+        if (activityFilter === 'ROLEPLAY' && cat !== 'ROLEPLAY') return false;
+        if (activityFilter.startsWith('TOPIC:')) {
+          const targetTopic = normalizeKeyText(activityFilter.slice(6));
+          if (normalizeKeyText(rec.topic) !== targetTopic) return false;
+        }
         return true;
       });
 
-      const recordsByStoreBucket = new Map();
-      monthRecords.forEach((rec) => {
-        const bKey = getStoreBucketKeyForRecord(rec);
-        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
-        recordsByStoreBucket.get(bKey).push(rec);
+      const storeRows = stores.map((st, idx) => {
+        const matchedRecs = monthRecords.filter((rec) => doesRecordMatchStoreEntry(rec, st));
+        const dayMap = new Map();
+        let totalHours = 0;
+
+        matchedRecs.forEach((rec) => {
+          const d = extractDatePartsFromRecord(rec).day;
+          if (!dayMap.has(d)) dayMap.set(d, []);
+          dayMap.get(d).push(rec);
+          totalHours += Number(rec.hours) || 0;
+        });
+
+        const latestRecWithEmp = matchedRecs.find((r) => Number(r.totalEmployee) > 0);
+        const empCount = st.headcount > 0 ? st.headcount : (latestRecWithEmp ? Number(latestRecWithEmp.totalEmployee) : 0);
+        const coreSummary = calculateStoreCoreTargetSummary(empCount, matchedRecs);
+
+        return {
+          no: idx + 1,
+          store: st.store,
+          storeCode: st.storeCode || extractStoreCode(st.store),
+          storeTrainers: st.storeTrainers,
+          trainerRegion: st.trainerRegion || 'Unassigned',
+          empCount,
+          coreSummary,
+          dayMap,
+          totalSessions: matchedRecs.length,
+          totalHours: Number(totalHours.toFixed(2)),
+          matchedRecs
+        };
       });
 
+      const filteredRows = storeRows.filter((row) => {
+        if (!searchQ) return true;
+        const hay = [
+          row.store,
+          row.storeCode,
+          row.trainerRegion,
+          ...(row.storeTrainers || []),
+          ...(row.matchedRecs || []).map((r) => r.trainerName || '')
+        ].join(' ').toLowerCase();
+        return hay.includes(searchQ);
+      });
+
+      return { monthLabel, monthIdx, year, daysInMonth, filteredRows };
+    }
+
+    function openDisciplinePopupForCell(cellKey) {
+      const info = lastDisciplineCellMap.get(cellKey);
+      const modal = document.getElementById('disciplinePopupModal');
+      if (!info || !modal) return;
+
+      const { row, day, recs, monthLabel } = info;
+      document.getElementById('disciplinePopupTitle').textContent =
+        `${row.store} • Tanggal ${String(day).padStart(2, '0')} ${monthLabel}`;
+      document.getElementById('disciplinePopupSubtitle').textContent =
+        `Store Trainer: ${row.storeTrainers.length ? row.storeTrainers.join(', ') : 'Belum Ada'} • Region: ${row.trainerRegion} • ${recs.length} Sesi Tercatat`;
+
+      document.getElementById('disciplinePopupList').innerHTML = recs.map((r, i) => `
+        <div class="rounded-2xl bg-orange-50/70 border-2 border-orange-300 p-3.5 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-900">#${i + 1} • ${escapeHtml(r.topic)}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500 text-white font-extrabold">${escapeHtml(String(r.hours))} Jam</span>
+          </div>
+          <p class="text-slate-700"><span class="font-bold">Kategori &amp; Metode:</span> ${escapeHtml(r.modules)} • ${escapeHtml(r.trainingType)} • Status: <strong>${escapeHtml(r.status)}</strong></p>
+          <p class="text-slate-700"><span class="font-bold">Trainer:</span> ${escapeHtml(r.trainerName)} • <span class="font-bold">Skor:</span> ${escapeHtml(formatScoreSummary(r.preScore, r.postScore))}</p>
+          <p class="text-slate-700"><span class="font-bold">Peserta (${r.totalStaffTrained}/${r.totalEmployee}):</span> ${escapeHtml((r.participants || []).join(', ') || '-')}</p>
+          ${r.comment ? `<p class="text-slate-600 italic">“${escapeHtml(r.comment)}”</p>` : ''}
+        </div>
+      `).join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeDisciplinePopupModal() {
+      document.getElementById('disciplinePopupModal')?.classList.add('hidden');
+    }
+
+    function renderDisciplineMatrix() {
+      const { monthLabel, monthIdx, year, daysInMonth, filteredRows } = computeDisciplineMatrixData();
+      document.getElementById('disciplineActivePeriodTitle').textContent = monthLabel;
+      lastDisciplineCellMap.clear();
+
       const thead = document.getElementById('disciplineMatrixHead');
-      let headHtml = `
-        <tr class="bg-sky-900 text-white">
-          <th class="sticky-corner-no bg-sky-900 py-1.5 px-1.5 text-center font-extrabold border-r border-sky-700 w-[34px] min-w-[34px]">No</th>
-          <th class="sticky-corner-store bg-sky-900 py-1.5 px-2 text-left font-extrabold border-r border-sky-700 min-w-[205px]">Store &amp; Store Trainer</th>
-      `;
+      const tbody = document.getElementById('disciplineMatrixBody');
+
+      let dayHeadersHtml = '';
       for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, monthIdx, d);
+        const isSunday = dt.getDay() === 0;
         const dd = String(d).padStart(2, '0');
-        const dateObj = new Date(year, monthIdx, d);
-        const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
-        headHtml += `<th class="sticky-top-header py-1 px-0.5 text-center font-extrabold border-r border-sky-700 min-w-[32px] ${isWeekend ? 'bg-sky-800 text-amber-200' : 'bg-sky-900 text-white'}">${dd}</th>`;
+        dayHeadersHtml += `
+          <th class="sticky-top-header min-w-[116px] w-[116px] px-1.5 py-1.5 text-center font-extrabold border-r border-b border-sky-200 ${isSunday ? 'bg-pink-100 text-pink-900' : 'bg-sky-100 text-sky-950'}">
+            ${dd}
+          </th>
+        `;
       }
-      headHtml += `
-          <th class="sticky-top-header bg-emerald-800 py-1.5 px-1.5 text-center font-extrabold border-l border-sky-700 min-w-[44px]">Hari</th>
-          <th class="sticky-top-header bg-orange-700 py-1.5 px-1.5 text-center font-extrabold border-l border-sky-700 min-w-[44px]">Sesi</th>
-          <th class="sticky-top-header bg-amber-700 py-1.5 px-1.5 text-center font-extrabold border-l border-sky-700 min-w-[54px]">Hours</th>
+
+      thead.innerHTML = `
+        <tr class="text-[11px]">
+          <th class="sticky-corner-no w-[34px] min-w-[34px] px-1 py-1.5 text-center font-extrabold bg-sky-200 text-sky-950 border-r border-b border-sky-300">No</th>
+          <th class="sticky-corner-store min-w-[190px] w-[190px] px-2.5 py-1.5 text-left font-extrabold bg-sky-200 text-sky-950 border-r border-b border-sky-300">Store &amp; Trainer</th>
+          ${dayHeadersHtml}
+          <th class="sticky-top-header min-w-[82px] px-2 py-1.5 text-center font-extrabold bg-emerald-100 text-emerald-950 border-b border-sky-200">Total</th>
         </tr>
       `;
-      thead.innerHTML = headHtml;
 
-      currentDisciplineCellsMap = new Map();
-      const tbody = document.getElementById('disciplineMatrixBody');
-      if (!storesList.length) {
-        tbody.innerHTML = `<tr><td colspan="${daysInMonth + 5}" class="py-8 text-center text-xs font-bold text-slate-500">Tidak ada toko yang sesuai dengan filter kedisiplinan.</td></tr>`;
+      if (!filteredRows.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${daysInMonth + 3}" class="py-10 text-center text-xs sm:text-sm font-bold text-slate-500">
+              Tidak ada toko yang sesuai dengan filter Kedisiplinan Pelatihan.
+            </td>
+          </tr>
+        `;
         return;
       }
 
-      tbody.innerHTML = storesList.map((s, idx) => {
-        const hasTrainer = s.storeTrainers.length > 0;
-        const rowBg = hasTrainer ? 'bg-white' : 'bg-pink-50/40';
-        const storeRecs = recordsByStoreBucket.get(s._bucketKey) || [];
+      tbody.innerHTML = filteredRows.map((row, rIdx) => {
+        const rowBg = rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+        const hasTrainer = row.storeTrainers.length > 0;
+        const trainerBadge = hasTrainer
+          ? `<span class="text-[10px] font-bold text-emerald-800 block truncate">${escapeHtml(row.storeTrainers.join(', '))}</span>`
+          : `<span class="text-[10px] font-extrabold text-pink-700 block truncate">Belum Ada Store Trainer</span>`;
+        const ci = row.coreSummary;
+        const coreMetaBadge = `<span class="text-[9.5px] font-bold text-slate-500 block truncate">T ${ci.trainingHours}/${ci.trainingTarget}j (${ci.trainingPct}%) • R ${ci.cappedRoleplayEffectiveHours}/${ci.roleplayTarget}j (${ci.coveredRoleplayCount}/${row.empCount})</span>`;
 
-        const dayMap = new Map();
-        storeRecs.forEach((rec) => {
-          const { day } = extractDatePartsFromRecord(rec);
-          if (!dayMap.has(day)) dayMap.set(day, []);
-          dayMap.get(day).push(rec);
-        });
-
-        let totalActiveDays = 0;
-        let totalSessions = 0;
-        let totalHours = 0;
         let cellsHtml = '';
-
         for (let d = 1; d <= daysInMonth; d++) {
-          const dayRecs = dayMap.get(d) || [];
-          const dateObj = new Date(year, monthIdx, d);
-          const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+          const recs = row.dayMap.get(d) || [];
+          const dt = new Date(year, monthIdx, d);
+          const isSunday = dt.getDay() === 0;
 
-          if (!dayRecs.length) {
-            cellsHtml += `<td class="py-1 px-0.5 text-center border-r border-slate-100 ${isWeekend ? 'bg-slate-50/80' : ''}"></td>`;
+          if (!recs.length) {
+            cellsHtml += `
+              <td class="px-1 py-1 text-center border-r border-slate-200 align-middle ${isSunday ? 'bg-pink-50/40' : ''}">
+                <span class="text-slate-300 font-bold">·</span>
+              </td>
+            `;
           } else {
-            totalActiveDays += 1;
-            totalSessions += dayRecs.length;
-            dayRecs.forEach((r) => { totalHours += Number(r.hours) || 0; });
+            const cellKey = `cell_${row.no}_${d}`;
+            lastDisciplineCellMap.set(cellKey, { row, day: d, recs, monthLabel });
 
-            const cellKey = `${idx}_${d}`;
-            currentDisciplineCellsMap.set(cellKey, {
-              store: s.store,
-              trainers: hasTrainer ? s.storeTrainers.join(', ') : 'Belum Ada Store Trainer',
-              dateLabel: `${String(d).padStart(2, '0')} ${monthLabel}`,
-              records: dayRecs
-            });
-
-            const cats = new Set(dayRecs.map(classifyTopicCategory));
-            const letters = [];
-            if (cats.has('MANDATORY')) letters.push('M');
-            if (cats.has('TRAINING')) letters.push('T');
-            if (cats.has('ROLEPLAY')) letters.push('R');
-            const labelCode = letters.join('+');
-
-            const isAllDelivered = dayRecs.every((r) => r.status === 'Delivered');
-            let badgeColor = isAllDelivered
-              ? 'bg-emerald-500 text-white border-emerald-600'
-              : 'bg-orange-400 text-white border-orange-500';
-            if (isAllDelivered && cats.size === 1) {
-              if (cats.has('MANDATORY')) badgeColor = 'bg-emerald-600 text-white border-emerald-700';
-              else if (cats.has('TRAINING')) badgeColor = 'bg-sky-600 text-white border-sky-700';
-              else if (cats.has('ROLEPLAY')) badgeColor = 'bg-indigo-600 text-white border-indigo-700';
-            }
+            const itemsHtml = recs.map((r) => {
+              const stStyle = getDisciplinePillStyle(r);
+              const shortText = getDisciplineShortLabel(r);
+              return `
+                <div
+                  style="background-color:${stStyle.bg};border-color:${stStyle.border};color:${stStyle.color};"
+                  class="px-1.5 py-0.5 rounded border text-[9.5px] font-extrabold leading-tight truncate text-left">
+                  ${escapeHtml(shortText)}
+                </div>
+              `;
+            }).join('');
 
             cellsHtml += `
-              <td class="py-0.5 px-0.5 text-center border-r border-slate-100 ${isWeekend ? 'bg-slate-50/80' : ''}">
+              <td class="p-1 border-r border-slate-200 align-top ${isSunday ? 'bg-pink-50/40' : ''}">
                 <button
                   type="button"
                   data-cell-key="${cellKey}"
-                  title="Klik untuk melihat detail kegiatan (${dayRecs.length} sesi)"
-                  class="discipline-day-btn w-full min-w-[24px] py-0.5 px-0.5 rounded border text-[9px] font-extrabold leading-tight shadow-2xs hover:scale-105 transition cursor-pointer ${badgeColor}">
-                  ${escapeHtml(labelCode)}${dayRecs.length > 1 ? `<span class="block text-[8px] opacity-90">${dayRecs.length}x</span>` : ''}
+                  class="js-discipline-cell-btn w-full h-full flex flex-col gap-0.5 rounded-lg p-0.5 hover:ring-2 hover:ring-orange-400 transition cursor-pointer">
+                  ${itemsHtml}
                 </button>
               </td>
             `;
           }
         }
 
-        totalHours = Number(totalHours.toFixed(2));
-        const trainerBadge = hasTrainer
-          ? `<span class="text-[10px] font-bold text-emerald-700 truncate block">${escapeHtml(s.storeTrainers.join(', '))}</span>`
-          : `<span class="inline-block px-1.5 py-0.2 rounded bg-pink-100 text-pink-800 border border-pink-300 text-[9px] font-extrabold">Belum Ada Store Trainer</span>`;
-
         return `
-          <tr class="${rowBg} hover:bg-sky-50/70 transition">
-            <td class="sticky-col-no ${hasTrainer ? 'bg-white' : 'bg-pink-50'} py-1 px-1 text-center font-bold text-slate-600 border-r border-slate-200">${idx + 1}</td>
-            <td class="sticky-col-store ${hasTrainer ? 'bg-white' : 'bg-pink-50'} py-1 px-2 border-r border-slate-200 max-w-[215px]">
-              <div class="font-extrabold text-slate-900 text-[11px] truncate" title="${escapeHtml(s.store)}">${escapeHtml(s.store)}</div>
-              <div class="flex items-center justify-between gap-1 mt-0.5">
-                <div class="min-w-0 flex-1">${trainerBadge}</div>
-                <span class="text-[9px] font-bold text-slate-500 shrink-0">${escapeHtml(s.trainerRegion)}</span>
-              </div>
+          <tr class="${rowBg} hover:bg-sky-50/60 transition">
+            <td class="sticky-col-no ${rowBg} px-1 py-1.5 text-center font-extrabold text-slate-700 border-r border-slate-200">${row.no}</td>
+            <td class="sticky-col-store ${rowBg} px-2.5 py-1.5 border-r border-slate-200">
+              <div class="font-extrabold text-slate-900 text-[11px] truncate">${escapeHtml(row.store)}</div>
+              ${trainerBadge}
+              ${coreMetaBadge}
             </td>
             ${cellsHtml}
-            <td class="py-1 px-1.5 text-center font-extrabold text-emerald-700 bg-emerald-50/50 border-l border-slate-200">${totalActiveDays}</td>
-            <td class="py-1 px-1.5 text-center font-extrabold text-sky-700 bg-sky-50/50 border-l border-slate-200">${totalSessions}</td>
-            <td class="py-1 px-1.5 text-center font-extrabold text-orange-700 bg-orange-50/50 border-l border-slate-200 whitespace-nowrap">${totalHours}j</td>
+            <td class="px-2 py-1.5 text-center font-extrabold whitespace-nowrap border-l border-slate-200 ${row.totalSessions > 0 ? 'text-emerald-800 bg-emerald-50/70' : 'text-pink-700 bg-pink-50/50'}">
+              ${row.totalSessions}s • ${row.totalHours}j
+            </td>
           </tr>
         `;
       }).join('');
     }
 
-    function openDisciplineCellDetail(cellKey) {
-      const info = currentDisciplineCellsMap.get(cellKey);
-      if (!info) return;
-      document.getElementById('disciplinePopupTitle').textContent = `${info.store} — ${info.dateLabel}`;
-      document.getElementById('disciplinePopupSubtitle').textContent = `Store Trainer: ${info.trainers} • ${info.records.length} Sesi Pelatihan`;
+    /**
+     * Ekspor rekap kuartalan matriks sebagai file Excel (.xls) menggunakan data yang terfilter saat ini.
+     */
+    function exportSummaryExcelMatrix() {
+      const quarterKey = document.getElementById('summaryQuarterSelect')?.value || 'Q4';
+      const monthFilterVal = document.getElementById('summaryFilterMonth')?.value || 'ALL';
+      const trRegFilterVal = document.getElementById('summaryFilterTrainerRegion')?.value || 'ALL';
+      const storeFilterVal = document.getElementById('summaryFilterStore')?.value || 'ALL';
+      const statusFilterVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
+      const qMonths = QUARTER_MONTH_MAP[quarterKey] || QUARTER_MONTH_MAP.Q4;
 
-      document.getElementById('disciplinePopupList').innerHTML = info.records.map((r) => {
-        const cat = classifyTopicCategory(r);
-        const catBadge = cat === 'MANDATORY'
-          ? 'bg-emerald-600 text-white'
-          : (cat === 'ROLEPLAY' ? 'bg-indigo-600 text-white' : 'bg-sky-600 text-white');
-        const hasPhoto = recordHasAnyRealPhoto(r);
-        return `
-          <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/40 p-3.5 text-xs space-y-1.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${catBadge}">${cat}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.status === 'Delivered' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-orange-100 text-orange-800 border border-orange-300'}">${escapeHtml(r.status)}</span>
-              </div>
-              <span class="font-extrabold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-lg">${r.session} Sesi (${r.hours} Jam)</span>
-            </div>
-            <p class="font-extrabold text-slate-900 text-sm">${escapeHtml(r.topic)}</p>
-            <p class="text-slate-700"><strong>Trainer Pengisi:</strong> ${escapeHtml(r.trainerName)} • <strong>Metode:</strong> ${escapeHtml(r.trainingType)}</p>
-            <p class="text-slate-700"><strong>Waktu Input:</strong> ${escapeHtml(r.timestamp)}</p>
-            <p class="text-slate-700"><strong>Peserta (${r.totalStaffTrained}/${r.totalEmployee}):</strong> ${escapeHtml((r.participants || []).join(', ') || '-')}</p>
-            <p class="text-slate-700"><strong>Evaluasi Skor:</strong> Pre ${escapeHtml(String(r.preScore))} → Post ${escapeHtml(String(r.postScore))}</p>
-            ${r.comment ? `<p class="text-slate-600 bg-white border border-orange-200 rounded-xl px-2.5 py-1.5 italic">“${escapeHtml(r.comment)}”</p>` : ''}
-            ${hasPhoto ? `
-              <div class="pt-1">
-                <button type="button" data-open-lightbox-from-popup="${escapeHtml(r.id)}" class="btn-popup-open-photo px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-[11px] font-extrabold shadow-xs cursor-pointer">
-                  🖼 Lihat Foto Dokumentasi
-                </button>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
+      const storeDir = buildStoreDirectory();
+      const allStores = Array.from(storeDir.values())
+        .filter((s) => s.storeTrainers.length > 0)
+        .filter((s) => trRegFilterVal === 'ALL' || s.trainerRegion === trRegFilterVal)
+        .filter((s) => storeFilterVal === 'ALL' || s.store === storeFilterVal)
+        .sort((a, b) => a.store.localeCompare(b.store));
 
-      document.getElementById('disciplinePopupModal').classList.remove('hidden');
-    }
+      const filteredQuarterRecords = pnrRecords.filter((rec) => {
+        if (statusFilterVal !== 'ALL' && String(rec.status || '').trim().toLowerCase() !== statusFilterVal.toLowerCase()) {
+          return false;
+        }
+        const parts = extractDatePartsFromRecord(rec);
+        if (!qMonths.includes(parts.monthIdx)) return false;
+        if (monthFilterVal !== 'ALL' && extractMonthLabelFromRecord(rec) !== monthFilterVal) return false;
+        return true;
+      });
 
-    function exportExcelMatrixQuarter() {
-      const quarterKey = document.getElementById('summaryQuarterSelect')?.value || getCurrentQuarterKey();
-      const monthIndices = QUARTER_MONTH_MAP[quarterKey] || [9, 10, 11];
-      const records = getFilteredSummaryRecords();
-      const targetYear = records.length ? extractDatePartsFromRecord(records[0]).year : new Date().getFullYear();
+      const allTopics = [
+        ...MATRIX_MANDATORY_TOPICS.map((t) => ({ ...t, group: 'Mandatory' })),
+        ...MATRIX_OTHER_TOPICS.map((t) => ({ ...t, group: 'Other' }))
+      ];
 
-      const buildMatrixRowCells = (topicName, defaultType, isMandatory) => {
-        const matched = records.filter((r) => {
-          const catMatch = isMandatory ? r.modules === 'Mandatory' : r.modules !== 'Mandatory';
-          return catMatch && normalizeKeyText(r.topic) === normalizeKeyText(topicName);
-        });
-
-        const distinctTypes = Array.from(new Set(matched.map((r) => r.trainingType).filter(Boolean)));
-        const typeDisplay = distinctTypes.length ? distinctTypes.join(', ') : defaultType;
-
-        let quarterSessions = 0;
-        let quarterHours = 0;
-        const monthColsHtml = monthIndices.map((mIdx) => {
-          const mRecs = matched.filter((r) => extractMonthIndexFromRecord(r) === mIdx);
-          const sCount = mRecs.length;
-          const hSum = Number(mRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
-          quarterSessions += sCount;
-          quarterHours = Number((quarterHours + hSum).toFixed(2));
-          return `
-            <td style="text-align:center;">${sCount > 0 ? sCount : ''}</td>
-            <td style="text-align:center;">${hSum > 0 ? hSum : ''}</td>
-          `;
-        }).join('');
-
-        return `
-          <tr>
-            <td>${escapeHtml(topicName)}</td>
-            <td style="text-align:center;">${escapeHtml(typeDisplay)}</td>
-            ${monthColsHtml}
-            <td style="text-align:center;font-weight:bold;background:#f8fafc;">${quarterSessions > 0 ? quarterSessions : ''}</td>
-            <td style="text-align:center;font-weight:bold;background:#f8fafc;">${quarterHours > 0 ? quarterHours : ''}</td>
-          </tr>
-        `;
-      };
-
-      const monthHeadersTop = monthIndices.map((mIdx) => `<th colspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">${ENGLISH_MONTHS[mIdx]}</th>`).join('');
-      const monthHeadersSub = monthIndices.map(() => `<th style="background:#000000;color:#ffffff;font-weight:bold;">Session</th><th style="background:#000000;color:#ffffff;font-weight:bold;">Hours</th>`).join('');
-
-      const mandatoryRowsHtml = MATRIX_MANDATORY_TOPICS.map((item) => buildMatrixRowCells(item.topic, item.defaultType, true)).join('');
-      const otherRowsHtml = MATRIX_OTHER_TOPICS.map((item) => buildMatrixRowCells(item.topic, item.defaultType, false)).join('');
-
-      const htmlDoc = `
+      let html = `
         <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
         <head><meta charset="UTF-8" /></head>
         <body>
-          <table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt;">
-            <tr>
-              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;min-width:260px;">Mandatory</th>
-              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;min-width:110px;">Type</th>
-              ${monthHeadersTop}
-              <th colspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Total ${quarterKey}</th>
-            </tr>
-            <tr>
-              ${monthHeadersSub}
-              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Session</th>
-              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Hours</th>
-            </tr>
-            ${mandatoryRowsHtml}
-            <tr>
-              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Other</th>
-              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Type</th>
-              ${monthHeadersTop}
-              <th colspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Total ${quarterKey}</th>
-            </tr>
-            <tr>
-              ${monthHeadersSub}
-              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Session</th>
-              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Hours</th>
-            </tr>
-            ${otherRowsHtml}
-          </table>
-        </body>
-        </html>
+          <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;font-family:Inter,Arial,sans-serif;font-size:11px;">
+            <thead>
+              <tr>
+                <th colspan="6" style="background:#0f172a;color:#ffffff;font-size:14px;text-align:left;">
+                  Plan And Result — Rekap Matriks Kuartal ${escapeHtml(quarterKey)} (Status: ${escapeHtml(statusFilterVal)})
+                </th>
+              </tr>
+              <tr style="background:#e0f2fe;font-weight:bold;">
+                <th rowspan="2">No</th>
+                <th rowspan="2">Lokasi Store</th>
+                <th rowspan="2">Store Trainer</th>
+                <th rowspan="2">Trainer Region</th>
+                <th rowspan="2">Emp</th>
+                <th rowspan="2">Min Target (Jam)</th>
+                ${qMonths.map((mIdx) => `<th colspan="${allTopics.length}" style="background:#dcfce7;">${ENGLISH_MONTHS[mIdx]}</th>`).join('')}
+              </tr>
+              <tr style="background:#f8fafc;font-size:10px;">
+                ${qMonths.map(() => allTopics.map((tp) => `<th>${escapeHtml(tp.topic)}</th>`).join('')).join('')}
+              </tr>
+            </thead>
+            <tbody>
       `;
 
-      const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-      triggerBlobDownload(blob, `PlanAndResult_Matrix_Recap_${quarterKey}_${targetYear}.xls`);
-      showBanner('success', `Export Excel Matrix (${quarterKey}) Berhasil`, 'Format Matrix Recap Mandatory & Other telah diunduh.');
+      allStores.forEach((st, idx) => {
+        const matchedAny = filteredQuarterRecords.filter((r) => doesRecordMatchStoreEntry(r, st));
+        const latestEmpRec = matchedAny.find((r) => Number(r.totalEmployee) > 0);
+        const empCount = st.headcount > 0 ? st.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
+        const minTarget = calculateStoreMinTargetHours(empCount);
+
+        let topicCellsHtml = '';
+        qMonths.forEach((mIdx) => {
+          const monthStoreRecs = matchedAny.filter((r) => extractDatePartsFromRecord(r).monthIdx === mIdx);
+          allTopics.forEach((tp) => {
+            const hits = monthStoreRecs.filter((r) => normalizeKeyText(r.topic) === normalizeKeyText(tp.topic));
+            if (hits.length > 0) {
+              const hrs = hits.reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
+              const bg = tp.group === 'Mandatory' ? '#bbf7d0' : '#bae6fd';
+              topicCellsHtml += `<td style="background:${bg};text-align:center;font-weight:bold;">${hits.length}x (${hrs}j)</td>`;
+            } else {
+              topicCellsHtml += `<td style="text-align:center;color:#94a3b8;">-</td>`;
+            }
+          });
+        });
+
+        html += `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td>${escapeHtml(st.store)}</td>
+            <td>${escapeHtml(st.storeTrainers.join(', ') || '-')}</td>
+            <td>${escapeHtml(st.trainerRegion)}</td>
+            <td style="text-align:center;">${empCount}</td>
+            <td style="text-align:center;">${minTarget}</td>
+            ${topicCellsHtml}
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table></body></html>`;
+      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      triggerBlobDownload(blob, `PlanAndResult_${quarterKey}_${statusFilterVal}.xls`);
     }
 
-    function exportSummaryToPptx() {
-      if (typeof PptxGenJS === 'undefined') return;
+    async function exportSummaryPresentationPptx() {
+      if (typeof PptxGenJS === 'undefined') {
+        showBanner('error', 'Library PPTX Tidak Tersedia', 'Silakan periksa koneksi internet untuk memuat PptxGenJS.');
+        return;
+      }
+
+      const monthVal = document.getElementById('summaryFilterMonth').value;
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
+      const storeVal = document.getElementById('summaryFilterStore').value;
+      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
       const records = getFilteredSummaryRecords();
+      const storeDir = buildStoreDirectory();
+
+      const scopedStores = Array.from(storeDir.values())
+        .filter((s) => s.storeTrainers.length > 0)
+        .filter((s) => trRegVal === 'ALL' || s.trainerRegion === trRegVal)
+        .filter((s) => storeVal === 'ALL' || s.store === storeVal)
+        .sort((a, b) => a.store.localeCompare(b.store));
+
+      let totalHours = 0, mandHours = 0, trainHours = 0, roleHours = 0, totalMinTarget = 0;
+      records.forEach((r) => {
+        const h = Number(r.hours) || 0;
+        totalHours += h;
+        const cat = classifyTopicCategory(r);
+        if (cat === 'MANDATORY') mandHours += h;
+        else if (cat === 'ROLEPLAY') roleHours += h;
+        else trainHours += h;
+      });
+
+      const storeRows = scopedStores.map((st) => {
+        const matched = records.filter((r) => doesRecordMatchStoreEntry(r, st));
+        const latestEmpRec = matched.find((r) => Number(r.totalEmployee) > 0);
+        const empCount = st.headcount > 0 ? st.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
+        const minT = calculateStoreMinTargetHours(empCount);
+        totalMinTarget += minT;
+        const hrs = matched.reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
+        const coreInfo = calculateStoreCoreTargetSummary(empCount, matched);
+        return {
+          store: st.store,
+          trainer: st.storeTrainers.join(', ') || '-',
+          sessions: matched.length,
+          hours: Number(hrs.toFixed(2)),
+          minTarget: minT,
+          achPct: coreInfo.coreAchievementPct
+        };
+      });
+
+      const overallAch = totalMinTarget > 0 ? Math.round((totalHours / totalMinTarget) * 100) : 0;
       const pptx = new PptxGenJS();
       pptx.layout = 'LAYOUT_16x9';
-      pptx.title = 'Laporan Ringkasan Plan And Result';
 
       const slide1 = pptx.addSlide();
-      slide1.background = { color: 'ECFDF5' };
-      slide1.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 1.4, fill: { color: '0F172A' } });
+      slide1.background = { color: '0F172A' };
       slide1.addText('PLAN AND RESULT — RINGKASAN KINERJA PELATIHAN', {
-        x: 0.6, y: 0.35, w: 12.1, h: 0.7, fontSize: 22, bold: true, color: 'FFFFFF'
+        x: 0.6, y: 0.5, w: 12.1, h: 0.6, fontSize: 24, bold: true, color: '34D399'
+      });
+      slide1.addText(`Periode: ${monthVal} • Status: ${statusVal} • Region: ${trRegVal} • Store: ${storeVal}`, {
+        x: 0.6, y: 1.1, w: 12.1, h: 0.4, fontSize: 13, color: 'BAE6FD'
       });
 
-      const totalHours = records.reduce((a, b) => a + (Number(b.hours) || 0), 0);
-      const mandC = records.filter((r) => classifyTopicCategory(r) === 'MANDATORY').length;
-      const trainC = records.filter((r) => classifyTopicCategory(r) === 'TRAINING').length;
-      const roleC = records.filter((r) => classifyTopicCategory(r) === 'ROLEPLAY').length;
-
-      const cards = [
-        { title: 'TOTAL SESSIONS', val: String(records.length), color: '0284C7' },
-        { title: 'MANDATORY', val: String(mandC), color: '059669' },
-        { title: 'OTHER TRAINING', val: String(trainC), color: '0D9488' },
-        { title: 'OTHER ROLEPLAY', val: String(roleC), color: '4F46E5' },
-        { title: 'TOTAL HOURS', val: `${totalHours} Jam`, color: 'EA580C' }
+      const kpiCards = [
+        { label: 'TOTAL SESI', val: String(records.length), col: '38BDF8' },
+        { label: 'TOTAL JAM', val: `${Number(totalHours.toFixed(2))} Jam`, col: 'FB923C' },
+        { label: 'MIN TARGET', val: `${totalMinTarget} Jam`, col: 'FBBF24' },
+        { label: 'ACHIEVEMENT', val: `${overallAch}%`, col: '34D399' }
       ];
-      cards.forEach((c, idx) => {
-        const xPos = 0.5 + idx * 2.5;
-        slide1.addShape(pptx.ShapeType.roundRect, { x: xPos, y: 1.8, w: 2.3, h: 1.6, fill: { color: 'FFFFFF' }, line: { color: c.color, width: 2 } });
-        slide1.addText(c.title, { x: xPos + 0.1, y: 1.95, w: 2.1, h: 0.3, fontSize: 10, bold: true, color: '475569' });
-        slide1.addText(c.val, { x: xPos + 0.1, y: 2.35, w: 2.1, h: 0.7, fontSize: 22, bold: true, color: c.color });
+      kpiCards.forEach((c, i) => {
+        const xPos = 0.6 + i * 3.1;
+        slide1.addShape(pptx.ShapeType.roundRect, { x: xPos, y: 1.8, w: 2.85, h: 1.5, fill: { color: '1E293B' }, line: { color: c.col, pt: 1.5 } });
+        slide1.addText(c.label, { x: xPos + 0.15, y: 1.95, w: 2.55, h: 0.35, fontSize: 10, bold: true, color: '94A3B8' });
+        slide1.addText(c.val, { x: xPos + 0.15, y: 2.35, w: 2.55, h: 0.65, fontSize: 22, bold: true, color: c.col });
       });
 
-      pptx.writeFile({ fileName: `PlanAndResult_Summary_${new Date().toISOString().slice(0, 10)}.pptx` });
-      showBanner('success', 'Export PPTX Berhasil', 'File presentasi PowerPoint telah diunduh.');
+      slide1.addText(
+        `Komposisi Jam — Mandatory: ${Number(mandHours.toFixed(2))}j | Other Training: ${Number(trainHours.toFixed(2))}j | Other Roleplay: ${Number(roleHours.toFixed(2))}j`,
+        { x: 0.6, y: 3.65, w: 12.1, h: 0.45, fontSize: 13, bold: true, color: 'F8FAFC' }
+      );
+
+      const chunkSize = 12;
+      for (let i = 0; i < storeRows.length; i += chunkSize) {
+        const chunk = storeRows.slice(i, i + chunkSize);
+        const sl = pptx.addSlide();
+        sl.addText(`Rekapitulasi Store & Store Trainer (${i + 1} - ${Math.min(i + chunkSize, storeRows.length)} dari ${storeRows.length})`, {
+          x: 0.5, y: 0.35, w: 12.3, h: 0.45, fontSize: 18, bold: true, color: '0F172A'
+        });
+
+        const tblRows = [
+          [
+            { text: 'Lokasi Store', options: { bold: true, fill: { color: '0F172A' }, color: 'FFFFFF' } },
+            { text: 'Store Trainer', options: { bold: true, fill: { color: '0F172A' }, color: 'FFFFFF' } },
+            { text: 'Sesi', options: { bold: true, fill: { color: '0F172A' }, color: 'FFFFFF', align: 'center' } },
+            { text: 'Jam', options: { bold: true, fill: { color: '0F172A' }, color: 'FFFFFF', align: 'center' } },
+            { text: 'Min Target', options: { bold: true, fill: { color: '0F172A' }, color: 'FFFFFF', align: 'center' } },
+            { text: 'Ach (%)', options: { bold: true, fill: { color: '0F172A' }, color: 'FFFFFF', align: 'center' } }
+          ],
+          ...chunk.map((r) => [
+            r.store,
+            r.trainer,
+            { text: String(r.sessions), options: { align: 'center' } },
+            { text: `${r.hours}j`, options: { align: 'center' } },
+            { text: `${r.minTarget}j`, options: { align: 'center' } },
+            { text: `${r.achPct}%`, options: { align: 'center', bold: true } }
+          ])
+        ];
+
+        sl.addTable(tblRows, {
+          x: 0.5, y: 0.95, w: 12.3, fontSize: 10.5, border: { pt: 0.5, color: 'CBD5E1' }
+        });
+      }
+
+      await pptx.writeFile({ fileName: `PlanAndResult_Summary_${statusVal}.pptx` });
     }
 
-    function showBanner(type, title, htmlMsg) {
+    function showBanner(type, title, htmlMessage) {
       const banner = document.getElementById('statusBanner');
       const icon = document.getElementById('statusBannerIcon');
       const titleEl = document.getElementById('statusBannerTitle');
       const msgEl = document.getElementById('statusBannerMessage');
-      banner.classList.remove('hidden', 'bg-red-50', 'border-red-500', 'text-red-950', 'bg-emerald-50', 'border-emerald-500', 'text-emerald-950', 'bg-sky-50', 'border-sky-500', 'text-sky-950');
+
+      banner.classList.remove('hidden', 'bg-red-50', 'border-red-400', 'text-red-900', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-sky-50', 'border-sky-400', 'text-sky-900');
+      icon.classList.remove('bg-red-600', 'bg-emerald-600', 'bg-sky-600');
 
       if (type === 'error') {
-        banner.classList.add('bg-red-50', 'border-red-500', 'text-red-950');
-        icon.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-white shrink-0 mt-0.5 bg-red-600';
+        banner.classList.add('bg-red-50', 'border-red-400', 'text-red-900');
+        icon.classList.add('bg-red-600');
         icon.textContent = '!';
       } else if (type === 'success') {
-        banner.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-950');
-        icon.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-white shrink-0 mt-0.5 bg-emerald-600';
+        banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+        icon.classList.add('bg-emerald-600');
         icon.textContent = '✓';
       } else {
-        banner.classList.add('bg-sky-50', 'border-sky-500', 'text-sky-950');
-        icon.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-white shrink-0 mt-0.5 bg-sky-600';
+        banner.classList.add('bg-sky-50', 'border-sky-400', 'text-sky-900');
+        icon.classList.add('bg-sky-600');
         icon.textContent = 'i';
       }
 
-      titleEl.textContent = title;
-      msgEl.innerHTML = htmlMsg;
+      titleEl.innerHTML = title;
+      msgEl.innerHTML = htmlMessage;
       banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function setupPhotoDropzone(kind) {
-      const zoneId = kind === 'training' ? 'trainingPhotoDropzone' : (kind === 'pre' ? 'prePhotoDropzone' : 'postPhotoDropzone');
-      const inputId = kind === 'training' ? 'trainingPhotoInput' : (kind === 'pre' ? 'prePhotoInput' : 'postPhotoInput');
-      const zone = document.getElementById(zoneId);
-      const input = document.getElementById(inputId);
+    function hideBanner() {
+      document.getElementById('statusBanner').classList.add('hidden');
+    }
 
-      input.addEventListener('change', (e) => {
-        if (e.target.files?.[0]) handlePhotoSelected(e.target.files[0], kind);
-      });
+    function openTncModal() {
+      document.getElementById('tncModal').classList.remove('hidden');
+    }
 
-      zone.addEventListener('click', (e) => {
-        if (e.target.closest('[data-clear-kind]')) return;
-        input.click();
-      });
+    function closeTncModal() {
+      document.getElementById('tncModal').classList.add('hidden');
+    }
 
-      zone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        zone.classList.add('drag-active');
-      });
-      zone.addEventListener('dragleave', () => zone.classList.remove('drag-active'));
-      zone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        zone.classList.remove('drag-active');
-        if (e.dataTransfer?.files?.[0]) handlePhotoSelected(e.dataTransfer.files[0], kind);
-      });
+    function acceptTncFromModal() {
+      const cb = document.getElementById('tncAgreeCheckbox');
+      if (cb) cb.checked = true;
+      closeTncModal();
     }
 
     function setDefaultTrainingDateInput() {
-      const trainDateEl = document.getElementById('trainingDateInput');
-      if (!trainDateEl) return;
+      const dtInput = document.getElementById('trainingDateInput');
+      if (!dtInput) return;
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
-      trainDateEl.value = `${yyyy}-${mm}-${dd}`;
+      dtInput.value = `${yyyy}-${mm}-${dd}`;
     }
 
-    function initApp() {
-      masterEmployees = loadCachedEmployees().map((emp, i) => normalizeMasterEmployeeRow(emp, i));
-      pnrRecords = loadCachedRecords();
-
-      setDefaultTrainingDateInput();
-      calculateHoursFormula();
-      updateScoreGainPreview();
-      refreshAllDynamicViews();
-      refreshNeonHighlights();
+    function bindAllEvents() {
+      document.getElementById('btnSplashEnterApp')?.addEventListener('click', dismissSplashGateToApp);
+      document.getElementById('btnSplashRetry')?.addEventListener('click', () => syncWithGasBackend(true));
+      document.getElementById('btnSplashContinueOffline')?.addEventListener('click', () => {
+        revealSplashEnterButton('Masuk ke aplikasi dengan data cache.');
+        dismissSplashGateToApp();
+      });
 
       document.querySelectorAll('.nav-view-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
       });
 
-      document.getElementById('btnSyncNowUnified').addEventListener('click', () => syncWithGasBackend(false));
-
-      document.getElementById('btnSplashEnterApp').addEventListener('click', () => {
-        dismissSplashGateToApp();
-      });
-
-      document.getElementById('btnSplashRetry').addEventListener('click', () => {
-        syncWithGasBackend(true);
-      });
-      document.getElementById('btnSplashContinueOffline').addEventListener('click', () => {
-        dismissSplashGateToApp();
-      });
+      document.getElementById('btnSyncNowUnified')?.addEventListener('click', () => syncWithGasBackend(false));
+      document.getElementById('btnOpenTncHeader')?.addEventListener('click', openTncModal);
+      document.getElementById('btnOpenTncInline')?.addEventListener('click', openTncModal);
+      document.getElementById('btnCloseTncModal')?.addEventListener('click', closeTncModal);
+      document.getElementById('btnAcceptTncModal')?.addEventListener('click', acceptTncFromModal);
+      document.getElementById('btnCloseBanner')?.addEventListener('click', hideBanner);
 
       const emailInput = document.getElementById('trainerEmailInput');
       emailInput.addEventListener('input', handleEmailInput);
       emailInput.addEventListener('focus', handleEmailInput);
-      document.getElementById('btnToggleEmailList').addEventListener('click', () => {
+      document.getElementById('btnToggleEmailList').addEventListener('click', (e) => {
+        e.stopPropagation();
         const dd = document.getElementById('emailSuggestDropdown');
-        if (dd.classList.contains('hidden')) handleEmailInput();
-        else dd.classList.add('hidden');
+        if (!dd.classList.contains('hidden')) dd.classList.add('hidden');
+        else handleEmailInput();
       });
 
       document.getElementById('emailSuggestDropdown').addEventListener('click', (e) => {
-        const btn = e.target.closest('.email-suggest-item');
-        if (!btn) return;
+        const item = e.target.closest('.email-suggest-item');
+        if (!item) return;
         applySelectedEmployee(
-          btn.getAttribute('data-select-email'),
-          btn.getAttribute('data-select-nama'),
-          btn.getAttribute('data-select-store')
+          item.getAttribute('data-select-email') || '',
+          item.getAttribute('data-select-nama') || '',
+          item.getAttribute('data-select-store') || ''
         );
       });
 
       document.addEventListener('click', (e) => {
-        const dropdown = document.getElementById('emailSuggestDropdown');
-        if (!dropdown.contains(e.target) && e.target !== emailInput && e.target.id !== 'btnToggleEmailList') {
-          dropdown.classList.add('hidden');
+        if (!e.target.closest('#trainerEmailInput') && !e.target.closest('#btnToggleEmailList') && !e.target.closest('#emailSuggestDropdown')) {
+          document.getElementById('emailSuggestDropdown').classList.add('hidden');
         }
       });
 
@@ -5365,64 +5554,86 @@
           syncCheckedParticipants(e.target);
         }
       });
-
       document.getElementById('btnSelectAllParticipants').addEventListener('click', () => {
-        const checkboxes = Array.from(document.querySelectorAll('.participant-checkbox'));
-        if (!checkboxes.length) return;
         if (isRoleplaySelectionActive()) {
-          checkboxes.forEach((cb, i) => { cb.checked = (i === 0); });
-          syncCheckedParticipants(checkboxes[0]);
-          showBanner('info', 'Mode Roleplay 1-on-1', `Materi Roleplay wajib dilakukan 1-on-1 (1 karyawan per sesi, batas maksimal ${MAX_ROLEPLAY_HOURS_PER_PERSON} jam/orang per bulan).`);
+          const allCbs = Array.from(document.querySelectorAll('.participant-checkbox'));
+          allCbs.forEach((cb, idx) => { cb.checked = idx === 0; });
+          syncCheckedParticipants(allCbs[0] || null);
           return;
         }
-        checkboxes.forEach((cb) => { cb.checked = true; });
+        document.querySelectorAll('.participant-checkbox').forEach((cb) => { cb.checked = true; });
         syncCheckedParticipants();
       });
-
       document.getElementById('btnClearParticipants').addEventListener('click', () => {
         document.querySelectorAll('.participant-checkbox').forEach((cb) => { cb.checked = false; });
         syncCheckedParticipants();
       });
-
+      document.getElementById('btnAddCustomParticipant').addEventListener('click', addCustomParticipant);
+      document.getElementById('customParticipantInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCustomParticipant();
+        }
+      });
       document.getElementById('participantSearchFilter').addEventListener('input', (e) => {
         const q = (e.target.value || '').trim().toLowerCase();
-        document.querySelectorAll('.participant-item-card').forEach((card) => {
-          card.classList.toggle('hidden', q && !(card.dataset.searchText || '').includes(q));
+        document.querySelectorAll('#participantsGrid .participant-item-card').forEach((card) => {
+          const txt = card.dataset.searchText || '';
+          card.classList.toggle('hidden', Boolean(q && !txt.includes(q)));
         });
       });
 
-      document.getElementById('btnAddCustomParticipant').addEventListener('click', addCustomParticipant);
+      document.getElementById('trainingDateInput')?.addEventListener('change', () => refreshNeonHighlights());
       document.getElementById('modulesSelect').addEventListener('change', handleModuleChange);
       document.getElementById('topicSelect').addEventListener('change', handleTopicChange);
       document.getElementById('customTopicInput').addEventListener('input', () => {
         syncCheckedParticipants();
         refreshNeonHighlights();
       });
-      document.getElementById('trainingDateInput').addEventListener('change', () => refreshNeonHighlights());
       document.getElementById('totalSessionSelect').addEventListener('change', calculateHoursFormula);
       document.getElementById('statusSelect').addEventListener('change', handleStatusChange);
 
-      ['preScoreSelect', 'postScoreSelect'].forEach((id) => {
-        document.getElementById(id).addEventListener('change', (e) => {
-          const isPre = id === 'preScoreSelect';
-          const cus = document.getElementById(isPre ? 'preScoreCustomInput' : 'postScoreCustomInput');
-          cus.classList.toggle('hidden', e.target.value !== 'custom');
-          updateScoreGainPreview();
-        });
+      document.getElementById('preScoreSelect').addEventListener('change', (e) => {
+        document.getElementById('preScoreCustomInput').classList.toggle('hidden', e.target.value !== 'custom');
+        updateScoreGainPreview();
       });
-
-      ['preScoreCustomInput', 'postScoreCustomInput'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', updateScoreGainPreview);
+      document.getElementById('preScoreCustomInput').addEventListener('input', updateScoreGainPreview);
+      document.getElementById('postScoreSelect').addEventListener('change', (e) => {
+        document.getElementById('postScoreCustomInput').classList.toggle('hidden', e.target.value !== 'custom');
+        updateScoreGainPreview();
       });
+      document.getElementById('postScoreCustomInput').addEventListener('input', updateScoreGainPreview);
 
       document.getElementById('anyCommentSelect').addEventListener('change', handleCommentSelectChange);
       document.getElementById('anyCommentInput').addEventListener('input', () => refreshNeonHighlights());
-      document.getElementById('totalEmployeeManual').addEventListener('input', () => refreshNeonHighlights());
-      document.getElementById('totalStaffTrainedManual').addEventListener('input', () => refreshNeonHighlights());
+      document.getElementById('totalEmployeeManual').addEventListener('input', (e) => {
+        updateTrainerCurrentMonthPerformance('', e.target.value);
+        refreshNeonHighlights();
+      });
 
-      setupPhotoDropzone('training');
-      setupPhotoDropzone('pre');
-      setupPhotoDropzone('post');
+      document.querySelectorAll('[data-trigger-file]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const inp = document.getElementById(btn.getAttribute('data-trigger-file'));
+          if (inp) inp.click();
+        });
+      });
+
+      ['training', 'pre', 'post'].forEach((kind) => {
+        const inpId = kind === 'training' ? 'trainingPhotoInput' : (kind === 'pre' ? 'prePhotoInput' : 'postPhotoInput');
+        const zoneId = kind === 'training' ? 'trainingPhotoDropzone' : (kind === 'pre' ? 'prePhotoDropzone' : 'postPhotoDropzone');
+        document.getElementById(inpId).addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) handlePhotoSelected(e.target.files[0], kind);
+        });
+        const zone = document.getElementById(zoneId);
+        zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-active'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-active'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-active');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoSelected(e.dataTransfer.files[0], kind);
+        });
+      });
 
       document.querySelectorAll('[data-clear-kind]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
@@ -5432,23 +5643,21 @@
       });
 
       document.getElementById('pnrSubmitForm').addEventListener('submit', handleFormSubmit);
-      document.getElementById('btnCloseBanner').addEventListener('click', () => {
-        document.getElementById('statusBanner').classList.add('hidden');
-      });
 
+      const debouncedGalleryRender = debounceFn(() => renderCollageGallery(), 120);
       document.getElementById('galleryFilterMonth').addEventListener('change', (e) => {
         e.target.dataset.userSelectedAll = e.target.value === 'ALL' ? '1' : '0';
         renderCollageGallery();
       });
-      ['galleryFilterModuleTopic', 'galleryFilterStore', 'gallerySortOrder', 'galleryFilterStatus'].forEach((id) => {
-        document.getElementById(id).addEventListener('change', renderCollageGallery);
-      });
-      document.getElementById('gallerySearchInput').addEventListener('input', debounceFn(renderCollageGallery, 140));
-
+      document.getElementById('galleryFilterModuleTopic').addEventListener('change', renderCollageGallery);
+      document.getElementById('galleryFilterStore').addEventListener('change', renderCollageGallery);
+      document.getElementById('gallerySortOrder').addEventListener('change', renderCollageGallery);
+      document.getElementById('galleryFilterStatus').addEventListener('change', renderCollageGallery);
+      document.getElementById('gallerySearchInput').addEventListener('input', debouncedGalleryRender);
       document.getElementById('btnResetGalleryFilters').addEventListener('click', () => {
-        const mSel = document.getElementById('galleryFilterMonth');
-        mSel.dataset.userSelectedAll = '0';
-        mSel.value = getCurrentCalendarMonthLabel();
+        const monthSel = document.getElementById('galleryFilterMonth');
+        monthSel.dataset.userSelectedAll = '0';
+        monthSel.value = getCurrentCalendarMonthLabel();
         document.getElementById('galleryFilterModuleTopic').value = 'ALL';
         document.getElementById('galleryFilterStore').value = 'ALL';
         document.getElementById('gallerySortOrder').value = 'NEWEST';
@@ -5458,9 +5667,13 @@
       });
 
       document.getElementById('collageGalleryGrid').addEventListener('click', (e) => {
-        const openBtn = e.target.closest('.btn-open-lightbox');
-        if (openBtn) {
-          openCollageLightbox(openBtn.getAttribute('data-open-lightbox'));
+        const magBtn = e.target.closest('.js-magnify-photo');
+        if (magBtn) {
+          openPhotoMagnifierForRecord(
+            magBtn.getAttribute('data-magnify-record'),
+            magBtn.getAttribute('data-magnify-src') || '',
+            magBtn.getAttribute('data-magnify-label') || ''
+          );
           return;
         }
         const dlBtn = e.target.closest('.btn-download-png');
@@ -5469,90 +5682,138 @@
         }
       });
 
-      document.getElementById('btnCloseLightbox').addEventListener('click', () => {
-        document.getElementById('collageLightboxModal').classList.add('hidden');
+      // Photo Magnifier controls (Zoom, Pan, Wheel, Click, Escape)
+      document.getElementById('btnMagnifierZoomIn')?.addEventListener('click', zoomInMagnifier);
+      document.getElementById('btnMagnifierZoomOut')?.addEventListener('click', zoomOutMagnifier);
+      document.getElementById('btnMagnifierReset')?.addEventListener('click', resetMagnifier);
+      document.getElementById('btnCloseMagnifier')?.addEventListener('click', closePhotoMagnifier);
+      document.getElementById('photoMagnifierModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'photoMagnifierModal') closePhotoMagnifier();
+      });
+
+      const magViewport = document.getElementById('magnifierViewport');
+      const magImage = document.getElementById('magnifierImage');
+      magViewport?.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (e.deltaY < 0) zoomInMagnifier();
+        else if (e.deltaY > 0) zoomOutMagnifier();
+      }, { passive: false });
+
+      magImage?.addEventListener('pointerdown', (e) => {
+        const scale = MAGNIFIER_ZOOM_LEVELS[magnifierState.zoomIndex] || 1;
+        magnifierState.movedDuringPointer = false;
+        if (scale > 1) {
+          magnifierState.isDragging = true;
+          magnifierState.startX = e.clientX - magnifierState.panX;
+          magnifierState.startY = e.clientY - magnifierState.panY;
+          magImage.setPointerCapture(e.pointerId);
+          applyMagnifierTransform();
+        }
+      });
+
+      magImage?.addEventListener('pointermove', (e) => {
+        const scale = MAGNIFIER_ZOOM_LEVELS[magnifierState.zoomIndex] || 1;
+        if (magnifierState.isDragging && scale > 1 && magViewport) {
+          const nextX = e.clientX - magnifierState.startX;
+          const nextY = e.clientY - magnifierState.startY;
+          if (Math.abs(nextX - magnifierState.panX) > 3 || Math.abs(nextY - magnifierState.panY) > 3) {
+            magnifierState.movedDuringPointer = true;
+          }
+          const maxPanX = Math.max(120, magViewport.clientWidth * 0.45 * (scale - 1));
+          const maxPanY = Math.max(120, magViewport.clientHeight * 0.45 * (scale - 1));
+          magnifierState.panX = Math.max(-maxPanX, Math.min(maxPanX, nextX));
+          magnifierState.panY = Math.max(-maxPanY, Math.min(maxPanY, nextY));
+          applyMagnifierTransform();
+        }
+      });
+
+      magImage?.addEventListener('pointerup', (e) => {
+        const wasDragging = magnifierState.isDragging;
+        if (wasDragging && magImage.hasPointerCapture(e.pointerId)) {
+          magImage.releasePointerCapture(e.pointerId);
+        }
+        magnifierState.isDragging = false;
+        applyMagnifierTransform();
+
+        if (!magnifierState.movedDuringPointer) {
+          magnifierState.zoomIndex = (magnifierState.zoomIndex + 1) % MAGNIFIER_ZOOM_LEVELS.length;
+          applyMagnifierTransform();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const magModal = document.getElementById('photoMagnifierModal');
+          if (magModal && !magModal.classList.contains('hidden')) {
+            closePhotoMagnifier();
+          }
+        }
       });
 
       document.getElementById('summaryFilterMonth').addEventListener('change', (e) => {
         e.target.dataset.userSelectedAll = e.target.value === 'ALL' ? '1' : '0';
         renderSummaryDashboard();
       });
-      ['summaryFilterTrainerRegion', 'summaryFilterStore', 'summaryFilterModule', 'summaryFilterStatus'].forEach((id) => {
-        document.getElementById(id).addEventListener('change', renderSummaryDashboard);
-      });
+      document.getElementById('summaryFilterTrainerRegion').addEventListener('change', renderSummaryDashboard);
+      document.getElementById('summaryFilterStore').addEventListener('change', renderSummaryDashboard);
+      document.getElementById('summaryFilterModule').addEventListener('change', renderSummaryDashboard);
+      document.getElementById('summaryFilterStatus')?.addEventListener('change', renderSummaryDashboard);
 
-      document.getElementById('btnCopyZeroActivityWa')?.addEventListener('click', copyZeroActivityStoresForWhatsApp);
+      const exportDropdown = document.getElementById('summaryExportDropdown');
+      if (exportDropdown) {
+        exportDropdown.addEventListener('change', async (e) => {
+          const mode = e.target.value;
+          e.target.value = '';
+          if (!mode) return;
+          if (mode === 'excel_matrix') exportSummaryExcelMatrix();
+          else if (mode === 'ppt') await exportSummaryPresentationPptx();
+          else if (mode === 'pdf') window.print();
+        });
+      }
 
-      document.getElementById('btnCloseWaCopyModal')?.addEventListener('click', () => {
-        document.getElementById('waCopyPopupModal').classList.add('hidden');
-      });
-      document.getElementById('btnConfirmWaCopyModal')?.addEventListener('click', () => {
-        document.getElementById('waCopyPopupModal').classList.add('hidden');
-      });
+      document.getElementById('btnCopyZeroActivityWa')?.addEventListener('click', handleCopyZeroActivityWa);
+      document.getElementById('btnCloseWaCopyModal')?.addEventListener('click', closeWaCopyPopupModal);
+      document.getElementById('btnConfirmWaCopyModal')?.addEventListener('click', closeWaCopyPopupModal);
       document.getElementById('waCopyPopupModal')?.addEventListener('click', (e) => {
-        if (e.target.id === 'waCopyPopupModal') {
-          document.getElementById('waCopyPopupModal').classList.add('hidden');
-        }
+        if (e.target.id === 'waCopyPopupModal') closeWaCopyPopupModal();
       });
 
-      document.getElementById('summaryExportDropdown').addEventListener('change', (e) => {
-        const val = e.target.value;
-        if (!val) return;
-        if (val === 'excel_matrix') exportExcelMatrixQuarter();
-        else if (val === 'ppt') exportSummaryToPptx();
-        else if (val === 'pdf') window.print();
-        e.target.value = '';
-      });
-
-      ['disciplineFilterMonth', 'disciplineFilterTrainerRegion', 'disciplineFilterTrainerStatus', 'disciplineFilterActivityType', 'disciplineFilterStatus'].forEach((id) => {
-        document.getElementById(id).addEventListener('change', renderDisciplineMatrix);
-      });
-      document.getElementById('disciplineSearchStore').addEventListener('input', debounceFn(renderDisciplineMatrix, 140));
+      const debouncedDisciplineRender = debounceFn(() => renderDisciplineMatrix(), 120);
+      document.getElementById('disciplineFilterMonth').addEventListener('change', renderDisciplineMatrix);
+      document.getElementById('disciplineFilterTrainerRegion').addEventListener('change', renderDisciplineMatrix);
+      document.getElementById('disciplineFilterTrainerStatus').addEventListener('change', renderDisciplineMatrix);
+      document.getElementById('disciplineFilterActivityType').addEventListener('change', renderDisciplineMatrix);
+      document.getElementById('disciplineFilterStatus')?.addEventListener('change', renderDisciplineMatrix);
+      document.getElementById('disciplineSearchStore').addEventListener('input', debouncedDisciplineRender);
 
       document.getElementById('disciplineMatrixBody').addEventListener('click', (e) => {
-        const btn = e.target.closest('.discipline-day-btn');
-        if (!btn) return;
-        openDisciplineCellDetail(btn.getAttribute('data-cell-key'));
+        const cellBtn = e.target.closest('.js-discipline-cell-btn');
+        if (!cellBtn) return;
+        openDisciplinePopupForCell(cellBtn.getAttribute('data-cell-key'));
       });
-
       document.getElementById('btnCloseDisciplineDetail').addEventListener('click', () => {
         document.getElementById('disciplineCellDetailCard').classList.add('hidden');
       });
-
-      document.getElementById('btnCloseDisciplinePopup').addEventListener('click', () => {
-        document.getElementById('disciplinePopupModal').classList.add('hidden');
-      });
+      document.getElementById('btnCloseDisciplinePopup').addEventListener('click', closeDisciplinePopupModal);
       document.getElementById('disciplinePopupModal').addEventListener('click', (e) => {
-        if (e.target.id === 'disciplinePopupModal') {
-          document.getElementById('disciplinePopupModal').classList.add('hidden');
-          return;
-        }
-        const photoBtn = e.target.closest('.btn-popup-open-photo');
-        if (photoBtn) {
-          document.getElementById('disciplinePopupModal').classList.add('hidden');
-          openCollageLightbox(photoBtn.getAttribute('data-open-lightbox-from-popup'));
-        }
+        if (e.target.id === 'disciplinePopupModal') closeDisciplinePopupModal();
       });
-
-      document.getElementById('btnOpenTncHeader').addEventListener('click', () => {
-        document.getElementById('tncModal').classList.remove('hidden');
-      });
-      document.getElementById('btnOpenTncInline').addEventListener('click', () => {
-        document.getElementById('tncModal').classList.remove('hidden');
-      });
-      document.getElementById('btnCloseTncModal').addEventListener('click', () => {
-        document.getElementById('tncModal').classList.add('hidden');
-      });
-      document.getElementById('btnAcceptTncModal').addEventListener('click', () => {
-        document.getElementById('tncAgreeCheckbox').checked = true;
-        document.getElementById('tncModal').classList.add('hidden');
-        refreshNeonHighlights();
-      });
-
-      syncWithGasBackend(true);
     }
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    document.addEventListener('DOMContentLoaded', () => {
+      masterEmployees = loadCachedEmployees();
+      pnrRecords = loadCachedRecords();
+      setDefaultTrainingDateInput();
+      populateDisciplineTopicOptions();
+      bindAllEvents();
+      handleModuleChange();
+      handleStatusChange();
+      calculateHoursFormula();
+      updateScoreGainPreview();
+      refreshNeonHighlights();
+      refreshAllDynamicViews();
+      syncWithGasBackend(true);
+    });
   </script>
 </body>
 </html>
