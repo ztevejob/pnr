@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plan And Result 2026 — Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel</title>
+  <title>Plan And Result 2027 — Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -190,6 +190,27 @@
     .splash-logo-pulse {
       animation: splashPulseRing 2.2s infinite ease-in-out;
     }
+    .splash-enter-btn {
+      background: linear-gradient(115deg, #a7f3d0 0%, #ffffff 24%, #6ee7b7 48%, #bae6fd 72%, #a7f3d0 100%);
+      background-size: 220% 100%;
+      border: 1px solid rgba(255,255,255,.9);
+      animation: splashShine 2.4s ease-in-out infinite, splashEnterPop .55s cubic-bezier(.2,1.5,.4,1) both;
+    }
+    .splash-enter-btn::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -55%;
+      width: 38%;
+      height: 180%;
+      transform: rotate(22deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), transparent);
+      animation: splashSweep 2.2s ease-in-out infinite;
+    }
+    .splash-enter-btn:hover { transform: translateY(-2px) scale(1.035); box-shadow: 0 12px 32px rgba(16,185,129,.35); }
+    @keyframes splashShine { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes splashSweep { 0% { left: -55%; } 65%,100% { left: 130%; } }
+    @keyframes splashEnterPop { from { opacity: 0; transform: translateY(12px) scale(.88); } to { opacity: 1; transform: translateY(0) scale(1); } }
   </style>
 </head>
 <body class="pb-24 md:pb-12 overflow-hidden">
@@ -208,11 +229,16 @@
       </span>
 
       <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight bg-gradient-to-r from-white via-emerald-100 to-sky-200 bg-clip-text text-transparent">
-        Plan And Result 2026
+        Plan And Result 2027
       </h1>
       <p class="text-xs sm:text-sm font-medium text-slate-200/90 mt-2 max-w-sm">
         Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
       </p>
+      <div class="mt-4 max-w-sm space-y-1.5 text-[11px] sm:text-xs leading-relaxed text-slate-200/90">
+        <p class="font-semibold text-white">Selamat datang di ruang kendali Plan And Result.</p>
+        <p>Siapkan rencana, pantau realisasi, dan dokumentasikan setiap proses pembelajaran dengan lebih terarah.</p>
+        <p class="text-emerald-200">Sedang menyiapkan data dan menyelaraskan dashboard. Mohon tunggu sebentar.</p>
+      </div>
 
       <!-- Progress Bar & Status Fetch -->
       <div class="w-full max-w-sm mt-8 space-y-2.5">
@@ -227,8 +253,20 @@
             </svg>
             <span id="splashStatusLabel" class="truncate">Menghubungkan &amp; mengambil data...</span>
           </span>
-          <span id="splashPercentText" class="tabular-nums text-emerald-300 shrink-0">15%</span>
+          <span class="shrink-0 flex items-center gap-2">
+            <span id="splashElapsedText" class="tabular-nums text-slate-300">0.0 dtk</span>
+            <span id="splashPercentText" class="tabular-nums text-emerald-300">15%</span>
+          </span>
         </div>
+      </div>
+
+      <div id="splashEnterWrap" class="hidden mt-6">
+        <button id="btnSplashEnter" type="button" class="splash-enter-btn group relative overflow-hidden px-8 py-3 rounded-2xl text-sm font-extrabold text-emerald-950 shadow-xl transition-all">
+          <span class="relative z-10 flex items-center justify-center gap-2">
+            <span class="text-lg">✨</span> Masuk ke Dashboard <span class="text-lg">🚀</span>
+          </span>
+        </button>
+        <p class="text-[10px] text-emerald-100/80 mt-2">Semua siap. Klik tombol untuk mulai.</p>
       </div>
 
       <!-- Tombol Fallback jika koneksi lambat / offline -->
@@ -2490,14 +2528,39 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
     }
 
     let splashIntervalId = null;
+    let splashClockIntervalId = null;
+    let splashStartedAt = 0;
     const SPLASH_LOADING_MESSAGES = [
-      'Tarik napas... 88% nih.',
-      'Lagi nyusun puzzle angka...',
-      'Dikit lagi, jangan di-refresh!',
-      'Nungguin data selesai dandan.'
+      'Memeriksa koneksi dan menyiapkan ruang kerja...',
+      'Mengambil data perencanaan dan pelaporan...',
+      'Menyelaraskan daftar trainer dan data store...',
+      'Merapikan ringkasan aktivitas pelatihan...',
+      'Menyiapkan galeri dokumentasi dan ringkasan kinerja...',
+      'Hampir selesai. Memastikan semua bagian siap dibuka...'
     ];
     let splashMessageIdx = 0;
     let splashMessageTimerId = null;
+
+    function formatSplashElapsed() {
+      const elapsed = splashStartedAt ? (performance.now() - splashStartedAt) / 1000 : 0;
+      const el = document.getElementById('splashElapsedText');
+      if (el) el.textContent = `${elapsed.toFixed(1)} dtk`;
+    }
+
+    function startSplashClock() {
+      splashStartedAt = performance.now();
+      if (splashClockIntervalId) clearInterval(splashClockIntervalId);
+      formatSplashElapsed();
+      splashClockIntervalId = setInterval(formatSplashElapsed, 100);
+    }
+
+    function stopSplashClock() {
+      formatSplashElapsed();
+      if (splashClockIntervalId) {
+        clearInterval(splashClockIntervalId);
+        splashClockIntervalId = null;
+      }
+    }
 
     function stopSplashMessageCycle() {
       if (splashMessageTimerId) {
@@ -2515,32 +2578,40 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         splashMessageIdx = (splashMessageIdx + 1) % SPLASH_LOADING_MESSAGES.length;
         const el = document.getElementById('splashStatusLabel');
         if (el) el.textContent = SPLASH_LOADING_MESSAGES[splashMessageIdx];
-      }, 2500);
+      }, 2800);
     }
 
     function updateSplashProgress(pct, label) {
+      const safePct = Math.max(0, Math.min(100, Math.round(pct)));
       const bar = document.getElementById('splashProgressBar');
       const pctEl = document.getElementById('splashPercentText');
       const lblEl = document.getElementById('splashStatusLabel');
-      if (bar) bar.style.width = `${pct}%`;
-      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${safePct}%`;
+      if (pctEl) pctEl.textContent = `${safePct}%`;
       if (lblEl && label) lblEl.textContent = label;
     }
 
     function openAppFromSplashGate() {
       stopSplashMessageCycle();
+      stopSplashClock();
       if (splashIntervalId) {
         clearInterval(splashIntervalId);
         splashIntervalId = null;
       }
+      const spinner = document.getElementById('splashSpinnerIcon');
+      const enterWrap = document.getElementById('splashEnterWrap');
+      const actionRow = document.getElementById('splashActionRow');
+      if (spinner) spinner.classList.add('hidden');
+      if (actionRow) actionRow.classList.add('hidden');
+      updateSplashProgress(100, 'Selesai! Dashboard Plan And Result siap digunakan.');
+      if (enterWrap) enterWrap.classList.remove('hidden');
+    }
+
+    function closeSplashAndEnterApp() {
       const gate = document.getElementById('appSplashGate');
-      if (gate && !gate.classList.contains('splash-hidden')) {
-        updateSplashProgress(100, 'Data siap! Membuka aplikasi...');
-        setTimeout(() => {
-          gate.classList.add('splash-hidden');
-          document.body.classList.remove('overflow-hidden');
-        }, 280);
-      }
+      if (!gate || gate.classList.contains('splash-hidden')) return;
+      gate.classList.add('splash-hidden');
+      document.body.classList.remove('overflow-hidden');
     }
 
     async function syncWithGasBackend(isInitialGate = false) {
@@ -2553,19 +2624,18 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         const spinner = document.getElementById('splashSpinnerIcon');
         if (actionRow) actionRow.classList.add('hidden');
         if (spinner) spinner.classList.remove('hidden');
-        let sPct = 18;
-        updateSplashProgress(sPct);
+        let sPct = 15;
+        startSplashClock();
+        updateSplashProgress(sPct, 'Memulai proses persiapan dashboard...');
         startSplashMessageCycle();
         if (splashIntervalId) clearInterval(splashIntervalId);
+        // Progress bergerak berdasarkan waktu nyata, tetapi berhenti di 92% sampai data benar-benar diterima.
         splashIntervalId = setInterval(() => {
-          if (sPct < 88) {
-            sPct = Math.min(88, sPct + (sPct < 55 ? 7 : 3));
-            const bar = document.getElementById('splashProgressBar');
-            const pctEl = document.getElementById('splashPercentText');
-            if (bar) bar.style.width = `${sPct}%`;
-            if (pctEl) pctEl.textContent = `${sPct}%`;
-          }
-        }, 180);
+          const elapsed = (performance.now() - splashStartedAt) / 1000;
+          const timeBasedPct = Math.min(92, 15 + (77 * (1 - Math.exp(-elapsed / 7.5))));
+          sPct = Math.max(sPct, Math.floor(timeBasedPct));
+          updateSplashProgress(sPct);
+        }, 250);
       }
 
       try {
@@ -2617,9 +2687,10 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
           const hasCache = pnrRecords.length > 0 || masterEmployees.length > FALLBACK_EMPLOYEES.length;
           stopSplashMessageCycle();
           if (hasCache) {
-            updateSplashProgress(100, 'Memuat dari penyimpanan lokal...');
+            updateSplashProgress(96, 'Koneksi server belum tersedia. Menyiapkan data tersimpan...');
             openAppFromSplashGate();
           } else {
+            stopSplashClock();
             const spinner = document.getElementById('splashSpinnerIcon');
             const actionRow = document.getElementById('splashActionRow');
             if (spinner) spinner.classList.add('hidden');
@@ -4962,13 +5033,13 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
 
       const pptx = new PptxGenJS();
       pptx.layout = 'LAYOUT_WIDE'; // 13.333 in x 7.5 in
-      pptx.author = 'Plan And Result 2026 - Training Department';
+      pptx.author = 'Plan And Result 2027 - Training Department';
       pptx.company = 'Digimap - MAPTECH';
       pptx.subject = `Laporan Pelatihan Ritel - ${targetPeriodLabel}`;
-      pptx.title = `Plan And Result 2026 (${targetPeriodLabel})`;
+      pptx.title = `Plan And Result 2027 (${targetPeriodLabel})`;
 
       const addSlideFooter = (slide, pageLabel) => {
-        slide.addText(`Plan And Result 2026 — Training & Experience Department  |  ${cleanText(targetPeriodLabel)}`, {
+        slide.addText(`Plan And Result 2027 — Training & Experience Department  |  ${cleanText(targetPeriodLabel)}`, {
           x: 0.35, y: 7.16, w: 9.5, h: 0.24,
           fontSize: 8, color: '64748B', fontFace: 'Calibri'
         });
@@ -5964,6 +6035,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       document.getElementById('btnSplashContinueOffline')?.addEventListener('click', () => {
         openAppFromSplashGate();
       });
+      document.getElementById('btnSplashEnter')?.addEventListener('click', closeSplashAndEnterApp);
 
       bindAllEvents();
       setDefaultTrainingDateInput();
