@@ -4555,7 +4555,16 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       extraMap.forEach((v) => recapRows.push(v));
       recapRows.sort((a, b) => b.hours - a.hours || a.store.localeCompare(b.store));
 
-      const achievementPct = totalMinTargetHours > 0 ? Math.round((totalHours / totalMinTargetHours) * 100) : 0;
+      const totalCoreAchievedHoursPpt = recapRows.reduce((acc, row) => {
+        const core = calculateStoreCoreTargetSummary(
+          row.empCount,
+          records.filter((r) => normalizeKeyText(r.store) === normalizeKeyText(row.store))
+        );
+        return acc + core.totalCoreAchievedHours;
+      }, 0);
+      const achievementPct = totalMinTargetHours > 0
+        ? Math.min(100, Math.round((totalCoreAchievedHoursPpt / totalMinTargetHours) * 100))
+        : 0;
       const zeroStores = scopedStoresWithTrainer.filter((s) => !records.some((r) => doesRecordMatchStoreEntry(r, s)));
       const storesWithoutTrainer = Array.from(storeDir.values()).filter((s) => {
         if (s.storeTrainers.length > 0) return false;
