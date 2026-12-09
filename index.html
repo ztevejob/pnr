@@ -215,19 +215,19 @@
       </p>
 
       <!-- Progress Bar & Status Fetch -->
-      <div class="w-full max-w-xs mt-8 space-y-2.5">
+      <div class="w-full max-w-sm mt-8 space-y-2.5">
         <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden border border-white/20 p-0.5">
           <div id="splashProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-orange-400 transition-all duration-200" style="width: 15%;"></div>
         </div>
-        <div class="flex items-center justify-between text-[11px] font-bold text-slate-200">
-          <span id="splashStatusText" class="flex items-center gap-2">
+        <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-200">
+          <span id="splashStatusText" class="flex items-center gap-2 min-w-0 flex-1 text-left">
             <svg id="splashSpinnerIcon" class="w-3.5 h-3.5 animate-spin text-emerald-300 shrink-0" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
               <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
             </svg>
-            <span id="splashStatusLabel">Menghubungkan &amp; mengambil data...</span>
+            <span id="splashStatusLabel" class="truncate">Menghubungkan &amp; mengambil data...</span>
           </span>
-          <span id="splashPercentText" class="tabular-nums text-emerald-300">15%</span>
+          <span id="splashPercentText" class="tabular-nums text-emerald-300 shrink-0">15%</span>
         </div>
       </div>
 
@@ -2490,6 +2490,33 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
     }
 
     let splashIntervalId = null;
+    const SPLASH_LOADING_MESSAGES = [
+      'Tarik napas... 88% nih.',
+      'Lagi nyusun puzzle angka...',
+      'Dikit lagi, jangan di-refresh!',
+      'Nungguin data selesai dandan.'
+    ];
+    let splashMessageIdx = 0;
+    let splashMessageTimerId = null;
+
+    function stopSplashMessageCycle() {
+      if (splashMessageTimerId) {
+        clearInterval(splashMessageTimerId);
+        splashMessageTimerId = null;
+      }
+    }
+
+    function startSplashMessageCycle() {
+      stopSplashMessageCycle();
+      splashMessageIdx = 0;
+      const lblEl = document.getElementById('splashStatusLabel');
+      if (lblEl) lblEl.textContent = SPLASH_LOADING_MESSAGES[splashMessageIdx];
+      splashMessageTimerId = setInterval(() => {
+        splashMessageIdx = (splashMessageIdx + 1) % SPLASH_LOADING_MESSAGES.length;
+        const el = document.getElementById('splashStatusLabel');
+        if (el) el.textContent = SPLASH_LOADING_MESSAGES[splashMessageIdx];
+      }, 2500);
+    }
 
     function updateSplashProgress(pct, label) {
       const bar = document.getElementById('splashProgressBar');
@@ -2501,6 +2528,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
     }
 
     function openAppFromSplashGate() {
+      stopSplashMessageCycle();
       if (splashIntervalId) {
         clearInterval(splashIntervalId);
         splashIntervalId = null;
@@ -2526,15 +2554,16 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         if (actionRow) actionRow.classList.add('hidden');
         if (spinner) spinner.classList.remove('hidden');
         let sPct = 18;
-        updateSplashProgress(sPct, 'Menghubungkan & mengambil data...');
+        updateSplashProgress(sPct);
+        startSplashMessageCycle();
         if (splashIntervalId) clearInterval(splashIntervalId);
         splashIntervalId = setInterval(() => {
           if (sPct < 88) {
             sPct = Math.min(88, sPct + (sPct < 55 ? 7 : 3));
-            const msg = sPct < 50
-              ? 'Mengambil Master Karyawan & Store...'
-              : 'Memuat data Plan & Result...';
-            updateSplashProgress(sPct, msg);
+            const bar = document.getElementById('splashProgressBar');
+            const pctEl = document.getElementById('splashPercentText');
+            if (bar) bar.style.width = `${sPct}%`;
+            if (pctEl) pctEl.textContent = `${sPct}%`;
           }
         }, 180);
       }
@@ -2586,6 +2615,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
             splashIntervalId = null;
           }
           const hasCache = pnrRecords.length > 0 || masterEmployees.length > FALLBACK_EMPLOYEES.length;
+          stopSplashMessageCycle();
           if (hasCache) {
             updateSplashProgress(100, 'Memuat dari penyimpanan lokal...');
             openAppFromSplashGate();
