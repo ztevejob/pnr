@@ -157,9 +157,91 @@
         background: #ffffff !important;
       }
     }
+
+    /* App Splash Screen / Preloader Gate */
+    #appSplashGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.30), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(249, 115, 22, 0.20), transparent 48%),
+        linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #0c4a6e 100%);
+      color: #ffffff;
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #appSplashGate.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    @keyframes splashPulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45), 0 18px 40px -10px rgba(0, 0, 0, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0), 0 18px 40px -10px rgba(0, 0, 0, 0.45); }
+    }
+    .splash-logo-pulse {
+      animation: splashPulseRing 2.2s infinite ease-in-out;
+    }
   </style>
 </head>
-<body class="pb-24 md:pb-12">
+<body class="pb-24 md:pb-12 overflow-hidden">
+
+  <!-- App Splash Screen / Preloader Gate -->
+  <div id="appSplashGate" role="status" aria-live="polite">
+    <div class="max-w-md w-full flex flex-col items-center">
+      <div class="splash-logo-pulse w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-400 via-teal-500 to-sky-500 flex items-center justify-center text-white mb-5 border-2 border-white/30">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+
+      <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-[11px] font-extrabold uppercase tracking-widest text-emerald-200 mb-3">
+        Training Department • Digimap
+      </span>
+
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight bg-gradient-to-r from-white via-emerald-100 to-sky-200 bg-clip-text text-transparent">
+        Plan And Result 2026
+      </h1>
+      <p class="text-xs sm:text-sm font-medium text-slate-200/90 mt-2 max-w-sm">
+        Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
+      </p>
+
+      <!-- Progress Bar & Status Fetch -->
+      <div class="w-full max-w-xs mt-8 space-y-2.5">
+        <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden border border-white/20 p-0.5">
+          <div id="splashProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-orange-400 transition-all duration-200" style="width: 15%;"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-bold text-slate-200">
+          <span id="splashStatusText" class="flex items-center gap-2">
+            <svg id="splashSpinnerIcon" class="w-3.5 h-3.5 animate-spin text-emerald-300 shrink-0" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span id="splashStatusLabel">Menghubungkan &amp; mengambil data...</span>
+          </span>
+          <span id="splashPercentText" class="tabular-nums text-emerald-300">15%</span>
+        </div>
+      </div>
+
+      <!-- Tombol Fallback jika koneksi lambat / offline -->
+      <div id="splashActionRow" class="hidden mt-5 flex items-center justify-center gap-2.5">
+        <button id="btnSplashRetry" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-md transition cursor-pointer">
+          ↻ Muat Ulang Data
+        </button>
+        <button id="btnSplashContinueOffline" type="button" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold transition cursor-pointer">
+          Masuk dengan Data Cache
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Header Navigasi Utama (Satu Baris dengan Tombol Sync Lebar Tetap 118px) -->
   <header class="sticky top-0 z-40 bg-white border-b border-emerald-200/80 shadow-sm">
@@ -664,7 +746,7 @@
             </span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div id="statusScoreGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
               <label for="statusSelect" class="block text-xs font-extrabold text-slate-800 mb-1">
                 Status Pelaksanaan <span class="text-orange-600">*</span>
@@ -678,7 +760,7 @@
               </select>
             </div>
 
-            <div>
+            <div id="preScoreFieldWrapper">
               <label for="preScoreSelect" class="block text-xs font-extrabold text-slate-800 mb-1 truncate">
                 <span id="preScoreLabelText">Rata-Rata Skor Pre-Test</span> <span id="preScoreReqStar" class="text-orange-600">*</span>
               </label>
@@ -714,7 +796,7 @@
               />
             </div>
 
-            <div>
+            <div id="postScoreFieldWrapper">
               <label for="postScoreSelect" class="block text-xs font-extrabold text-slate-800 mb-1 truncate">
                 <span id="postScoreLabelText">Rata-Rata Skor Post-Test</span> <span id="postScoreReqStar" class="text-orange-600">*</span>
               </label>
@@ -751,7 +833,7 @@
             </div>
           </div>
 
-          <div class="rounded-xl bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="scoreGainSummaryWrapper" class="rounded-xl bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-bold text-slate-700">Ringkasan Evaluasi Pre → Post (Rata-Rata):</span>
             <span id="scoreGainBadge" class="font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[11px]">
               Pre: 50 → Post: 85 (+35 Gain)
@@ -1072,10 +1154,17 @@
           <p id="kpiTotalHours" class="text-lg sm:text-xl font-extrabold text-orange-600 mt-0.5 leading-tight">0 Jam</p>
           <p id="kpiTotalHoursSub" class="text-[10px] text-slate-600 mt-0.5 truncate">Akumulasi Sesi × 3</p>
         </div>
-        <div class="rounded-xl bg-white/95 border border-amber-300 px-3 py-2 shadow-2xs">
-          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Min Target / Mo</span>
-          <p id="kpiMinTargetHours" class="text-lg sm:text-xl font-extrabold text-amber-700 mt-0.5 leading-tight">0 Jam</p>
-          <p id="kpiMinTargetHoursSub" class="text-[10px] text-slate-600 mt-0.5 truncate">ROUNDUP(3+((Emp-1)×1.5))</p>
+        <div class="rounded-xl bg-white/95 border border-amber-300 px-3 py-2 shadow-2xs flex flex-col justify-between min-w-0">
+          <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight">Min Target / Mo</span>
+          <div id="kpiMinTargetHours" class="text-sm xl:text-[15px] font-extrabold text-amber-700 mt-1 leading-snug flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span class="whitespace-nowrap">T:0j</span>
+            <span class="text-amber-500">•</span>
+            <span class="whitespace-nowrap">R:0j</span>
+          </div>
+          <div id="kpiMinTargetHoursSub" class="text-[10px] text-slate-600 mt-1 leading-tight break-words">
+            <span class="font-bold text-slate-700 block">Inti 0j</span>
+            <span class="text-slate-500 block">0 Store • Other T opsional</span>
+          </div>
         </div>
         <div class="col-span-2 sm:col-span-2 lg:col-span-1 rounded-xl bg-white/95 border-2 border-emerald-400 px-3 py-2 shadow-2xs">
           <span class="text-[10px] font-extrabold uppercase text-slate-500 block leading-tight truncate">Achievement (%)</span>
@@ -2400,10 +2489,55 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       }, 650);
     }
 
-    async function syncWithGasBackend() {
+    let splashIntervalId = null;
+
+    function updateSplashProgress(pct, label) {
+      const bar = document.getElementById('splashProgressBar');
+      const pctEl = document.getElementById('splashPercentText');
+      const lblEl = document.getElementById('splashStatusLabel');
+      if (bar) bar.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (lblEl && label) lblEl.textContent = label;
+    }
+
+    function openAppFromSplashGate() {
+      if (splashIntervalId) {
+        clearInterval(splashIntervalId);
+        splashIntervalId = null;
+      }
+      const gate = document.getElementById('appSplashGate');
+      if (gate && !gate.classList.contains('splash-hidden')) {
+        updateSplashProgress(100, 'Data siap! Membuka aplikasi...');
+        setTimeout(() => {
+          gate.classList.add('splash-hidden');
+          document.body.classList.remove('overflow-hidden');
+        }, 280);
+      }
+    }
+
+    async function syncWithGasBackend(isInitialGate = false) {
       if (isSyncActive) return;
       isSyncActive = true;
       const startTime = startSyncProgressBar();
+
+      if (isInitialGate) {
+        const actionRow = document.getElementById('splashActionRow');
+        const spinner = document.getElementById('splashSpinnerIcon');
+        if (actionRow) actionRow.classList.add('hidden');
+        if (spinner) spinner.classList.remove('hidden');
+        let sPct = 18;
+        updateSplashProgress(sPct, 'Menghubungkan & mengambil data...');
+        if (splashIntervalId) clearInterval(splashIntervalId);
+        splashIntervalId = setInterval(() => {
+          if (sPct < 88) {
+            sPct = Math.min(88, sPct + (sPct < 55 ? 7 : 3));
+            const msg = sPct < 50
+              ? 'Mengambil Master Karyawan & Store...'
+              : 'Memuat data Plan & Result...';
+            updateSplashProgress(sPct, msg);
+          }
+        }, 180);
+      }
 
       try {
         const sep = DEFAULT_GAS_URL.includes('?') ? '&' : '?';
@@ -2414,6 +2548,10 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         if (!data || data.ok === false) throw new Error('Respons tidak valid');
+
+        if (isInitialGate) {
+          updateSplashProgress(92, 'Menyusun tampilan dashboard...');
+        }
 
         const rawSubmissions = Array.isArray(data.submissions)
           ? data.submissions
@@ -2436,9 +2574,29 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
 
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
+        if (isInitialGate) {
+          openAppFromSplashGate();
+        }
       } catch (err) {
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
+        if (isInitialGate) {
+          if (splashIntervalId) {
+            clearInterval(splashIntervalId);
+            splashIntervalId = null;
+          }
+          const hasCache = pnrRecords.length > 0 || masterEmployees.length > FALLBACK_EMPLOYEES.length;
+          if (hasCache) {
+            updateSplashProgress(100, 'Memuat dari penyimpanan lokal...');
+            openAppFromSplashGate();
+          } else {
+            const spinner = document.getElementById('splashSpinnerIcon');
+            const actionRow = document.getElementById('splashActionRow');
+            if (spinner) spinner.classList.add('hidden');
+            updateSplashProgress(100, 'Gagal terhubung ke server.');
+            if (actionRow) actionRow.classList.remove('hidden');
+          }
+        }
       } finally {
         isSyncActive = false;
       }
@@ -2865,6 +3023,16 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       document.getElementById('planningNoUploadNotice').classList.toggle('hidden', !isPlanning);
       document.getElementById('evidenceUploadSection').classList.toggle('hidden', isPlanning);
       document.getElementById('trainingReqStar').classList.toggle('hidden', isPlanning);
+
+      document.getElementById('preScoreFieldWrapper')?.classList.toggle('hidden', isPlanning);
+      document.getElementById('postScoreFieldWrapper')?.classList.toggle('hidden', isPlanning);
+      document.getElementById('scoreGainSummaryWrapper')?.classList.toggle('hidden', isPlanning);
+
+      const statusGrid = document.getElementById('statusScoreGrid');
+      if (statusGrid) {
+        statusGrid.classList.toggle('md:grid-cols-3', !isPlanning);
+        statusGrid.classList.toggle('md:grid-cols-1', isPlanning);
+      }
 
       if (isPlanning) {
         clearUploadedPhoto('training');
@@ -4330,8 +4498,8 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       });
 
       const storeTrainerStoreCount = scopedStoresWithTrainer.length;
-      document.getElementById('kpiMinTargetHours').textContent = `T:${totalTrainingTargetHours}j • R:${totalRoleplayTargetHours}j`;
-      document.getElementById('kpiMinTargetHoursSub').textContent = `Inti ${totalMinTargetHours}j (${storeTrainerStoreCount} Store • Other T opsional)`;
+      document.getElementById('kpiMinTargetHours').innerHTML = `<span class="whitespace-nowrap">T:${totalTrainingTargetHours}j</span><span class="text-amber-500">•</span><span class="whitespace-nowrap">R:${totalRoleplayTargetHours}j</span>`;
+      document.getElementById('kpiMinTargetHoursSub').innerHTML = `<span class="font-bold text-slate-700 block">Inti ${totalMinTargetHours}j</span><span class="text-slate-500 block">${storeTrainerStoreCount} Store • Other T opsional</span>`;
       const rangeSummaryEl = document.getElementById('kpiTargetRangeSummary');
       if (rangeSummaryEl) {
         rangeSummaryEl.textContent = `Target Inti: Training ${totalTrainingTargetHours}j (3j/store) + Roleplay ${totalRoleplayTargetHours}j (Emp×1,5j) = ${totalMinTargetHours}j • Other Training Opsional (Tetap Terhitung) • Roleplay Kurang: ${storesRoleplayShortCount} Store`;
@@ -5760,6 +5928,13 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         storeCode: rec.storeCode || extractStoreCode(rec.store)
       }));
 
+      document.getElementById('btnSplashRetry')?.addEventListener('click', () => {
+        syncWithGasBackend(true);
+      });
+      document.getElementById('btnSplashContinueOffline')?.addEventListener('click', () => {
+        openAppFromSplashGate();
+      });
+
       bindAllEvents();
       setDefaultTrainingDateInput();
       handleModuleChange();
@@ -5768,7 +5943,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       updateScoreGainPreview();
       refreshNeonHighlights();
       refreshAllDynamicViews();
-      syncWithGasBackend();
+      syncWithGasBackend(true);
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
