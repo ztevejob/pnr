@@ -190,27 +190,95 @@
     .splash-logo-pulse {
       animation: splashPulseRing 2.2s infinite ease-in-out;
     }
-    .splash-enter-btn {
-      background: linear-gradient(115deg, #a7f3d0 0%, #ffffff 24%, #6ee7b7 48%, #bae6fd 72%, #a7f3d0 100%);
-      background-size: 220% 100%;
-      border: 1px solid rgba(255,255,255,.9);
-      animation: splashShine 2.4s ease-in-out infinite, splashEnterPop .55s cubic-bezier(.2,1.5,.4,1) both;
+
+    /* Tombol Masuk Bergaya Kartun Mengkilap (Glossy Juicy Cartoon Button) */
+    @keyframes cartoonPopIn {
+      0% { opacity: 0; transform: scale(0.45) translateY(14px); }
+      65% { opacity: 1; transform: scale(1.08) translateY(-3px); }
+      85% { transform: scale(0.97) translateY(1px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .splash-enter-btn::before {
-      content: "";
+    @keyframes cartoonGlossSweep {
+      0% { transform: translateX(-140%) skewX(-24deg); }
+      38%, 100% { transform: translateX(260%) skewX(-24deg); }
+    }
+    @keyframes cartoonGentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .btn-cartoon-enter {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.9rem 2.35rem;
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(6, 78, 59, 0.65), 0 3px 8px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(180deg, #34d399 0%, #10b981 48%, #059669 100%);
+      border: 3.5px solid #ecfdf5;
+      box-shadow:
+        0 7px 0 #065f46,
+        0 12px 24px rgba(0, 0, 0, 0.42),
+        inset 0 4px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 8px rgba(4, 120, 87, 0.55);
+      cursor: pointer;
+      user-select: none;
+      animation:
+        cartoonPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        cartoonGentleFloat 2.4s ease-in-out 0.6s infinite;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-cartoon-enter::before {
+      content: '';
       position: absolute;
-      top: -40%;
-      left: -55%;
-      width: 38%;
-      height: 180%;
-      transform: rotate(22deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.9), transparent);
-      animation: splashSweep 2.2s ease-in-out infinite;
+      top: 4px;
+      left: 12%;
+      right: 12%;
+      height: 40%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
     }
-    .splash-enter-btn:hover { transform: translateY(-2px) scale(1.035); box-shadow: 0 12px 32px rgba(16,185,129,.35); }
-    @keyframes splashShine { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    @keyframes splashSweep { 0% { left: -55%; } 65%,100% { left: 130%; } }
-    @keyframes splashEnterPop { from { opacity: 0; transform: translateY(12px) scale(.88); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .btn-cartoon-enter::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 38%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+      animation: cartoonGlossSweep 3.2s ease-in-out 0.8s infinite;
+      pointer-events: none;
+    }
+
+    .btn-cartoon-enter:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 9px 0 #065f46,
+        0 16px 28px rgba(16, 185, 129, 0.45),
+        inset 0 4px 8px rgba(255, 255, 255, 0.8),
+        inset 0 -4px 8px rgba(4, 120, 87, 0.55);
+    }
+
+    .btn-cartoon-enter:active {
+      animation: none;
+      transform: translateY(5px) scale(0.97);
+      box-shadow:
+        0 2px 0 #065f46,
+        0 5px 12px rgba(0, 0, 0, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
   </style>
 </head>
 <body class="pb-24 md:pb-12 overflow-hidden">
@@ -234,16 +302,11 @@
       <p class="text-xs sm:text-sm font-medium text-slate-200/90 mt-2 max-w-sm">
         Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
       </p>
-      <div class="mt-4 max-w-sm space-y-1.5 text-[11px] sm:text-xs leading-relaxed text-slate-200/90">
-        <p class="font-semibold text-white">Selamat datang di ruang kendali Plan And Result.</p>
-        <p>Siapkan rencana, pantau realisasi, dan dokumentasikan setiap proses pembelajaran dengan lebih terarah.</p>
-        <p class="text-emerald-200">Sedang menyiapkan data dan menyelaraskan dashboard. Mohon tunggu sebentar.</p>
-      </div>
 
-      <!-- Progress Bar & Status Fetch -->
+      <!-- Progress Bar, Countdown & Status Fetch -->
       <div class="w-full max-w-sm mt-8 space-y-2.5">
-        <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden border border-white/20 p-0.5">
-          <div id="splashProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-orange-400 transition-all duration-200" style="width: 15%;"></div>
+        <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden border border-white/20 p-0.5">
+          <div id="splashProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-orange-400 transition-all duration-150 ease-out" style="width: 4%;"></div>
         </div>
         <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-200">
           <span id="splashStatusText" class="flex items-center gap-2 min-w-0 flex-1 text-left">
@@ -251,22 +314,26 @@
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
               <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
             </svg>
-            <span id="splashStatusLabel" class="truncate">Menghubungkan &amp; mengambil data...</span>
+            <span id="splashStatusLabel" class="truncate">Menyiapkan koneksi ke server...</span>
           </span>
-          <span class="shrink-0 flex items-center gap-2">
-            <span id="splashElapsedText" class="tabular-nums text-slate-300">0.0 dtk</span>
-            <span id="splashPercentText" class="tabular-nums text-emerald-300">15%</span>
-          </span>
+          <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
+            <span id="splashCountdownText" class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-amber-300 text-[10px] font-extrabold">~6d</span>
+            <span id="splashPercentText" class="text-emerald-300 font-extrabold min-w-[34px] text-right">4%</span>
+          </div>
         </div>
       </div>
 
-      <div id="splashEnterWrap" class="hidden mt-6">
-        <button id="btnSplashEnter" type="button" class="splash-enter-btn group relative overflow-hidden px-8 py-3 rounded-2xl text-sm font-extrabold text-emerald-950 shadow-xl transition-all">
-          <span class="relative z-10 flex items-center justify-center gap-2">
-            <span class="text-lg">✨</span> Masuk ke Dashboard <span class="text-lg">🚀</span>
-          </span>
+      <!-- Tombol Masuk Kartun Mengkilap (Muncul setelah loading 100%) -->
+      <div id="splashEnterReadyRow" class="hidden mt-6 flex flex-col items-center gap-2">
+        <button id="btnSplashEnterApp" type="button" class="btn-cartoon-enter">
+          <span>MASUK SEKARANG</span>
+          <svg class="w-5 h-5 drop-shadow-xs" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
         </button>
-        <p class="text-[10px] text-emerald-100/80 mt-2">Semua siap. Klik tombol untuk mulai.</p>
+        <span class="text-[11px] font-semibold text-emerald-200/90">
+          Klik tombol di atas untuk mulai menggunakan aplikasi
+        </span>
       </div>
 
       <!-- Tombol Fallback jika koneksi lambat / offline -->
@@ -278,31 +345,46 @@
           Masuk dengan Data Cache
         </button>
       </div>
+
+      <!-- Atribusi pada Splash Screen -->
+      <div class="mt-9 pt-4 border-t border-white/15 w-full text-center space-y-1">
+        <p class="text-[11px] sm:text-xs font-bold text-slate-200">
+          Concept &amp; Curation by <span class="text-emerald-300 font-extrabold">Novi Riyanto</span> | Developed in collaboration with <span class="text-sky-300 font-extrabold">Gemini AI</span>
+        </p>
+        <p class="text-[10px] text-slate-300/80 leading-relaxed">
+          Plan And Result • Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel • Kesalahan submit? Hubungi <strong class="text-amber-300">Trainer Region</strong> masing-masing untuk revisi.
+        </p>
+      </div>
     </div>
   </div>
 
-  <!-- Header Navigasi Utama (Satu Baris dengan Tombol Sync Lebar Tetap 118px) -->
-  <header class="sticky top-0 z-40 bg-white border-b border-emerald-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 flex-nowrap">
-      <!-- Logo Brand, Judul & Subjudul -->
-      <div class="flex items-center gap-2.5 min-w-0 shrink">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center text-white shadow-md shrink-0">
+  <!-- Header Navigasi Utama (Responsif: 2 Baris Rapi di Handphone agar Banner Tidak Tertutup Tombol) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <!-- Baris 1 (Mobile) / Kiri (Desktop): Logo Brand, Judul & Subjudul Penuh -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 flex items-center justify-center text-white shadow-md shrink-0">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <span class="font-display font-extrabold text-base sm:text-xl bg-gradient-to-r from-emerald-700 via-sky-700 to-orange-600 bg-clip-text text-transparent block truncate">
-            Plan And Result
-          </span>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-600 truncate">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-display font-extrabold text-base sm:text-xl leading-tight bg-gradient-to-r from-emerald-700 via-sky-700 to-orange-600 bg-clip-text text-transparent">
+              Plan And Result
+            </span>
+            <span class="sm:hidden px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[9px] font-extrabold tracking-wide">
+              2027
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-600 leading-snug line-clamp-1 sm:truncate">
             Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
           </p>
         </div>
       </div>
 
-      <!-- Navigasi Desktop + Tombol Sync Inline Progress 118px + Syarat & Ketentuan -->
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap shrink-0">
+      <!-- Baris 2 (Mobile) / Kanan (Desktop): Navigasi Desktop + Tombol Sync Data & Syarat & Ketentuan -->
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto pt-1.5 sm:pt-0 border-t border-slate-100 sm:border-t-0 shrink-0">
         <nav aria-label="Navigasi Utama Desktop" class="hidden md:flex items-center flex-nowrap bg-sky-100/90 p-1 rounded-2xl border border-sky-200 shrink-0">
           <button
             id="desktopNavSubmit"
@@ -334,12 +416,12 @@
           </button>
         </nav>
 
-        <!-- Tombol Sync Lebar Tetap 118px dengan Indikator Progres Inline -->
+        <!-- Tombol Sync Responsif (Fleksibel di Mobile, 118px di Desktop) dengan Indikator Progres Inline -->
         <button
           id="btnSyncNowUnified"
           type="button"
           title="Klik untuk sinkronisasi data dengan Google Spreadsheet"
-          class="relative overflow-hidden w-[118px] min-w-[118px] max-w-[118px] h-9 px-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer flex flex-col items-center justify-center shadow-2xs select-none shrink-0">
+          class="relative overflow-hidden flex-1 sm:flex-initial sm:w-[118px] sm:min-w-[118px] sm:max-w-[118px] h-8 sm:h-9 px-2.5 sm:px-2 rounded-xl bg-white hover:bg-sky-50 active:scale-[0.98] text-sky-900 border-2 border-sky-400 transition cursor-pointer flex flex-col items-center justify-center shadow-2xs select-none">
           <div
             id="syncProgressFill"
             class="hidden absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-200/85 via-sky-200/85 to-orange-200/85 transition-all duration-150 pointer-events-none"
@@ -365,7 +447,7 @@
         <button
           id="btnOpenTncHeader"
           type="button"
-          class="px-2.5 sm:px-3 h-9 rounded-xl text-xs font-bold whitespace-nowrap bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer shrink-0">
+          class="flex-1 sm:flex-initial px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl text-[11px] sm:text-xs font-bold whitespace-nowrap bg-white hover:bg-orange-50 text-slate-700 border-2 border-orange-400 transition cursor-pointer flex items-center justify-center">
           Syarat &amp; Ketentuan
         </button>
       </div>
@@ -1620,7 +1702,7 @@
   </div>
 
   <script>
-const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8wawSaIVvvY7ghGSFEhSH5O2hpbug0nJDJqGJ534-2VBw1Z67qrg-bn5mQ/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8wawSaIVvvY7ghGSFEhSH5O2hpbug0nJDJqGJ534-2VBw1Z67qrg-bn5mQ/exec';
     const STORAGE_KEYS = {
       RECORDS: 'pnr2027_records_clean_v13',
       EMPLOYEES: 'pnr2027_employees_clean_v13'
@@ -2450,7 +2532,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
     }
 
     /**
-     * Mulai indikator progres inline di dalam tombol Sync 118px.
+     * Mulai indikator progres inline di dalam tombol Sync.
      */
     function startSyncProgressBar() {
       const fillEl = document.getElementById('syncProgressFill');
@@ -2527,91 +2609,130 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       }, 650);
     }
 
-    let splashIntervalId = null;
-    let splashClockIntervalId = null;
-    let splashStartedAt = 0;
-    const SPLASH_LOADING_MESSAGES = [
-      'Memeriksa koneksi dan menyiapkan ruang kerja...',
-      'Mengambil data perencanaan dan pelaporan...',
-      'Menyelaraskan daftar trainer dan data store...',
-      'Merapikan ringkasan aktivitas pelatihan...',
-      'Menyiapkan galeri dokumentasi dan ringkasan kinerja...',
-      'Hampir selesai. Memastikan semua bagian siap dibuka...'
-    ];
-    let splashMessageIdx = 0;
-    let splashMessageTimerId = null;
+    let splashAnimFrameId = null;
+    let splashCurrentPct = 0;
+    let splashTargetPct = 0;
+    let splashStartTimeMs = 0;
+    const ESTIMATED_LOAD_SECONDS = 6.5;
 
-    function formatSplashElapsed() {
-      const elapsed = splashStartedAt ? (performance.now() - splashStartedAt) / 1000 : 0;
-      const el = document.getElementById('splashElapsedText');
-      if (el) el.textContent = `${elapsed.toFixed(1)} dtk`;
+    function getDynamicSplashMessage(pct, elapsedSec) {
+      if (pct >= 100) return 'Data siap! Silakan klik tombol Masuk.';
+      if (pct >= 90) return 'Menyusun dashboard & matriks toko...';
+      if (elapsedSec > 11) return 'Koneksi agak padat, sabar ya...';
+      if (elapsedSec > 7.5 || pct >= 82) return `Tarik napas... ${Math.round(pct)}% nih, dikit lagi!`;
+      if (pct >= 62) return 'Lagi nyusun puzzle data & jadwal...';
+      if (pct >= 38) return 'Mengambil data Master Karyawan & Sesi...';
+      if (pct >= 18) return 'Menghubungkan ke Google Spreadsheet...';
+      return 'Menyiapkan koneksi ke server...';
     }
 
-    function startSplashClock() {
-      splashStartedAt = performance.now();
-      if (splashClockIntervalId) clearInterval(splashClockIntervalId);
-      formatSplashElapsed();
-      splashClockIntervalId = setInterval(formatSplashElapsed, 100);
-    }
-
-    function stopSplashClock() {
-      formatSplashElapsed();
-      if (splashClockIntervalId) {
-        clearInterval(splashClockIntervalId);
-        splashClockIntervalId = null;
+    function stopSplashLoop() {
+      if (splashAnimFrameId) {
+        cancelAnimationFrame(splashAnimFrameId);
+        splashAnimFrameId = null;
       }
     }
 
-    function stopSplashMessageCycle() {
-      if (splashMessageTimerId) {
-        clearInterval(splashMessageTimerId);
-        splashMessageTimerId = null;
-      }
-    }
+    function startRealisticSplashProgress() {
+      stopSplashLoop();
+      splashStartTimeMs = performance.now();
+      splashCurrentPct = 3;
+      splashTargetPct = 15;
 
-    function startSplashMessageCycle() {
-      stopSplashMessageCycle();
-      splashMessageIdx = 0;
-      const lblEl = document.getElementById('splashStatusLabel');
-      if (lblEl) lblEl.textContent = SPLASH_LOADING_MESSAGES[splashMessageIdx];
-      splashMessageTimerId = setInterval(() => {
-        splashMessageIdx = (splashMessageIdx + 1) % SPLASH_LOADING_MESSAGES.length;
-        const el = document.getElementById('splashStatusLabel');
-        if (el) el.textContent = SPLASH_LOADING_MESSAGES[splashMessageIdx];
-      }, 2800);
-    }
-
-    function updateSplashProgress(pct, label) {
-      const safePct = Math.max(0, Math.min(100, Math.round(pct)));
       const bar = document.getElementById('splashProgressBar');
       const pctEl = document.getElementById('splashPercentText');
       const lblEl = document.getElementById('splashStatusLabel');
-      if (bar) bar.style.width = `${safePct}%`;
-      if (pctEl) pctEl.textContent = `${safePct}%`;
-      if (lblEl && label) lblEl.textContent = label;
+      const cdEl = document.getElementById('splashCountdownText');
+
+      const tick = (now) => {
+        const elapsedSec = (now - splashStartTimeMs) / 1000;
+
+        if (splashTargetPct < 90) {
+          if (elapsedSec < 1.2) {
+            splashTargetPct = 12 + elapsedSec * 22;
+          } else if (elapsedSec < 3.5) {
+            splashTargetPct = 38 + ((elapsedSec - 1.2) / 2.3) * 32;
+          } else if (elapsedSec < 6.5) {
+            splashTargetPct = 70 + ((elapsedSec - 3.5) / 3.0) * 16;
+          } else {
+            splashTargetPct = Math.min(91, 86 + (elapsedSec - 6.5) * 0.45);
+          }
+        }
+
+        const diff = splashTargetPct - splashCurrentPct;
+        if (diff > 0.05) {
+          splashCurrentPct += diff * (splashTargetPct >= 95 ? 0.28 : 0.09);
+        } else {
+          splashCurrentPct = splashTargetPct;
+        }
+
+        const displayPct = Math.min(100, Math.max(1, Math.round(splashCurrentPct)));
+        if (bar) bar.style.width = `${splashCurrentPct.toFixed(1)}%`;
+        if (pctEl) pctEl.textContent = `${displayPct}%`;
+
+        if (cdEl) {
+          if (displayPct >= 96) {
+            cdEl.textContent = '0d';
+          } else {
+            const remaining = Math.max(1, Math.ceil(ESTIMATED_LOAD_SECONDS - elapsedSec));
+            cdEl.textContent = elapsedSec >= ESTIMATED_LOAD_SECONDS ? 'Hampir selesai' : `~${remaining}d`;
+          }
+        }
+
+        if (lblEl) {
+          lblEl.textContent = getDynamicSplashMessage(displayPct, elapsedSec);
+        }
+
+        if (displayPct < 100) {
+          splashAnimFrameId = requestAnimationFrame(tick);
+        }
+      };
+
+      splashAnimFrameId = requestAnimationFrame(tick);
+    }
+
+    function updateSplashProgress(pct, label) {
+      splashTargetPct = Math.max(splashTargetPct, pct);
+      if (pct >= 100) {
+        stopSplashLoop();
+        splashCurrentPct = 100;
+        const bar = document.getElementById('splashProgressBar');
+        const pctEl = document.getElementById('splashPercentText');
+        const lblEl = document.getElementById('splashStatusLabel');
+        const cdEl = document.getElementById('splashCountdownText');
+        if (bar) bar.style.width = '100%';
+        if (pctEl) pctEl.textContent = '100%';
+        if (cdEl) cdEl.textContent = '0d';
+        if (lblEl && label) lblEl.textContent = label;
+      } else if (label) {
+        const lblEl = document.getElementById('splashStatusLabel');
+        if (lblEl) lblEl.textContent = label;
+      }
+    }
+
+    function revealSplashEnterButton(statusMsg = 'Data siap! Silakan klik tombol Masuk.') {
+      stopSplashLoop();
+      updateSplashProgress(100, statusMsg);
+
+      const spinner = document.getElementById('splashSpinnerIcon');
+      const enterRow = document.getElementById('splashEnterReadyRow');
+      const actionRow = document.getElementById('splashActionRow');
+
+      if (spinner) spinner.classList.add('hidden');
+      if (actionRow) actionRow.classList.add('hidden');
+      if (enterRow) enterRow.classList.remove('hidden');
+    }
+
+    function dismissSplashGateToApp() {
+      const gate = document.getElementById('appSplashGate');
+      if (gate && !gate.classList.contains('splash-hidden')) {
+        gate.classList.add('splash-hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
     }
 
     function openAppFromSplashGate() {
-      stopSplashMessageCycle();
-      stopSplashClock();
-      if (splashIntervalId) {
-        clearInterval(splashIntervalId);
-        splashIntervalId = null;
-      }
-      const spinner = document.getElementById('splashSpinnerIcon');
-      const enterWrap = document.getElementById('splashEnterWrap');
-      const actionRow = document.getElementById('splashActionRow');
-      if (spinner) spinner.classList.add('hidden');
-      if (actionRow) actionRow.classList.add('hidden');
-      updateSplashProgress(100, 'Selesai! Dashboard Plan And Result siap digunakan.');
-      if (enterWrap) enterWrap.classList.remove('hidden');
-    }
-
-    function closeSplashAndEnterApp() {
-      const gate = document.getElementById('appSplashGate');
-      if (!gate || gate.classList.contains('splash-hidden')) return;
-      gate.classList.add('splash-hidden');
-      document.body.classList.remove('overflow-hidden');
+      revealSplashEnterButton('Data siap! Silakan klik tombol Masuk.');
     }
 
     async function syncWithGasBackend(isInitialGate = false) {
@@ -2621,21 +2742,12 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
 
       if (isInitialGate) {
         const actionRow = document.getElementById('splashActionRow');
+        const enterRow = document.getElementById('splashEnterReadyRow');
         const spinner = document.getElementById('splashSpinnerIcon');
         if (actionRow) actionRow.classList.add('hidden');
+        if (enterRow) enterRow.classList.add('hidden');
         if (spinner) spinner.classList.remove('hidden');
-        let sPct = 15;
-        startSplashClock();
-        updateSplashProgress(sPct, 'Memulai proses persiapan dashboard...');
-        startSplashMessageCycle();
-        if (splashIntervalId) clearInterval(splashIntervalId);
-        // Progress bergerak berdasarkan waktu nyata, tetapi berhenti di 92% sampai data benar-benar diterima.
-        splashIntervalId = setInterval(() => {
-          const elapsed = (performance.now() - splashStartedAt) / 1000;
-          const timeBasedPct = Math.min(92, 15 + (77 * (1 - Math.exp(-elapsed / 7.5))));
-          sPct = Math.max(sPct, Math.floor(timeBasedPct));
-          updateSplashProgress(sPct);
-        }, 250);
+        startRealisticSplashProgress();
       }
 
       try {
@@ -2649,7 +2761,8 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         if (!data || data.ok === false) throw new Error('Respons tidak valid');
 
         if (isInitialGate) {
-          updateSplashProgress(92, 'Menyusun tampilan dashboard...');
+          splashTargetPct = 95;
+          updateSplashProgress(95, 'Menyusun dashboard & matriks toko...');
         }
 
         const rawSubmissions = Array.isArray(data.submissions)
@@ -2674,26 +2787,22 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
         if (isInitialGate) {
-          openAppFromSplashGate();
+          revealSplashEnterButton('Data siap! Silakan klik tombol Masuk.');
         }
       } catch (err) {
         finishSyncProgressBar(startTime);
         refreshAllDynamicViews();
         if (isInitialGate) {
-          if (splashIntervalId) {
-            clearInterval(splashIntervalId);
-            splashIntervalId = null;
-          }
+          stopSplashLoop();
           const hasCache = pnrRecords.length > 0 || masterEmployees.length > FALLBACK_EMPLOYEES.length;
-          stopSplashMessageCycle();
           if (hasCache) {
-            updateSplashProgress(96, 'Koneksi server belum tersedia. Menyiapkan data tersimpan...');
-            openAppFromSplashGate();
+            revealSplashEnterButton('Data cache siap! Silakan klik tombol Masuk.');
           } else {
-            stopSplashClock();
             const spinner = document.getElementById('splashSpinnerIcon');
             const actionRow = document.getElementById('splashActionRow');
+            const cdEl = document.getElementById('splashCountdownText');
             if (spinner) spinner.classList.add('hidden');
+            if (cdEl) cdEl.textContent = 'Timeout';
             updateSplashProgress(100, 'Gagal terhubung ke server.');
             if (actionRow) actionRow.classList.remove('hidden');
           }
@@ -3891,10 +4000,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       return baseRecords.filter((rec) => String(rec.status || '').trim().toLowerCase() === statusVal.toLowerCase());
     }
 
-    /**
-     * Target Training inti bulanan (patokan 3 jam) dan Target Roleplay inti bulanan (jumlah karyawan x 1,5 jam).
-     * Other Training bersifat opsional (untuk refresh / new staff) dan tetap terakumulasi ke total jam jika diinput.
-     */
     function calculateTrainingCoreTargetHours(totalEmployee) {
       const emp = Number(totalEmployee) || 0;
       return emp > 0 ? 3 : 0;
@@ -3912,7 +4017,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       const roleplayTarget = calculateRoleplayCoreTargetHours(emp);
       const combinedCoreTarget = Number((trainingTarget + roleplayTarget).toFixed(2));
 
-      let trainingHours = 0; // Mandatory + Other Training (tetap dihitung bila dijalankan)
+      let trainingHours = 0;
       let mandatoryHours = 0;
       let otherTrainingHours = 0;
       let roleplayHours = 0;
@@ -3940,7 +4045,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         if (cat === 'ROLEPLAY') {
           roleplayHours = Number((roleplayHours + h).toFixed(2));
           roleplaySessions += 1;
-          // Aturan 1-on-1: alokasikan jam ke peserta tunggal (atau bagi rata jika ada data lama) dengan batas max 1,5 jam/orang
           const recipients = uniquePlist.length > 0 ? uniquePlist : ['__UNASSIGNED__'];
           const sharePerRecipient = h / recipients.length;
           recipients.forEach((rk) => {
@@ -3967,7 +4071,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       const roleplayGapHours = Number(Math.max(0, roleplayTarget - cappedRoleplayEffectiveHours).toFixed(2));
       const trainingGapHours = Number(Math.max(0, trainingTarget - trainingHours).toFixed(2));
 
-      // Achievement inti menyeimbangkan jalur Training (3j) dan Roleplay (Emp * 1.5j, max 1,5j/orang 1-on-1)
       const coreAchievedForScore = Math.min(trainingHours, trainingTarget) + Math.min(cappedRoleplayEffectiveHours, roleplayTarget);
       const coreAchievementPct = combinedCoreTarget > 0
         ? Math.round((coreAchievedForScore / combinedCoreTarget) * 100)
@@ -4017,9 +4120,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       scoreEffectiveness: null
     };
 
-    /**
-     * Render 4 chart eksekutif manajemen pada tab Ringkasan Kinerja sesuai filter aktif.
-     */
     function upsertChartInstance(key, canvasId, buildConfig) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
@@ -4036,9 +4136,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       }
     }
 
-    /**
-     * Render 4 chart eksekutif manajemen pada tab Ringkasan Kinerja sesuai filter aktif.
-     */
     function renderManagementCharts(records, baseRecords, storeDir, trRegVal, storeVal, modVal, statusVal, recordsByStoreBucket) {
       if (typeof Chart === 'undefined') return;
       const chartPlugins = typeof ChartDataLabels !== 'undefined' ? [ChartDataLabels] : [];
@@ -4046,7 +4143,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       const allStores = Array.from(storeDir.values());
       const bucketRecsMap = recordsByStoreBucket || new Map();
 
-      // --- 1. Chart Realisasi Jam vs Min Target per Trainer Region ---
       const regionMap = new Map();
       allStores.forEach((s) => {
         if (s.storeTrainers.length === 0) return;
@@ -4138,7 +4234,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         }
       }));
 
-      // --- 2. Chart Tren Bulanan Jam & Jumlah Sesi ---
       const selectedStoreObj = storeVal !== 'ALL'
         ? allStores.find((s) => s.store === storeVal || normalizeKeyText(s.store) === normalizeKeyText(storeVal))
         : null;
@@ -4247,7 +4342,6 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         }
       }));
 
-      // --- 3. Chart Komposisi Materi & 4. Efektivitas Skor dalam 1x pass ---
       let mandHours = 0, trainHours = 0, roleHours = 0;
       let mandSess = 0, trainSess = 0, roleSess = 0;
       const scoreAcc = {
@@ -4320,8 +4414,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
                 const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
                 if (total <= 0 || val <= 0) return '';
                 const pct = Math.round((val / total) * 100);
-                return `${val}j
-(${pct}%)`;
+                return `${val}j\n(${pct}%)`;
               }
             },
             tooltip: {
@@ -4386,8 +4479,8 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
             {
               label: 'Avg Post-Test',
               data: postAvgs,
-              backgroundColor: 'rgba(99, 102, 241, 0.88)',
-              borderColor: '#4f46e5',
+              backgroundColor: 'rgba(16, 185, 129, 0.88)',
+              borderColor: '#059669',
               borderWidth: 1.5,
               borderRadius: 6
             }
@@ -4410,1569 +4503,952 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
             },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}`
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y} Poin`
               }
             }
           },
           scales: {
             x: { ticks: { font: { size: 10, weight: 'bold' } }, grid: { display: false } },
-            y: { beginAtZero: true, max: 112, ticks: { stepSize: 20, font: { size: 10 } }, title: { display: true, text: 'Skor (0-100)', font: { size: 10, weight: 'bold' } } }
+            y: { beginAtZero: true, max: 110, ticks: { font: { size: 10 }, stepSize: 20 }, title: { display: true, text: 'Skor (0-100)', font: { size: 10, weight: 'bold' } } }
           }
         }
       }));
     }
 
     function renderSummaryDashboard() {
-      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
       const baseRecords = getScopedSummaryBaseRecords();
       const records = getFilteredSummaryRecords();
+      const storeDir = buildStoreDirectory();
       const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
       const storeVal = document.getElementById('summaryFilterStore').value;
       const modVal = document.getElementById('summaryFilterModule').value;
-      const storeDir = buildStoreDirectory();
+      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
+      const monthVal = document.getElementById('summaryFilterMonth').value;
+      const monthCount = monthVal === 'ALL' ? Math.max(1, new Set(pnrRecords.map(extractMonthLabelFromRecord)).size) : 1;
 
-      // Indeks 1x pass: kelompokkan filtered records per bucket toko
-      const recordsByStoreBucket = new Map();
-      records.forEach((r) => {
-        const bKey = getStoreBucketKeyForRecord(r);
-        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
-        recordsByStoreBucket.get(bKey).push(r);
+      const baseByStoreBucket = new Map();
+      baseRecords.forEach((rec) => {
+        const bKey = getStoreBucketKeyForRecord(rec);
+        if (!baseByStoreBucket.has(bKey)) baseByStoreBucket.set(bKey, []);
+        baseByStoreBucket.get(bKey).push(rec);
       });
 
-      renderManagementCharts(records, baseRecords, storeDir, trRegVal, storeVal, modVal, statusVal, recordsByStoreBucket);
+      const recordsByStoreBucket = new Map();
+      records.forEach((rec) => {
+        const bKey = getStoreBucketKeyForRecord(rec);
+        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
+        recordsByStoreBucket.get(bKey).push(rec);
+      });
 
-      const allDelivered = [];
-      const allPlanned = [];
-      let deliveredHoursRaw = 0;
-      let plannedHoursRaw = 0;
-      let allStatusHoursRaw = 0;
+      let deliveredBaseCount = 0;
+      let deliveredBaseHours = 0;
+      let planningBaseCount = 0;
+      let planningBaseHours = 0;
+      let totalBaseHours = 0;
 
       baseRecords.forEach((r) => {
-        const h = Number(r.hours) || 0;
-        allStatusHoursRaw += h;
         const st = String(r.status || '').trim().toLowerCase();
+        const h = Number(r.hours) || 0;
+        totalBaseHours += h;
         if (st === 'delivered') {
-          allDelivered.push(r);
-          deliveredHoursRaw += h;
+          deliveredBaseCount += 1;
+          deliveredBaseHours += h;
         } else if (st === 'planning') {
-          allPlanned.push(r);
-          plannedHoursRaw += h;
+          planningBaseCount += 1;
+          planningBaseHours += h;
         }
       });
 
-      const deliveredHours = Number(deliveredHoursRaw.toFixed(2));
-      const plannedHours = Number(plannedHoursRaw.toFixed(2));
-      const allStatusHours = Number(allStatusHoursRaw.toFixed(2));
+      deliveredBaseHours = Number(deliveredBaseHours.toFixed(2));
+      planningBaseHours = Number(planningBaseHours.toFixed(2));
+      totalBaseHours = Number(totalBaseHours.toFixed(2));
 
-      const statusActiveBadge = document.getElementById('summaryStatusActiveBadge');
-      if (statusActiveBadge) {
-        const labelText = statusVal === 'ALL' ? 'Semua Status' : statusVal;
-        statusActiveBadge.textContent = `Filter Aktif: ${labelText}`;
-        statusActiveBadge.className = statusVal === 'Delivered'
-          ? 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px]'
-          : (statusVal === 'Planning'
-            ? 'px-2.5 py-0.5 rounded-full bg-orange-500 text-white font-extrabold text-[10px]'
-            : 'px-2.5 py-0.5 rounded-full bg-sky-600 text-white font-extrabold text-[10px]');
+      const activeBadgeEl = document.getElementById('summaryStatusActiveBadge');
+      if (activeBadgeEl) {
+        activeBadgeEl.textContent = statusVal === 'ALL'
+          ? 'Filter Aktif: Semua Status'
+          : `Filter Aktif: ${statusVal}`;
+        activeBadgeEl.className = statusVal === 'Planning'
+          ? 'px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-extrabold text-[10px]'
+          : (statusVal === 'ALL'
+            ? 'px-2.5 py-0.5 rounded-full bg-sky-700 text-white font-extrabold text-[10px]'
+            : 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px]');
       }
 
-      const statusBreakdownEl = document.getElementById('summaryStatusBreakdownBadges');
-      if (statusBreakdownEl) {
-        statusBreakdownEl.innerHTML = `
-          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border ${statusVal === 'Delivered' ? 'border-emerald-500 ring-1 ring-emerald-400' : 'border-emerald-200'}">
-            ✓ Delivered: ${allDelivered.length} Sesi (${deliveredHours} Jam)
+      const breakdownBadgesEl = document.getElementById('summaryStatusBreakdownBadges');
+      if (breakdownBadgesEl) {
+        breakdownBadgesEl.innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300">
+            ✓ Delivered: ${deliveredBaseCount} Sesi (${deliveredBaseHours} Jam)
           </span>
-          <span class="px-2.5 py-0.5 rounded-lg bg-orange-50 text-orange-800 border ${statusVal === 'Planning' ? 'border-orange-500 ring-1 ring-orange-400' : 'border-orange-200'}">
-            📅 Planning: ${allPlanned.length} Sesi (${plannedHours} Jam)
+          <span class="px-2.5 py-0.5 rounded-lg bg-orange-50 text-orange-800 border border-orange-300">
+            📅 Planning: ${planningBaseCount} Sesi (${planningBaseHours} Jam)
           </span>
-          <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-900 border ${statusVal === 'ALL' ? 'border-sky-500 ring-1 ring-sky-400' : 'border-sky-200'}">
-            Total Semua Status: ${baseRecords.length} Sesi (${allStatusHours} Jam)
+          <span class="px-2.5 py-0.5 rounded-lg bg-sky-50 text-sky-900 border border-sky-300">
+            Total Semua Status: ${baseRecords.length} Sesi (${totalBaseHours} Jam)
           </span>
         `;
       }
 
-      const totalSessionsCount = records.length;
-      document.getElementById('kpiTotalSessions').textContent = `${totalSessionsCount}`;
-      document.getElementById('kpiTotalSessionsSub').textContent = statusVal === 'ALL'
-        ? `${allDelivered.length} Delivered • ${allPlanned.length} Plan`
-        : `Status: ${statusVal}`;
-
-      let mandSessCount = 0, trainSessCount = 0, roleSessCount = 0;
-      const mandTopicSet = new Set();
-      const trainTopicSet = new Set();
-      const roleTopicSet = new Set();
-      let totalHoursRaw = 0;
-      let totalTrained = 0;
+      let mandatoryCount = 0;
+      let otherTrainingCount = 0;
+      let otherRoleplayCount = 0;
+      let totalHours = 0;
 
       records.forEach((r) => {
         const cat = classifyTopicCategory(r);
-        if (cat === 'MANDATORY') {
-          mandSessCount += 1;
-          if (r.topic) mandTopicSet.add(r.topic);
-        } else if (cat === 'ROLEPLAY') {
-          roleSessCount += 1;
-          if (r.topic) roleTopicSet.add(r.topic);
-        } else {
-          trainSessCount += 1;
-          if (r.topic) trainTopicSet.add(r.topic);
-        }
-        totalHoursRaw += Number(r.hours) || 0;
-        totalTrained += Number(r.totalStaffTrained) || 0;
+        if (cat === 'MANDATORY') mandatoryCount += 1;
+        else if (cat === 'ROLEPLAY') otherRoleplayCount += 1;
+        else otherTrainingCount += 1;
+        totalHours += Number(r.hours) || 0;
       });
+      totalHours = Number(totalHours.toFixed(2));
 
-      document.getElementById('kpiTopicMandatory').textContent = `${mandTopicSet.size}`;
-      document.getElementById('kpiTopicMandatorySub').textContent = `${mandSessCount} Sesi Mandatory`;
-
-      document.getElementById('kpiTopicOtherTraining').textContent = `${trainTopicSet.size}`;
-      document.getElementById('kpiTopicOtherTrainingSub').textContent = `${trainSessCount} Sesi Other Training`;
-
-      document.getElementById('kpiTopicOtherRoleplay').textContent = `${roleTopicSet.size}`;
-      document.getElementById('kpiTopicOtherRoleplaySub').textContent = `${roleSessCount} Sesi Roleplay`;
-
-      const totalHours = Number(totalHoursRaw.toFixed(2));
-      document.getElementById('kpiTotalHours').textContent = `${totalHours} Jam`;
-      document.getElementById('kpiTotalHoursSub').textContent = `${totalTrained} Peserta Terlatih`;
-
-      const scopedStoresWithTrainer = [];
-      const storesWithoutTrainer = [];
-      storeDir.forEach((s) => {
-        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return;
-        if (storeVal !== 'ALL' && s.store !== storeVal) return;
-        if (s.storeTrainers.length > 0) scopedStoresWithTrainer.push(s);
-        else storesWithoutTrainer.push(s);
-      });
-
-      let totalMinTargetHours = 0;
-      let totalMaxTargetHours = 0;
-      let totalTrainingTargetHours = 0;
-      let totalRoleplayTargetHours = 0;
-      let totalCoreAchievedHours = 0;
-      let storesRoleplayShortCount = 0;
-
-      const recapRows = [];
-      const claimedRecordIds = new Set();
-      const zeroStores = [];
-
-      scopedStoresWithTrainer.forEach((s) => {
-        const matchedRecs = recordsByStoreBucket.get(s._bucketKey) || [];
-        if (matchedRecs.length === 0) zeroStores.push(s);
-
-        let latestEmp = 0;
-        let mandatoryCount = 0;
-        let otherTrainCount = 0;
-        let roleplayCount = 0;
-        let hoursRaw = 0;
-
-        matchedRecs.forEach((r) => {
-          claimedRecordIds.add(r.id);
-          if (!latestEmp && Number(r.totalEmployee) > 0) latestEmp = Number(r.totalEmployee);
-          const cat = classifyTopicCategory(r);
-          if (cat === 'MANDATORY') mandatoryCount += 1;
-          else if (cat === 'ROLEPLAY') roleplayCount += 1;
-          else otherTrainCount += 1;
-          hoursRaw += Number(r.hours) || 0;
-        });
-
-        const empCount = s.headcount > 0 ? s.headcount : latestEmp;
-        const coreInfo = calculateStoreCoreTargetSummary(empCount, matchedRecs);
-        const minTarget = coreInfo.combinedCoreTarget;
-        const maxTarget = calculateStoreMaxTargetHours(empCount);
-
-        totalTrainingTargetHours += coreInfo.trainingTarget;
-        totalRoleplayTargetHours = Number((totalRoleplayTargetHours + coreInfo.roleplayTarget).toFixed(2));
-        totalMinTargetHours = Number((totalMinTargetHours + minTarget).toFixed(2));
-        totalMaxTargetHours += maxTarget;
-        totalCoreAchievedHours = Number((totalCoreAchievedHours + Math.min(coreInfo.trainingHours, coreInfo.trainingTarget) + Math.min(coreInfo.cappedRoleplayEffectiveHours, coreInfo.roleplayTarget)).toFixed(2));
-        if (coreInfo.roleplayGapHours > 0) storesRoleplayShortCount += 1;
-
-        recapRows.push({
-          store: s.store,
-          trainerName: s.storeTrainers.join(', '),
-          empCount,
-          sessions: matchedRecs.length,
-          mandatoryCount,
-          otherTrainCount,
-          roleplayCount,
-          hours: Number(hoursRaw.toFixed(2)),
-          minTargetHours: minTarget,
-          maxTargetHours: maxTarget
-        });
-      });
-
-      const storeTrainerStoreCount = scopedStoresWithTrainer.length;
-      document.getElementById('kpiMinTargetHours').innerHTML = `<span class="whitespace-nowrap">T:${totalTrainingTargetHours}j</span><span class="text-amber-500">•</span><span class="whitespace-nowrap">R:${totalRoleplayTargetHours}j</span>`;
-      document.getElementById('kpiMinTargetHoursSub').innerHTML = `<span class="font-bold text-slate-700 block">Inti ${totalMinTargetHours}j</span><span class="text-slate-500 block">${storeTrainerStoreCount} Store • Other T opsional</span>`;
-      const rangeSummaryEl = document.getElementById('kpiTargetRangeSummary');
-      if (rangeSummaryEl) {
-        rangeSummaryEl.textContent = `Target Inti: Training ${totalTrainingTargetHours}j (3j/store) + Roleplay ${totalRoleplayTargetHours}j (Emp×1,5j) = ${totalMinTargetHours}j • Other Training Opsional (Tetap Terhitung) • Roleplay Kurang: ${storesRoleplayShortCount} Store`;
-      }
-
-      const achievementPct = totalMinTargetHours > 0
-        ? Math.round((totalCoreAchievedHours / totalMinTargetHours) * 100)
-        : 0;
-      document.getElementById('kpiAchievementPct').textContent = `${achievementPct}%`;
-      document.getElementById('kpiAchievementSub').textContent = `Inti ${totalCoreAchievedHours}/${totalMinTargetHours}j • Total ${totalHours}j`;
-      document.getElementById('summaryStoreTrainerCountBadge').textContent = `${storeTrainerStoreCount} Store dengan Store Trainer`;
-
-      const extraMap = new Map();
-      records.forEach((r) => {
-        if (claimedRecordIds.has(r.id)) return;
-        const key = extractStoreCode(r.store) || normalizeKeyText(r.store || r.trainerName || 'Lainnya');
-        if (!extraMap.has(key)) {
-          const empCount = Number(r.totalEmployee) || 0;
-          extraMap.set(key, {
-            store: r.store || '-',
-            trainerName: r.trainerName || '-',
-            empCount,
-            sessions: 0,
-            mandatoryCount: 0,
-            otherTrainCount: 0,
-            roleplayCount: 0,
-            hours: 0,
-            minTargetHours: 0,
-            maxTargetHours: 0
-          });
-        }
-        const entry = extraMap.get(key);
-        entry.sessions += 1;
-        const cat = classifyTopicCategory(r);
-        if (cat === 'MANDATORY') entry.mandatoryCount += 1;
-        else if (cat === 'ROLEPLAY') entry.roleplayCount += 1;
-        else entry.otherTrainCount += 1;
-        entry.hours = Number((entry.hours + (Number(r.hours) || 0)).toFixed(2));
-      });
-      extraMap.forEach((v) => recapRows.push(v));
-
-      const tbody = document.getElementById('summaryStoreRecapBody');
-      recapRows.sort((a, b) => b.hours - a.hours || a.store.localeCompare(b.store));
-      if (!recapRows.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-5 text-center text-xs text-slate-500">Belum ada data pada filter yang dipilih.</td></tr>`;
-      } else {
-        tbody.innerHTML = recapRows.map((row) => {
-          const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
-          const achBadgeClass = ach >= 100
-            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-            : (ach >= 50 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-pink-100 text-pink-800 border-pink-300');
-          return `
-            <tr class="hover:bg-sky-50/50 text-xs">
-              <td class="py-1.5 px-2.5 font-bold text-slate-900 leading-tight">${escapeHtml(row.store)}</td>
-              <td class="py-1.5 px-2.5 font-semibold text-slate-700 leading-tight">${escapeHtml(row.trainerName)}</td>
-              <td class="py-1.5 px-2 text-center font-bold text-slate-700">${row.empCount}</td>
-              <td class="py-1.5 px-2 text-center font-extrabold text-slate-900">${row.sessions}</td>
-              <td class="py-1.5 px-2 text-center font-bold text-[11px] whitespace-nowrap">
-                <span class="text-emerald-700">${row.mandatoryCount}M</span> •
-                <span class="text-sky-700">${row.otherTrainCount}T</span> •
-                <span class="text-orange-600">${row.roleplayCount}R</span>
-              </td>
-              <td class="py-1.5 px-2 text-center font-extrabold text-orange-700 whitespace-nowrap">${row.hours} Jam</td>
-              <td class="py-1.5 px-2 text-center font-extrabold text-amber-800 whitespace-nowrap">${row.minTargetHours} Jam</td>
-              <td class="py-1.5 px-2 text-center font-extrabold text-sky-800 whitespace-nowrap">${row.maxTargetHours} Jam</td>
-              <td class="py-1.5 px-2 text-center">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${achBadgeClass}">${ach}%</span>
-              </td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      const pendingListEl = document.getElementById('auditPendingPlanningList');
-      pendingListEl.innerHTML = allPlanned.length
-        ? allPlanned.map((p) => `<div class="p-2 rounded-xl bg-orange-50 border border-orange-200 font-semibold">${escapeHtml(p.store)} • ${escapeHtml(p.topic)} (${escapeHtml(p.trainerName)})</div>`).join('')
-        : `<p class="text-slate-500 italic">Semua sesi pada periode ini sudah berstatus Delivered.</p>`;
-
-      window.__latestZeroActivityStores = zeroStores;
-      const zeroListEl = document.getElementById('auditZeroActivityList');
-      zeroListEl.innerHTML = zeroStores.length
-        ? zeroStores.map((s) => `<div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 font-semibold">${escapeHtml(s.store)} <span class="text-slate-500 font-normal">(${escapeHtml(s.storeTrainers.join(', '))})</span></div>`).join('')
-        : `<p class="text-slate-500 italic">Seluruh Store dengan Store Trainer telah memiliki aktivitas.</p>`;
-
-      storesWithoutTrainer.sort((a, b) => b.headcount - a.headcount || a.store.localeCompare(b.store));
-      const noTrainerBadge = document.getElementById('auditNoTrainerCountBadge');
-      const noTrainerListEl = document.getElementById('auditNoTrainerList');
-      if (noTrainerBadge) {
-        noTrainerBadge.textContent = `${storesWithoutTrainer.length} Toko`;
-      }
-      if (noTrainerListEl) {
-        noTrainerListEl.innerHTML = storesWithoutTrainer.length
-          ? storesWithoutTrainer.map((s) => {
-              const matchedNoTrainerRecs = recordsByStoreBucket.get(s._bucketKey) || [];
-              const recSummary = matchedNoTrainerRecs.length > 0
-                ? `<span class="text-[10px] font-bold text-pink-700">${matchedNoTrainerRecs.length} sesi</span>`
-                : `<span class="text-[10px] font-semibold text-slate-400">0 sesi</span>`;
-              return `
-                <div class="p-2 rounded-xl bg-pink-50/80 border border-pink-200 flex items-center justify-between gap-2 font-semibold">
-                  <div class="min-w-0">
-                    <div class="truncate text-slate-900">${escapeHtml(s.store)}</div>
-                    <div class="text-[10px] text-slate-500 font-normal truncate">Region: ${escapeHtml(s.trainerRegion || 'Unassigned')} • ${recSummary}</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-md bg-white border border-pink-200 text-pink-800 text-[11px] font-extrabold shrink-0">${s.headcount} Emp</span>
-                </div>
-              `;
-            }).join('')
-          : `<p class="text-slate-500 italic">Semua toko pada cakupan filter ini sudah memiliki Store Trainer.</p>`;
-      }
-    }
-
-    function exportSummaryExcelMatrix() {
-      const quarterKey = document.getElementById('summaryQuarterSelect').value || 'Q4';
-      const monthIndices = QUARTER_MONTH_MAP[quarterKey] || [9, 10, 11];
-      const storeVal = document.getElementById('summaryFilterStore').value;
-      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
-      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
-      const storeDir = buildStoreDirectory();
       const allStores = Array.from(storeDir.values());
-      const selectedStoreObj = storeVal !== 'ALL'
-        ? allStores.find((s) => s.store === storeVal || normalizeKeyText(s.store) === normalizeKeyText(storeVal))
-        : null;
-
-      const scopedRecords = pnrRecords.filter((rec) => {
-        const matchedStore = allStores.find((s) => doesRecordMatchStoreEntry(rec, s));
-        if (trRegVal !== 'ALL' && (matchedStore?.trainerRegion || 'Unassigned') !== trRegVal) return false;
-        if (storeVal !== 'ALL') {
-          const matchesSelected = selectedStoreObj
-            ? doesRecordMatchStoreEntry(rec, selectedStoreObj)
-            : normalizeKeyText(rec.store) === normalizeKeyText(storeVal);
-          if (!matchesSelected) return false;
-        }
-        if (statusVal !== 'ALL' && String(rec.status || '').trim().toLowerCase() !== statusVal.toLowerCase()) return false;
+      const scopedStores = allStores.filter((s) => {
+        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
+        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
         return true;
       });
 
-      const titleScope = storeVal !== 'ALL'
-        ? storeVal
-        : (trRegVal !== 'ALL' ? `Trainer Region ${trRegVal}` : 'All Stores');
-      const statusSuffix = statusVal === 'ALL' ? 'All Status' : statusVal;
+      const storesWithTrainer = scopedStores.filter((s) => s.storeTrainers.length > 0);
+      const storesWithoutTrainer = scopedStores.filter((s) => s.storeTrainers.length === 0);
 
-      const mandatoryRows = [...MATRIX_MANDATORY_TOPICS];
-      const extraMandatory = Array.from(new Set(
-        scopedRecords
-          .filter((r) => r.modules === 'Mandatory' && r.topic)
-          .map((r) => r.topic)
-          .filter((t) => !mandatoryRows.some((m) => normalizeKeyText(m.topic) === normalizeKeyText(t)))
-      ));
-      extraMandatory.forEach((t) => mandatoryRows.push({ topic: t, defaultType: 'In-Store' }));
+      let totalTrainingCoreTargetHours = 0;
+      let totalRoleplayCoreTargetHours = 0;
+      let totalMinTargetHours = 0;
+      let totalMaxTargetHours = 0;
+      let totalCoreAchievedHours = 0;
+      const storeRowsData = [];
 
-      function buildMatrixRowHtml(rowNum, topicName, defaultType, categoryFilter) {
-        const matchingRecs = scopedRecords.filter(
-          (r) => r.modules === categoryFilter && normalizeKeyText(r.topic) === normalizeKeyText(topicName)
-        );
-        let displayType = defaultType;
-        if (matchingRecs.length > 0 && matchingRecs[0].trainingType) {
-          displayType = matchingRecs[0].trainingType === 'In-Store Coaching' ? 'In-Store' : matchingRecs[0].trainingType;
-        }
+      storesWithTrainer.forEach((s) => {
+        const matchedRecs = recordsByStoreBucket.get(s._bucketKey) || [];
+        const baseMatchedRecs = baseByStoreBucket.get(s._bucketKey) || [];
+        const latestRec = baseMatchedRecs.find((r) => Number(r.totalEmployee) > 0);
+        const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
 
-        const monthCells = monthIndices.map((mIdx) => {
-          const mRecs = matchingRecs.filter((r) => extractMonthIndexFromRecord(r) === mIdx);
-          const sessSum = Number(mRecs.reduce((a, r) => a + (Number(r.session) || 0), 0).toFixed(2));
-          const staffSum = mRecs.reduce((a, r) => a + (Number(r.totalStaffTrained) || 0), 0);
-          return `
-            <td style="border:1px solid #64748b;text-align:center;padding:4px 6px;">${sessSum > 0 ? sessSum : ''}</td>
-            <td style="border:1px solid #64748b;text-align:center;padding:4px 6px;">${staffSum > 0 ? staffSum : ''}</td>
-          `;
-        }).join('');
+        const coreSum = calculateStoreCoreTargetSummary(empCount, matchedRecs);
+        const minTarget = Number((coreSum.combinedCoreTarget * monthCount).toFixed(2));
+        const maxTarget = Number((calculateStoreMaxTargetHours(empCount) * monthCount).toFixed(2));
+        const trainTargetPeriod = Number((coreSum.trainingTarget * monthCount).toFixed(2));
+        const roleTargetPeriod = Number((coreSum.roleplayTarget * monthCount).toFixed(2));
 
-        return `
-          <tr>
-            <td style="border:1px solid #64748b;background:#d1d5db;font-weight:bold;text-align:center;padding:4px 6px;">${rowNum}</td>
-            <td style="border:1px solid #64748b;text-align:left;padding:4px 8px;">${escapeHtml(topicName)}</td>
-            <td style="border:1px solid #64748b;text-align:left;padding:4px 8px;">${escapeHtml(displayType)}</td>
-            ${monthCells}
-          </tr>
+        totalTrainingCoreTargetHours += trainTargetPeriod;
+        totalRoleplayCoreTargetHours += roleTargetPeriod;
+        totalMinTargetHours += minTarget;
+        totalMaxTargetHours += maxTarget;
+
+        let mandS = 0, trainS = 0, roleS = 0, hoursSum = 0;
+        matchedRecs.forEach((r) => {
+          const cat = classifyTopicCategory(r);
+          if (cat === 'MANDATORY') mandS += 1;
+          else if (cat === 'ROLEPLAY') roleS += 1;
+          else trainS += 1;
+          hoursSum += Number(r.hours) || 0;
+        });
+        hoursSum = Number(hoursSum.toFixed(2));
+
+        const trainAchievedStore = Math.min(coreSum.trainingHours, trainTargetPeriod);
+        const roleAchievedStore = Math.min(coreSum.cappedRoleplayEffectiveHours, roleTargetPeriod);
+        totalCoreAchievedHours += (trainAchievedStore + roleAchievedStore);
+
+        const achPct = coreSum.coreAchievementPct;
+        storeRowsData.push({
+          ...s,
+          empCount,
+          sessions: matchedRecs.length,
+          mandS,
+          trainS,
+          roleS,
+          hoursSum,
+          minTarget,
+          maxTarget,
+          achPct,
+          coreSum
+        });
+      });
+
+      totalTrainingCoreTargetHours = Number(totalTrainingCoreTargetHours.toFixed(2));
+      totalRoleplayCoreTargetHours = Number(totalRoleplayCoreTargetHours.toFixed(2));
+      totalMinTargetHours = Number(totalMinTargetHours.toFixed(2));
+      totalMaxTargetHours = Number(totalMaxTargetHours.toFixed(2));
+      totalCoreAchievedHours = Number(totalCoreAchievedHours.toFixed(2));
+      const overallAch = totalMinTargetHours > 0 ? Math.round((totalCoreAchievedHours / totalMinTargetHours) * 100) : 0;
+
+      document.getElementById('kpiTotalSessions').textContent = records.length;
+      document.getElementById('kpiTotalSessionsSub').textContent = statusVal === 'ALL' ? 'Semua status' : `Status: ${statusVal}`;
+      document.getElementById('kpiTopicMandatory').textContent = mandatoryCount;
+      document.getElementById('kpiTopicMandatorySub').textContent = `${mandatoryCount} Sesi Mandatory`;
+      document.getElementById('kpiTopicOtherTraining').textContent = otherTrainingCount;
+      document.getElementById('kpiTopicOtherTrainingSub').textContent = `${otherTrainingCount} Sesi Other Training`;
+      document.getElementById('kpiTopicOtherRoleplay').textContent = otherRoleplayCount;
+      document.getElementById('kpiTopicOtherRoleplaySub').textContent = `${otherRoleplayCount} Sesi Roleplay`;
+      document.getElementById('kpiTotalHours').textContent = `${totalHours} Jam`;
+      document.getElementById('kpiTotalHoursSub').textContent = `Dari ${records.length} sesi`;
+
+      const minTargetEl = document.getElementById('kpiMinTargetHours');
+      const minTargetSubEl = document.getElementById('kpiMinTargetHoursSub');
+      if (minTargetEl) {
+        minTargetEl.innerHTML = `
+          <span class="whitespace-nowrap">T:${totalTrainingCoreTargetHours}j</span>
+          <span class="text-amber-500">•</span>
+          <span class="whitespace-nowrap">R:${totalRoleplayCoreTargetHours}j</span>
+        `;
+      }
+      if (minTargetSubEl) {
+        minTargetSubEl.innerHTML = `
+          <span class="font-bold text-slate-700 block">Inti ${totalMinTargetHours}j</span>
+          <span class="text-slate-500 block">${storesWithTrainer.length} Store • Other T opsional</span>
         `;
       }
 
-      const topMonthHeaders = monthIndices.map((mIdx) => `
-        <th colspan="2" style="border:1px solid #475569;background:#a3a3a3;color:#0f172a;font-weight:bold;text-align:center;padding:6px;">
-          ${ENGLISH_MONTHS[mIdx]}
-        </th>
-      `).join('');
+      document.getElementById('kpiAchievementPct').textContent = `${overallAch}%`;
+      document.getElementById('kpiAchievementSub').textContent = `${totalCoreAchievedHours}j / ${totalMinTargetHours}j Inti`;
+      document.getElementById('kpiTargetRangeSummary').textContent = `Target Inti: Training ${totalTrainingCoreTargetHours}j + Roleplay ${totalRoleplayCoreTargetHours}j = ${totalMinTargetHours} Jam • Max Ideal: ${totalMaxTargetHours} Jam (Other Training opsional)`;
+      document.getElementById('summaryStoreTrainerCountBadge').textContent = `${storesWithTrainer.length} Toko dengan Store Trainer`;
 
-      const subMonthHeaders = monthIndices.map(() => `
-        <th style="border:1px solid #475569;background:#a3a3a3;color:#0f172a;font-weight:bold;text-align:center;padding:5px 8px;width:95px;">Total Session</th>
-        <th style="border:1px solid #475569;background:#a3a3a3;color:#0f172a;font-weight:bold;text-align:center;padding:5px 8px;width:115px;">Total Staff Trained</th>
-      `).join('');
-
-      const mandatoryBodyHtml = mandatoryRows
-        .map((item, idx) => buildMatrixRowHtml(idx + 1, item.topic, item.defaultType, 'Mandatory'))
-        .join('');
-
-      const otherBodyHtml = MATRIX_OTHER_TOPICS
-        .map((item, idx) => buildMatrixRowHtml(idx + 1, item.topic, item.defaultType, 'Other'))
-        .join('');
-
-      const excelHtml = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="utf-8" />
-          <style>
-            table { border-collapse: collapse; font-family: Arial, Calibri, sans-serif; font-size: 11pt; }
-          </style>
-        </head>
-        <body>
-          <table>
-            <tr>
-              <td colspan="9" style="text-align:center;font-size:13pt;font-weight:bold;padding:8px;">
-                Apple Mandatory Training Recap ${escapeHtml(titleScope)} (${escapeHtml(statusSuffix)})
+      storeRowsData.sort((a, b) => b.achPct - a.achPct || b.hoursSum - a.hoursSum);
+      const tbody = document.getElementById('summaryStoreRecapBody');
+      if (!storeRowsData.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-5 text-center text-xs text-slate-500 font-semibold">Tidak ada toko dengan Store Trainer pada filter ini.</td></tr>`;
+      } else {
+        tbody.innerHTML = storeRowsData.map((row) => {
+          const cs = row.coreSum;
+          const isComplete = cs && cs.trainingPct >= 100 && cs.roleplayPct >= 100;
+          const badgeCls = isComplete
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+            : (row.achPct >= 60 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-pink-100 text-pink-800 border-pink-300');
+          const breakdownMini = cs
+            ? `<div class="text-[9px] font-bold text-slate-600 mt-0.5 whitespace-nowrap">T:${cs.trainingHours}/${cs.trainingTarget}j • R:${cs.cappedRoleplayEffectiveHours}/${cs.roleplayTarget}j (${cs.coveredRoleplayCount}/${row.empCount})</div>`
+            : '';
+          return `
+            <tr class="hover:bg-sky-50/60">
+              <td class="py-1.5 px-2.5 font-extrabold text-slate-900">
+                ${escapeHtml(row.store)}
+                <span class="block text-[10px] font-semibold text-sky-700">${escapeHtml(row.trainerRegion)}</span>
+              </td>
+              <td class="py-1.5 px-2.5 font-bold text-emerald-800">${escapeHtml(row.storeTrainers.join(', '))}</td>
+              <td class="py-1.5 px-2 text-center font-bold">${row.empCount}</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-sky-700">${row.sessions}</td>
+              <td class="py-1.5 px-2 text-center font-semibold text-slate-700 whitespace-nowrap">${row.mandS} / ${row.trainS} / ${row.roleS}</td>
+              <td class="py-1.5 px-2 text-center font-extrabold text-orange-600 whitespace-nowrap">
+                ${row.hoursSum} Jam
+                ${breakdownMini}
+              </td>
+              <td class="py-1.5 px-2 text-center font-bold text-amber-700 whitespace-nowrap">${row.minTarget} Jam</td>
+              <td class="py-1.5 px-2 text-center font-bold text-slate-700 whitespace-nowrap">${row.maxTarget} Jam</td>
+              <td class="py-1.5 px-2 text-center">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeCls}">
+                  ${row.achPct}%
+                </span>
               </td>
             </tr>
-            <tr>
-              <th rowspan="2" style="border:1px solid #475569;background:#a3a3a3;font-weight:bold;text-align:center;padding:6px;width:45px;">No.</th>
-              <th rowspan="2" style="border:1px solid #475569;background:#a3a3a3;font-weight:bold;text-align:center;padding:6px;width:300px;">Modules</th>
-              <th rowspan="2" style="border:1px solid #475569;background:#a3a3a3;font-weight:bold;text-align:center;padding:6px;width:130px;">Type of Training</th>
-              ${topMonthHeaders}
-            </tr>
-            <tr>
-              ${subMonthHeaders}
-            </tr>
-            ${mandatoryBodyHtml}
-            <tr>
-              <td style="border:1px solid #64748b;background:#d1d5db;font-weight:bold;text-align:center;padding:4px;">${mandatoryRows.length + 1}</td>
-              <td style="border:1px solid #64748b;text-align:right;padding:4px 8px;">0</td>
-              <td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-            </tr>
-            <tr>
-              <td style="border:1px solid #64748b;background:#d1d5db;height:20px;"></td>
-              <td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-            </tr>
-            <tr>
-              <td style="border:1px solid #64748b;background:#d1d5db;"></td>
-              <td style="border:1px solid #64748b;font-weight:bold;padding:5px 8px;">Other Topic</td>
-              <td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-              <td style="border:1px solid #64748b;"></td><td style="border:1px solid #64748b;"></td>
-            </tr>
-            ${otherBodyHtml}
-          </table>
-        </body>
-        </html>
-      `;
-
-      const bom = '\uFEFF';
-      const blob = new Blob([bom + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
-      const filename = `Apple_Mandatory_Training_Recap_${titleScope.replace(/[^a-zA-Z0-9]+/g, '_')}_${statusSuffix.replace(/\s+/g, '_')}_${quarterKey}.xls`;
-      triggerBlobDownload(blob, filename);
-      showBanner('success', 'Export Excel Matrix Recap Berhasil', `File <strong>${escapeHtml(filename)}</strong> untuk kuartal <strong>${quarterKey}</strong> (${escapeHtml(statusSuffix)}) telah diunduh.`);
-    }
-
-    /**
-     * Helper menangkap canvas Chart.js menjadi gambar PNG Data URL beresolusi tinggi dengan latar belakang putih bersih.
-     */
-    function captureChartCanvasAsPng(canvasId) {
-      try {
-        const srcCanvas = document.getElementById(canvasId);
-        if (!srcCanvas || !srcCanvas.width || !srcCanvas.height) return null;
-        const tmpCanvas = document.createElement('canvas');
-        tmpCanvas.width = srcCanvas.width;
-        tmpCanvas.height = srcCanvas.height;
-        const ctx = tmpCanvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, tmpCanvas.width, tmpCanvas.height);
-        ctx.drawImage(srcCanvas, 0, 0);
-        return tmpCanvas.toDataURL('image/png');
-      } catch (err) {
-        console.warn('Gagal menangkap canvas chart:', canvasId, err);
-        return null;
-      }
-    }
-
-    /**
-     * Hasilkan file presentasi PowerPoint asli (.pptx) menggunakan PptxGenJS dengan layout widescreen 16:9,
-     * tangkapan 4 grafik Chart.js pada Slide 1, serta paginasi otomatis untuk tabel Rekap Store & Matriks Harian.
-     */
-    async function exportSummaryPptPresentation() {
-      if (typeof PptxGenJS === 'undefined') {
-        showBanner('error', 'Library PPTX Belum Siap', 'Library PptxGenJS belum termuat. Periksa koneksi internet Anda lalu muat ulang halaman.');
-        return;
+          `;
+        }).join('');
       }
 
+      const pendingPlanning = baseRecords.filter((r) => String(r.status || '').trim().toLowerCase() === 'planning');
+      const zeroActivityStores = storeRowsData.filter((s) => s.sessions === 0);
+
+      document.getElementById('auditPendingPlanningList').innerHTML = pendingPlanning.length
+        ? pendingPlanning.slice(0, 12).map((r) => `<div class="p-1.5 rounded-lg bg-orange-50 border border-orange-200"><strong>${escapeHtml(r.store)}</strong> — ${escapeHtml(r.topic)} (${escapeHtml(r.trainerName)})</div>`).join('')
+        : `<p class="text-emerald-700 font-semibold">Semua rencana telah direalisasikan.</p>`;
+
+      document.getElementById('auditZeroActivityList').innerHTML = zeroActivityStores.length
+        ? zeroActivityStores.map((s) => `<div class="p-1.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong>${escapeHtml(s.store)}</strong> — Trainer: ${escapeHtml(s.storeTrainers.join(', '))}</div>`).join('')
+        : `<p class="text-emerald-700 font-semibold">Seluruh toko dengan Store Trainer memiliki aktivitas.</p>`;
+
+      document.getElementById('auditNoTrainerCountBadge').textContent = `${storesWithoutTrainer.length} Toko`;
+      document.getElementById('auditNoTrainerList').innerHTML = storesWithoutTrainer.length
+        ? storesWithoutTrainer.map((s) => `<div class="p-1.5 rounded-lg bg-pink-50 border border-pink-200"><strong>${escapeHtml(s.store)}</strong> <span class="text-pink-700 font-semibold">(${escapeHtml(s.trainerRegion)} • ${s.headcount} Emp)</span></div>`).join('')
+        : `<p class="text-emerald-700 font-semibold">Seluruh toko telah memiliki Store Trainer.</p>`;
+
+      renderManagementCharts(records, baseRecords, storeDir, trRegVal, storeVal, modVal, statusVal, recordsByStoreBucket);
+    }
+
+    function openWaCopyModal(title, subtitle, previewText, storeCount, isError = false) {
+      const modal = document.getElementById('waCopyPopupModal');
+      const iconEl = document.getElementById('waCopyModalBadgeIcon');
+      const titleEl = document.getElementById('waCopyModalTitle');
+      const subEl = document.getElementById('waCopyModalSubtitle');
+      const pillEl = document.getElementById('waCopyModalCountPill');
+      const previewEl = document.getElementById('waCopyModalPreview');
+      if (!modal) return;
+
+      iconEl.textContent = isError ? '!' : '✓';
+      iconEl.className = isError
+        ? 'w-9 h-9 rounded-2xl bg-amber-500 text-white font-extrabold text-base flex items-center justify-center shrink-0'
+        : 'w-9 h-9 rounded-2xl bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center shrink-0';
+      titleEl.textContent = title;
+      subEl.textContent = subtitle;
+      pillEl.textContent = `${storeCount} Store`;
+      pillEl.className = isError
+        ? 'px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold'
+        : 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold';
+      previewEl.textContent = previewText;
+
+      modal.classList.remove('hidden');
+    }
+
+    function copyZeroActivityStoresForWhatsApp() {
       const baseRecords = getScopedSummaryBaseRecords();
       const records = getFilteredSummaryRecords();
-      const rawPeriodVal = document.getElementById('summaryFilterMonth').value || getCurrentCalendarMonthLabel();
-      const targetPeriodLabel = rawPeriodVal === 'ALL' ? getCurrentCalendarMonthLabel() : rawPeriodVal;
-      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value || 'ALL';
-      const storeVal = document.getElementById('summaryFilterStore').value || 'ALL';
-      const modVal = document.getElementById('summaryFilterModule').value || 'ALL';
-      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
-
-      const delivered = baseRecords.filter((r) => String(r.status || '').trim().toLowerCase() === 'delivered');
-      const planned = baseRecords.filter((r) => String(r.status || '').trim().toLowerCase() === 'planning');
-      const totalSessionsCount = records.length;
-
-      const mandatoryRecs = records.filter((r) => classifyTopicCategory(r) === 'MANDATORY');
-      const otherTrainingRecs = records.filter((r) => classifyTopicCategory(r) === 'TRAINING');
-      const otherRoleplayRecs = records.filter((r) => classifyTopicCategory(r) === 'ROLEPLAY');
-
-      const uniqueMandatoryTopics = new Set(mandatoryRecs.map((r) => r.topic).filter(Boolean)).size;
-      const uniqueOtherTrainingTopics = new Set(otherTrainingRecs.map((r) => r.topic).filter(Boolean)).size;
-      const uniqueOtherRoleplayTopics = new Set(otherRoleplayRecs.map((r) => r.topic).filter(Boolean)).size;
-
-      const totalHours = Number(records.reduce((a, r) => a + (Number(r.hours) || 0), 0).toFixed(2));
-      const totalTrained = records.reduce((a, r) => a + (Number(r.totalStaffTrained) || 0), 0);
-
       const storeDir = buildStoreDirectory();
-      const scopedStoresWithTrainer = Array.from(storeDir.values()).filter((s) => {
+      const trRegVal = document.getElementById('summaryFilterTrainerRegion').value;
+      const storeVal = document.getElementById('summaryFilterStore').value;
+      const statusVal = document.getElementById('summaryFilterStatus')?.value || 'Delivered';
+      const monthVal = document.getElementById('summaryFilterMonth').value;
+      const monthCount = monthVal === 'ALL' ? Math.max(1, new Set(pnrRecords.map(extractMonthLabelFromRecord)).size) : 1;
+
+      const recordsByStoreBucket = new Map();
+      records.forEach((rec) => {
+        const bKey = getStoreBucketKeyForRecord(rec);
+        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
+        recordsByStoreBucket.get(bKey).push(rec);
+      });
+
+      const baseByStoreBucket = new Map();
+      baseRecords.forEach((rec) => {
+        const bKey = getStoreBucketKeyForRecord(rec);
+        if (!baseByStoreBucket.has(bKey)) baseByStoreBucket.set(bKey, []);
+        baseByStoreBucket.get(bKey).push(rec);
+      });
+
+      const scopedStores = Array.from(storeDir.values()).filter((s) => {
         if (s.storeTrainers.length === 0) return false;
         if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
         if (storeVal !== 'ALL' && s.store !== storeVal) return false;
         return true;
       });
 
-      let totalMinTargetHours = 0;
-      let totalMaxTargetHours = 0;
-      const recapRows = [];
-      const claimedRecordIds = new Set();
-
-      scopedStoresWithTrainer.forEach((s) => {
-        const matchedRecs = records.filter((r) => doesRecordMatchStoreEntry(r, s));
-        matchedRecs.forEach((r) => claimedRecordIds.add(r.id));
-        const latestRec = matchedRecs.find((r) => Number(r.totalEmployee) > 0);
-        const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
-        const minTarget = calculateStoreMinTargetHours(empCount);
-        const maxTarget = calculateStoreMaxTargetHours(empCount);
-        totalMinTargetHours += minTarget;
-        totalMaxTargetHours += maxTarget;
-
-        let mandatoryCount = 0;
-        let otherTrainCount = 0;
-        let roleplayCount = 0;
-        let hours = 0;
-        matchedRecs.forEach((r) => {
-          const cat = classifyTopicCategory(r);
-          if (cat === 'MANDATORY') mandatoryCount += 1;
-          else if (cat === 'ROLEPLAY') roleplayCount += 1;
-          else otherTrainCount += 1;
-          hours = Number((hours + (Number(r.hours) || 0)).toFixed(2));
-        });
-
-        recapRows.push({
-          store: s.store,
-          trainerName: s.storeTrainers.join(', '),
-          empCount,
-          sessions: matchedRecs.length,
-          mandatoryCount,
-          otherTrainCount,
-          roleplayCount,
-          hours,
-          minTargetHours: minTarget,
-          maxTargetHours: maxTarget
-        });
+      const zeroActivityStores = scopedStores.filter((s) => {
+        const matched = recordsByStoreBucket.get(s._bucketKey) || [];
+        return matched.length === 0;
       });
 
-      const extraMap = new Map();
-      records.filter((r) => !claimedRecordIds.has(r.id)).forEach((r) => {
-        const key = extractStoreCode(r.store) || normalizeKeyText(r.store || r.trainerName || 'Lainnya');
-        if (!extraMap.has(key)) {
-          const empCount = Number(r.totalEmployee) || 0;
-          extraMap.set(key, {
-            store: r.store || '-',
-            trainerName: r.trainerName || '-',
-            empCount,
-            sessions: 0,
-            mandatoryCount: 0,
-            otherTrainCount: 0,
-            roleplayCount: 0,
-            hours: 0,
-            minTargetHours: 0,
-            maxTargetHours: 0
-          });
-        }
-        const entry = extraMap.get(key);
-        entry.sessions += 1;
-        const cat = classifyTopicCategory(r);
-        if (cat === 'MANDATORY') entry.mandatoryCount += 1;
-        else if (cat === 'ROLEPLAY') entry.roleplayCount += 1;
-        else entry.otherTrainCount += 1;
-        entry.hours = Number((entry.hours + (Number(r.hours) || 0)).toFixed(2));
-      });
-      extraMap.forEach((v) => recapRows.push(v));
-      recapRows.sort((a, b) => b.hours - a.hours || a.store.localeCompare(b.store));
-
-      const totalCoreAchievedHoursPpt = scopedStoresWithTrainer.reduce((acc, s) => {
-        const matchedRecs = records.filter((r) => doesRecordMatchStoreEntry(r, s));
-        const latestRec = matchedRecs.find((r) => Number(r.totalEmployee) > 0);
-        const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
-        const core = calculateStoreCoreTargetSummary(empCount, matchedRecs);
-        return Number((acc + Math.min(core.trainingHours, core.trainingTarget) + Math.min(core.cappedRoleplayEffectiveHours, core.roleplayTarget)).toFixed(2));
-      }, 0);
-      const achievementPct = totalMinTargetHours > 0
-        ? Math.min(100, Math.round((totalCoreAchievedHoursPpt / totalMinTargetHours) * 100))
-        : 0;
-      const zeroStores = scopedStoresWithTrainer.filter((s) => !records.some((r) => doesRecordMatchStoreEntry(r, s)));
-      const storesWithoutTrainer = Array.from(storeDir.values()).filter((s) => {
-        if (s.storeTrainers.length > 0) return false;
-        if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
-        if (storeVal !== 'ALL' && s.store !== storeVal) return false;
-        return true;
-      });
-
-      const cleanText = (val) => String(val ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
-
-      const scopeSummaryText = [
-        `Periode: ${rawPeriodVal === 'ALL' ? 'Semua Periode' : rawPeriodVal}`,
-        `Status: ${statusVal === 'ALL' ? 'Semua Status' : statusVal}`,
-        `Trainer Region: ${trRegVal === 'ALL' ? 'Semua' : trRegVal}`,
-        `Store: ${storeVal === 'ALL' ? 'Semua' : storeVal}`,
-        `Modul: ${modVal === 'ALL' ? 'Semua' : modVal}`
-      ].join('  |  ');
-
-      // Pastikan grafik sudah ter-render sebelum diambil tangkapan gambarnya
-      if (!summaryChartInstances.regionTarget || !summaryChartInstances.monthlyTrend) {
-        renderManagementCharts(records, baseRecords, storeDir, trRegVal, storeVal, modVal, statusVal);
-      }
-      const chartImg1 = captureChartCanvasAsPng('chartRegionTargetCanvas');
-      const chartImg2 = captureChartCanvasAsPng('chartMonthlyTrendCanvas');
-      const chartImg3 = captureChartCanvasAsPng('chartCategoryMixCanvas');
-      const chartImg4 = captureChartCanvasAsPng('chartScoreEffectivenessCanvas');
-
-      const pptx = new PptxGenJS();
-      pptx.layout = 'LAYOUT_WIDE'; // 13.333 in x 7.5 in
-      pptx.author = 'Plan And Result 2027 - Training Department';
-      pptx.company = 'Digimap - MAPTECH';
-      pptx.subject = `Laporan Pelatihan Ritel - ${targetPeriodLabel}`;
-      pptx.title = `Plan And Result 2027 (${targetPeriodLabel})`;
-
-      const addSlideFooter = (slide, pageLabel) => {
-        slide.addText(`Plan And Result 2027 — Training & Experience Department  |  ${cleanText(targetPeriodLabel)}`, {
-          x: 0.35, y: 7.16, w: 9.5, h: 0.24,
-          fontSize: 8, color: '64748B', fontFace: 'Calibri'
-        });
-        slide.addText(pageLabel, {
-          x: 10.3, y: 7.16, w: 2.68, h: 0.24,
-          fontSize: 8, bold: true, color: '475569', align: 'right', fontFace: 'Calibri'
-        });
-      };
-
-      // =========================================================================
-      // SLIDE 1: RINGKASAN EKSEKUTIF (7 KPI + 4 CHART.JS + 3 KOTAK AUDIT)
-      // =========================================================================
-      const slide1 = pptx.addSlide();
-      slide1.background = { color: 'F8FAFC' };
-
-      // Header Banner Slide 1
-      slide1.addShape(pptx.ShapeType.rect, {
-        x: 0.35, y: 0.22, w: 12.63, h: 0.72,
-        fill: { color: '059669' }, line: { color: '047857', width: 1 }
-      });
-      slide1.addText('RINGKASAN EKSEKUTIF KINERJA PELATIHAN RITEL', {
-        x: 0.52, y: 0.28, w: 8.6, h: 0.32,
-        fontSize: 15, bold: true, color: 'FFFFFF', fontFace: 'Calibri'
-      });
-      slide1.addText(cleanText(scopeSummaryText), {
-        x: 0.52, y: 0.60, w: 9.2, h: 0.24,
-        fontSize: 8.5, color: 'ECFDF5', fontFace: 'Calibri'
-      });
-      slide1.addText(`Delivered: ${delivered.length}  •  Planning: ${planned.length}  •  Peserta: ${totalTrained}`, {
-        x: 9.4, y: 0.38, w: 3.4, h: 0.36,
-        fontSize: 9.5, bold: true, color: 'FFFFFF', align: 'right', fontFace: 'Calibri'
-      });
-
-      // 7 Kartu KPI Utama (Baris y: 1.04, h: 0.92)
-      const kpiItems = [
-        { label: 'TOTAL SESSIONS', value: `${totalSessionsCount}`, sub: `${delivered.length} Delivered / ${planned.length} Plan`, accent: '0284C7', valColor: '0369A1' },
-        { label: 'TOPIC MANDATORY', value: `${uniqueMandatoryTopics}`, sub: `${mandatoryRecs.length} sesi terlaksana`, accent: '10B981', valColor: '047857' },
-        { label: 'OTHER TRAINING', value: `${uniqueOtherTrainingTopics}`, sub: `${otherTrainingRecs.length} sesi terlaksana`, accent: '0D9488', valColor: '0F766E' },
-        { label: 'OTHER ROLEPLAY', value: `${uniqueOtherRoleplayTopics}`, sub: `${otherRoleplayRecs.length} sesi 1-on-1`, accent: '6366F1', valColor: '4338CA' },
-        { label: 'TOTAL HOURS', value: `${totalHours} j`, sub: `${totalTrained} peserta terlatih`, accent: 'F97316', valColor: 'C2410C' },
-        { label: 'MIN TARGET / MO', value: `${totalMinTargetHours} j`, sub: `Max Target: ${totalMaxTargetHours} j`, accent: 'D97706', valColor: 'B45309' },
-        { label: 'ACHIEVEMENT', value: `${achievementPct}%`, sub: 'Core Target Bulanan', accent: achievementPct >= 100 ? '059669' : 'E11D48', valColor: achievementPct >= 100 ? '047857' : 'BE123C' }
-      ];
-
-      const kpiStartX = 0.35;
-      const kpiGap = 0.11;
-      const kpiW = (12.63 - kpiGap * 6) / 7;
-      kpiItems.forEach((kpi, idx) => {
-        const kx = kpiStartX + idx * (kpiW + kpiGap);
-        slide1.addShape(pptx.ShapeType.rect, {
-          x: kx, y: 1.04, w: kpiW, h: 0.92,
-          fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', width: 0.75 }
-        });
-        slide1.addShape(pptx.ShapeType.rect, {
-          x: kx, y: 1.04, w: kpiW, h: 0.06,
-          fill: { color: kpi.accent }, line: { color: kpi.accent, width: 0 }
-        });
-        slide1.addText(kpi.label, {
-          x: kx + 0.06, y: 1.13, w: kpiW - 0.12, h: 0.2,
-          fontSize: 7.2, bold: true, color: '475569', align: 'center', fontFace: 'Calibri'
-        });
-        slide1.addText(kpi.value, {
-          x: kx + 0.06, y: 1.33, w: kpiW - 0.12, h: 0.36,
-          fontSize: 16, bold: true, color: kpi.valColor, align: 'center', fontFace: 'Calibri'
-        });
-        slide1.addText(kpi.sub, {
-          x: kx + 0.06, y: 1.70, w: kpiW - 0.12, h: 0.2,
-          fontSize: 7, color: '64748B', align: 'center', fontFace: 'Calibri'
-        });
-      });
-
-      // 4 Grafik Chart.js (2x2 Grid: y: 2.06 .. 5.42)
-      const chartCards = [
-        { title: '1. Realisasi Jam vs Min Target per Trainer Region', img: chartImg1, x: 0.35, y: 2.06, w: 6.22, h: 1.63, border: '7DD3FC', hdrBg: 'E0F2FE', hdrColor: '0369A1' },
-        { title: '2. Tren Bulanan Aktivitas & Jam Pelatihan', img: chartImg2, x: 6.76, y: 2.06, w: 6.22, h: 1.63, border: '6EE7B7', hdrBg: 'D1FAE5', hdrColor: '047857' },
-        { title: '3. Komposisi Kategori Pelatihan (M / T / R)', img: chartImg3, x: 0.35, y: 3.77, w: 6.22, h: 1.63, border: 'FDBA74', hdrBg: 'FFEDD5', hdrColor: 'C2410C' },
-        { title: '4. Efektivitas Pembelajaran (Avg Pre-Test vs Post-Test)', img: chartImg4, x: 6.76, y: 3.77, w: 6.22, h: 1.63, border: 'A5B4FC', hdrBg: 'E0E7FF', hdrColor: '4338CA' }
-      ];
-
-      chartCards.forEach((cc) => {
-        slide1.addShape(pptx.ShapeType.rect, {
-          x: cc.x, y: cc.y, w: cc.w, h: cc.h,
-          fill: { color: 'FFFFFF' }, line: { color: cc.border, width: 1 }
-        });
-        slide1.addShape(pptx.ShapeType.rect, {
-          x: cc.x, y: cc.y, w: cc.w, h: 0.25,
-          fill: { color: cc.hdrBg }, line: { color: cc.border, width: 0.5 }
-        });
-        slide1.addText(cc.title, {
-          x: cc.x + 0.1, y: cc.y + 0.02, w: cc.w - 0.2, h: 0.21,
-          fontSize: 8.5, bold: true, color: cc.hdrColor, fontFace: 'Calibri'
-        });
-        if (cc.img) {
-          slide1.addImage({
-            data: cc.img,
-            x: cc.x + 0.08,
-            y: cc.y + 0.28,
-            w: cc.w - 0.16,
-            h: cc.h - 0.32,
-            sizing: { type: 'contain', w: cc.w - 0.16, h: cc.h - 0.32 }
-          });
-        } else {
-          slide1.addText('Grafik tidak tersedia pada filter saat ini', {
-            x: cc.x + 0.1, y: cc.y + 0.65, w: cc.w - 0.2, h: 0.4,
-            fontSize: 8.5, color: '94A3B8', align: 'center', fontFace: 'Calibri'
-          });
-        }
-      });
-
-      // 3 Kotak Audit (y: 5.50, h: 1.56)
-      const formatAuditList = (items, emptyMsg, maxLines = 7) => {
-        if (!items.length) return emptyMsg;
-        const shown = items.slice(0, maxLines);
-        const extra = items.length - shown.length;
-        const lines = shown.map((item) => `• ${cleanText(item)}`);
-        if (extra > 0) lines.push(`... dan ${extra} lainnya`);
-        return lines.join('\n');
-      };
-
-      const auditBoxes = [
-        {
-          title: `Sesi Berstatus Planning (${planned.length})`,
-          body: formatAuditList(
-            planned.map((p) => `${p.store} — ${p.topic}`),
-            'Semua sesi pada cakupan ini sudah Delivered.'
-          ),
-          x: 0.35, w: 4.11, hdrBg: 'FFEDD5', hdrColor: '9A3412', border: 'FDBA74'
-        },
-        {
-          title: `Store Trainer Tanpa Aktivitas (${zeroStores.length})`,
-          body: formatAuditList(
-            zeroStores.map((s) => `${s.store} (${s.storeTrainers.join(', ')})`),
-            'Seluruh Store Trainer sudah memiliki aktivitas.'
-          ),
-          x: 4.61, w: 4.11, hdrBg: 'D1FAE5', hdrColor: '065F46', border: '6EE7B7'
-        },
-        {
-          title: `Toko Tanpa Store Trainer (${storesWithoutTrainer.length})`,
-          body: formatAuditList(
-            storesWithoutTrainer.map((s) => `${s.store} (${s.headcount} Emp)`),
-            'Semua toko pada cakupan memiliki Store Trainer.'
-          ),
-          x: 8.87, w: 4.11, hdrBg: 'FCE7F3', hdrColor: '9D174D', border: 'F9A8D4'
-        }
-      ];
-
-      auditBoxes.forEach((ab) => {
-        slide1.addShape(pptx.ShapeType.rect, {
-          x: ab.x, y: 5.50, w: ab.w, h: 1.56,
-          fill: { color: 'FFFFFF' }, line: { color: ab.border, width: 1 }
-        });
-        slide1.addShape(pptx.ShapeType.rect, {
-          x: ab.x, y: 5.50, w: ab.w, h: 0.26,
-          fill: { color: ab.hdrBg }, line: { color: ab.border, width: 0.5 }
-        });
-        slide1.addText(ab.title, {
-          x: ab.x + 0.1, y: 5.52, w: ab.w - 0.2, h: 0.22,
-          fontSize: 8.5, bold: true, color: ab.hdrColor, fontFace: 'Calibri'
-        });
-        slide1.addText(ab.body, {
-          x: ab.x + 0.1, y: 5.80, w: ab.w - 0.2, h: 1.20,
-          fontSize: 7.5, color: '1E293B', valign: 'top', fontFace: 'Calibri', lineSpacingMultiple: 1.12
-        });
-      });
-
-      // =========================================================================
-      // SLIDE REKAPITULASI PER STORE (PAGINASI OTOMATIS PER 15 STORE PER SLIDE)
-      // =========================================================================
-      const RECAP_PAGE_SIZE = 15;
-      const recapChunks = [];
-      if (recapRows.length === 0) {
-        recapChunks.push([]);
-      } else {
-        for (let i = 0; i < recapRows.length; i += RECAP_PAGE_SIZE) {
-          recapChunks.push(recapRows.slice(i, i + RECAP_PAGE_SIZE));
-        }
-      }
-
-      recapChunks.forEach((chunk, pageIdx) => {
-        const slideRecap = pptx.addSlide();
-        slideRecap.background = { color: 'F8FAFC' };
-
-        const pageSuffix = recapChunks.length > 1 ? ` (Bagian ${pageIdx + 1} dari ${recapChunks.length})` : '';
-        slideRecap.addShape(pptx.ShapeType.rect, {
-          x: 0.35, y: 0.22, w: 12.63, h: 0.66,
-          fill: { color: '0F766E' }, line: { color: '115E59', width: 1 }
-        });
-        slideRecap.addText(`REKAPITULASI KINERJA PER STORE & STORE TRAINER${pageSuffix}`, {
-          x: 0.52, y: 0.28, w: 9.8, h: 0.30,
-          fontSize: 14, bold: true, color: 'FFFFFF', fontFace: 'Calibri'
-        });
-        slideRecap.addText(`${cleanText(scopeSummaryText)}  |  Total ${recapRows.length} Store`, {
-          x: 0.52, y: 0.58, w: 11.5, h: 0.22,
-          fontSize: 8.5, color: 'CCFBF1', fontFace: 'Calibri'
-        });
-
-        const tableRows = [
-          [
-            { text: 'NO', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
-            { text: 'LOKASI STORE', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'left' } },
-            { text: 'STORE TRAINER', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'left' } },
-            { text: 'EMP', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
-            { text: 'SESI', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
-            { text: 'KOMPOSISI (M / T / R)', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
-            { text: 'TOTAL HOURS', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
-            { text: 'MIN TARGET', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
-            { text: 'MAX TARGET', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
-            { text: 'ACHIEVEMENT', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } }
-          ]
-        ];
-
-        if (!chunk.length) {
-          tableRows.push([
-            { text: 'Belum ada data rekapitulasi store pada filter yang dipilih.', options: { colspan: 10, align: 'center', color: '64748B', fill: 'FFFFFF' } }
-          ]);
-        } else {
-          chunk.forEach((row, idx) => {
-            const globalNo = pageIdx * RECAP_PAGE_SIZE + idx + 1;
-            const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
-            const rowBg = idx % 2 === 0 ? 'FFFFFF' : 'F1F5F9';
-            const achColor = ach >= 100 ? '047857' : (ach > 0 ? 'C2410C' : 'BE123C');
-            const achBg = ach >= 100 ? 'DCFCE7' : (ach > 0 ? 'FFEDD5' : 'FFE4E6');
-
-            tableRows.push([
-              { text: String(globalNo), options: { fill: rowBg, align: 'center', bold: true, color: '334155' } },
-              { text: cleanText(row.store), options: { fill: rowBg, align: 'left', bold: true, color: '0F172A' } },
-              { text: cleanText(row.trainerName), options: { fill: rowBg, align: 'left', color: '334155' } },
-              { text: String(row.empCount), options: { fill: rowBg, align: 'center', color: '334155' } },
-              { text: String(row.sessions), options: { fill: rowBg, align: 'center', bold: true, color: '0369A1' } },
-              { text: `${row.mandatoryCount}M  •  ${row.otherTrainCount}T  •  ${row.roleplayCount}R`, options: { fill: rowBg, align: 'center', color: '475569' } },
-              { text: `${row.hours} Jam`, options: { fill: rowBg, align: 'center', bold: true, color: 'C2410C' } },
-              { text: `${row.minTargetHours} Jam`, options: { fill: rowBg, align: 'center', color: '334155' } },
-              { text: `${row.maxTargetHours} Jam`, options: { fill: rowBg, align: 'center', color: '334155' } },
-              { text: `${ach}%`, options: { fill: achBg, align: 'center', bold: true, color: achColor } }
-            ]);
-          });
-        }
-
-        slideRecap.addTable(tableRows, {
-          x: 0.35,
-          y: 0.98,
-          w: 12.63,
-          colW: [0.48, 3.05, 2.35, 0.62, 0.65, 1.68, 0.98, 0.95, 0.95, 0.92],
-          rowH: 0.37,
-          fontSize: 8.5,
-          fontFace: 'Calibri',
-          valign: 'middle',
-          border: { pt: 0.5, color: 'CBD5E1' }
-        });
-      });
-
-      // =========================================================================
-      // SLIDE MATRIKS KEDISIPLINAN HARIAN (01–31, PAGINASI PER 18 STORE PER SLIDE)
-      // =========================================================================
-      const { monthIdx, year } = parseMonthYearFromLabel(targetPeriodLabel);
-      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-      const disciplineStores = Array.from(storeDir.values())
-        .filter((s) => {
-          if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
-          if (storeVal !== 'ALL' && s.store !== storeVal) return false;
-          return true;
-        })
-        .sort((a, b) => a.store.localeCompare(b.store));
-
-      const monthDisciplineRecords = pnrRecords.filter((rec) => {
-        const parts = extractDatePartsFromRecord(rec);
-        if (parts.monthIdx !== monthIdx || parts.year !== year) return false;
-        if (modVal !== 'ALL' && rec.modules !== modVal) return false;
-        return true;
-      });
-
-      const MATRIX_PAGE_SIZE = 18;
-      const matrixChunks = [];
-      if (disciplineStores.length === 0) {
-        matrixChunks.push([]);
-      } else {
-        for (let i = 0; i < disciplineStores.length; i += MATRIX_PAGE_SIZE) {
-          matrixChunks.push(disciplineStores.slice(i, i + MATRIX_PAGE_SIZE));
-        }
-      }
-
-      // Lebar kolom total 12.63 in: NO (0.36) + STORE/TRAINER (2.55) + SESI & ACH (0.92) + daysInMonth * dayColW (8.80)
-      const fixedLeftW = 0.36 + 2.55 + 0.92;
-      const dayColW = Number(((12.63 - fixedLeftW) / daysInMonth).toFixed(4));
-      const matrixColW = [0.36, 2.55, 0.92];
-      for (let d = 1; d <= daysInMonth; d++) {
-        matrixColW.push(dayColW);
-      }
-
-      matrixChunks.forEach((storeChunk, mPageIdx) => {
-        const slideMatrix = pptx.addSlide();
-        slideMatrix.background = { color: 'F8FAFC' };
-
-        const pageSuffix = matrixChunks.length > 1 ? ` (Bagian ${mPageIdx + 1} dari ${matrixChunks.length})` : '';
-        slideMatrix.addShape(pptx.ShapeType.rect, {
-          x: 0.35, y: 0.22, w: 12.63, h: 0.66,
-          fill: { color: '0284C7' }, line: { color: '0369A1', width: 1 }
-        });
-        slideMatrix.addText(`MATRIKS KEDISIPLINAN PELATIHAN HARIAN — ${cleanText(targetPeriodLabel.toUpperCase())}${pageSuffix}`, {
-          x: 0.52, y: 0.28, w: 10.5, h: 0.30,
-          fontSize: 13.5, bold: true, color: 'FFFFFF', fontFace: 'Calibri'
-        });
-        slideMatrix.addText(`Legenda Kode Warna:  [M] Mandatory (Hijau)   |   [T] Other Training (Biru)   |   [R] Other Roleplay (Oranye)   •   Menampilkan ${disciplineStores.length} Store`, {
-          x: 0.52, y: 0.58, w: 12.0, h: 0.22,
-          fontSize: 8.2, color: 'E0F2FE', fontFace: 'Calibri'
-        });
-
-        const headerRow = [
-          { text: 'NO', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center', fontSize: 7.5 } },
-          { text: 'STORE TRAINER / LOKASI STORE', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'left', fontSize: 7.5 } },
-          { text: 'SESI & ACH', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center', fontSize: 7.5 } }
-        ];
-        for (let d = 1; d <= daysInMonth; d++) {
-          headerRow.push({
-            text: String(d).padStart(2, '0'),
-            options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center', fontSize: 7 }
-          });
-        }
-
-        const matrixRows = [headerRow];
-
-        if (!storeChunk.length) {
-          matrixRows.push([
-            { text: 'Tidak ada data kedisiplinan pada periode dan filter yang dipilih.', options: { colspan: 3 + daysInMonth, align: 'center', color: '64748B', fill: 'FFFFFF' } }
-          ]);
-        } else {
-          storeChunk.forEach((storeInfo, idx) => {
-            const globalNo = mPageIdx * MATRIX_PAGE_SIZE + idx + 1;
-            const storeRecs = monthDisciplineRecords.filter((r) => doesRecordMatchStoreEntry(r, storeInfo));
-            const byDay = new Map();
-            storeRecs.forEach((r) => {
-              const { day } = extractDatePartsFromRecord(r);
-              if (!byDay.has(day)) byDay.set(day, []);
-              byDay.get(day).push(r);
-            });
-
-            const storeHours = Number(storeRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
-            const latestEmpRec = storeRecs.find((r) => Number(r.totalEmployee) > 0);
-            const empForTarget = storeInfo.headcount > 0 ? storeInfo.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
-            const minTarget = storeInfo.storeTrainers.length > 0 ? calculateStoreMinTargetHours(empForTarget) : 0;
-            const pct = minTarget > 0 ? Math.round((storeHours / minTarget) * 100) : (storeRecs.length > 0 ? 100 : 0);
-
-            const trainerLabel = storeInfo.storeTrainers.length > 0 ? storeInfo.storeTrainers.join(', ') : 'Belum ada Store Trainer';
-            const rowBg = idx % 2 === 0 ? 'FFFFFF' : 'F8FAFC';
-
-            const rowCells = [
-              { text: String(globalNo), options: { fill: rowBg, align: 'center', bold: true, color: '334155', fontSize: 7.5 } },
-              {
-                text: [
-                  { text: `${cleanText(trainerLabel)}\n`, options: { bold: true, color: '0F172A', fontSize: 7.5 } },
-                  { text: cleanText(storeInfo.store), options: { color: '64748B', fontSize: 6.8 } }
-                ],
-                options: { fill: rowBg, align: 'left' }
-              },
-              {
-                text: [
-                  { text: `${storeRecs.length} Sesi (${pct}%)\n`, options: { bold: true, color: pct >= 100 ? '047857' : '0369A1', fontSize: 7.2 } },
-                  { text: minTarget > 0 ? `${storeHours}/${minTarget}j` : `${storeHours}j`, options: { color: '475569', fontSize: 6.8 } }
-                ],
-                options: { fill: rowBg, align: 'center' }
-              }
-            ];
-
-            for (let d = 1; d <= daysInMonth; d++) {
-              const dayRecs = byDay.get(d) || [];
-              if (!dayRecs.length) {
-                rowCells.push({
-                  text: '·',
-                  options: { fill: rowBg, align: 'center', color: 'CBD5E1', fontSize: 7.5 }
-                });
-              } else {
-                const codes = Array.from(new Set(dayRecs.map((r) => {
-                  const c = classifyTopicCategory(r);
-                  return c === 'MANDATORY' ? 'M' : (c === 'ROLEPLAY' ? 'R' : 'T');
-                })));
-                const cellBg = codes.includes('M') ? '10B981' : (codes.includes('R') ? 'F97316' : '0EA5E9');
-                rowCells.push({
-                  text: codes.join('+'),
-                  options: { fill: cellBg, color: 'FFFFFF', bold: true, align: 'center', fontSize: codes.length > 1 ? 6 : 7 }
-                });
-              }
-            }
-
-            matrixRows.push(rowCells);
-          });
-        }
-
-        slideMatrix.addTable(matrixRows, {
-          x: 0.35,
-          y: 0.96,
-          w: 12.63,
-          colW: matrixColW,
-          rowH: 0.315,
-          fontFace: 'Calibri',
-          valign: 'middle',
-          margin: [1, 1, 1, 1],
-          border: { pt: 0.4, color: 'CBD5E1' }
-        });
-      });
-
-      // Tambahkan nomor halaman total di footer setiap slide
-      const totalSlideCount = pptx.slides.length;
-      pptx.slides.forEach((s, idx) => {
-        addSlideFooter(s, `Slide ${idx + 1} dari ${totalSlideCount}`);
-      });
-
-      const safePeriodSlug = cleanText(targetPeriodLabel).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-      const safeStatusSlug = cleanText(statusVal).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-      const filename = `PlanAndResult_Presentasi_${safePeriodSlug}_${safeStatusSlug}.pptx`;
-
-      try {
-        await pptx.writeFile({ fileName: filename });
-        showBanner('success', 'Export PPTX Presentasi Berhasil', `File presentasi <strong>${escapeHtml(filename)}</strong> (${totalSlideCount} slide) berhasil diunduh dan siap dibuka di PowerPoint / Keynote / Google Slides.`);
-      } catch (err) {
-        console.error('Gagal menghasilkan PPTX:', err);
-        showBanner('error', 'Gagal Export PPTX', `Terjadi kesalahan saat menyusun file PPTX: ${escapeHtml(err.message || String(err))}`);
-      }
-    }
-    function openWaCopyPopupModal(copied, zeroCount, waText) {
-      const modal = document.getElementById('waCopyPopupModal');
-      const iconEl = document.getElementById('waCopyModalBadgeIcon');
-      const titleEl = document.getElementById('waCopyModalTitle');
-      const subEl = document.getElementById('waCopyModalSubtitle');
-      const countPillEl = document.getElementById('waCopyModalCountPill');
-      const previewEl = document.getElementById('waCopyModalPreview');
-
-      if (!modal) return;
-
-      if (copied) {
-        iconEl.textContent = '✓';
-        iconEl.className = 'w-9 h-9 rounded-2xl bg-emerald-600 text-white font-extrabold text-base flex items-center justify-center shrink-0';
-        titleEl.textContent = 'Berhasil Disalin ke Clipboard!';
-        subEl.textContent = `Daftar ${zeroCount} store tanpa aktivitas siap ditempel (paste) ke WhatsApp.`;
-      } else {
-        iconEl.textContent = '📋';
-        iconEl.className = 'w-9 h-9 rounded-2xl bg-orange-500 text-white font-extrabold text-base flex items-center justify-center shrink-0';
-        titleEl.textContent = 'Salin Teks WhatsApp';
-        subEl.textContent = 'Silakan salin teks di bawah ini untuk ditempel ke WhatsApp.';
-      }
-
-      if (countPillEl) countPillEl.textContent = `${zeroCount} Store`;
-      if (previewEl) previewEl.textContent = waText;
-      modal.classList.remove('hidden');
-    }
-
-    function closeWaCopyPopupModal() {
-      document.getElementById('waCopyPopupModal')?.classList.add('hidden');
-    }
-
-    let lastRenderedDisciplineHeaderDays = -1;
-
-    function renderDisciplineMatrix() {
-      const selectedMonth = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
-      const trRegVal = document.getElementById('disciplineFilterTrainerRegion').value;
-      const trainerStatusVal = document.getElementById('disciplineFilterTrainerStatus')?.value || 'ALL';
-      const actFilter = document.getElementById('disciplineFilterActivityType').value;
-      const statusFilter = document.getElementById('disciplineFilterStatus')?.value || 'Delivered';
-      const searchQ = (document.getElementById('disciplineSearchStore').value || '').trim().toLowerCase();
-
-      const { monthIdx, year } = parseMonthYearFromLabel(selectedMonth);
-      const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-      document.getElementById('disciplineActivePeriodTitle').textContent = `${selectedMonth} (${daysInMonth} Hari)`;
-
-      if (lastRenderedDisciplineHeaderDays !== daysInMonth) {
-        const dayHeaders = [];
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dd = String(d).padStart(2, '0');
-          dayHeaders.push(`<th class="sticky-top-header bg-sky-100 py-1.5 px-0.5 text-center font-extrabold text-[10px] text-sky-900 border-l border-sky-200 w-[28px] min-w-[28px]">${dd}</th>`);
-        }
-
-        document.getElementById('disciplineMatrixHead').innerHTML = `
-          <tr class="bg-sky-100/90 border-b-2 border-sky-300 text-sky-950 text-[10px]">
-            <th class="sticky-corner-no bg-sky-100 py-1.5 px-1 text-center font-extrabold w-[34px] min-w-[34px]">NO</th>
-            <th class="sticky-corner-store bg-sky-100 py-1.5 px-2 text-left font-extrabold w-[185px] min-w-[185px] border-r border-sky-200">STORE TRAINER / KODE STORE</th>
-            <th class="sticky-top-header bg-sky-100 py-1.5 px-1.5 text-center font-extrabold w-[78px] min-w-[78px]">TOTAL SESI</th>
-            ${dayHeaders.join('')}
-          </tr>
-        `;
-        lastRenderedDisciplineHeaderDays = daysInMonth;
-      }
-
-      const storeDir = buildStoreDirectory();
-      const scopedStores = Array.from(storeDir.values())
-        .filter((s) => {
-          if (trRegVal !== 'ALL' && s.trainerRegion !== trRegVal) return false;
-          if (trainerStatusVal === 'NO_TRAINER' && s.storeTrainers.length > 0) return false;
-          if (trainerStatusVal === 'HAS_TRAINER' && s.storeTrainers.length === 0) return false;
-          if (searchQ) {
-            const trainerLabel = s.storeTrainers.length > 0 ? s.storeTrainers.join(' ') : 'belum ada store trainer';
-            const hay = `${s.storeCode || ''} ${s.store} ${trainerLabel} ${s.trainerRegion}`.toLowerCase();
-            if (!hay.includes(searchQ)) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => a.store.localeCompare(b.store));
-
-      // Indeks 1x pass: kelompokkan record bulan terpilih langsung ke bucket toko -> hari
-      const storeDayMap = new Map();
-      pnrRecords.forEach((rec) => {
-        const parts = extractDatePartsFromRecord(rec);
-        if (parts.monthIdx !== monthIdx || parts.year !== year) return;
-        if (statusFilter !== 'ALL' && String(rec.status || '').trim().toLowerCase() !== statusFilter.toLowerCase()) return;
-        const cat = classifyTopicCategory(rec);
-        if (actFilter !== 'ALL' && cat !== actFilter) return;
-
-        const bKey = getStoreBucketKeyForRecord(rec);
-        if (!storeDayMap.has(bKey)) {
-          storeDayMap.set(bKey, { recs: [], byDay: new Map(), hoursRaw: 0, latestEmp: 0 });
-        }
-        const bucket = storeDayMap.get(bKey);
-        bucket.recs.push(rec);
-        bucket.hoursRaw += Number(rec.hours) || 0;
-        if (!bucket.latestEmp && Number(rec.totalEmployee) > 0) {
-          bucket.latestEmp = Number(rec.totalEmployee);
-        }
-        if (!bucket.byDay.has(parts.day)) {
-          bucket.byDay.set(parts.day, { codes: new Set(), hasM: false, hasR: false });
-        }
-        const dayEntry = bucket.byDay.get(parts.day);
-        const codeChar = cat === 'MANDATORY' ? 'M' : (cat === 'ROLEPLAY' ? 'R' : 'T');
-        dayEntry.codes.add(codeChar);
-        if (codeChar === 'M') dayEntry.hasM = true;
-        if (codeChar === 'R') dayEntry.hasR = true;
-      });
-
-      const tbody = document.getElementById('disciplineMatrixBody');
-      if (!scopedStores.length) {
-        tbody.innerHTML = `<tr><td colspan="${3 + daysInMonth}" class="py-8 text-center text-xs text-slate-500">Tidak ada store yang cocok dengan filter Kedisiplinan Pelatihan.</td></tr>`;
+      if (!zeroActivityStores.length) {
+        openWaCopyModal(
+          'Semua Store Aktif!',
+          'Tidak ada store dengan Store Trainer tanpa aktivitas pada filter periode ini.',
+          'Seluruh store pada filter periode ini sudah memiliki aktivitas pelatihan.',
+          0,
+          true
+        );
         return;
       }
 
-      const emptyDayCells = new Array(daysInMonth + 1);
-      for (let d = 1; d <= daysInMonth; d++) {
-        emptyDayCells[d] = `<td class="py-1 px-0.5 text-center border-l border-slate-100 text-[10px] text-slate-300 w-[28px]">·</td>`;
+      const periodLabel = monthVal === 'ALL' ? 'Semua Periode' : monthVal;
+      const regionLabel = trRegVal === 'ALL' ? 'Semua Trainer Region' : trRegVal;
+      const statusLabel = statusVal === 'ALL' ? 'Semua Status' : statusVal;
+
+      const lines = [
+        `*REMINDER STORE TANPA AKTIVITAS PELATIHAN*`,
+        `Periode: *${periodLabel}*`,
+        `Trainer Region: *${regionLabel}*`,
+        `Filter Status: *${statusLabel}*`,
+        `Total Store Belum Ada Aktivitas: *${zeroActivityStores.length} Store*`,
+        ``,
+        ...zeroActivityStores.map((s, idx) => {
+          const baseMatched = baseByStoreBucket.get(s._bucketKey) || [];
+          const latestRec = baseMatched.find((r) => Number(r.totalEmployee) > 0);
+          const empCount = s.headcount > 0 ? s.headcount : (latestRec ? Number(latestRec.totalEmployee) : 0);
+          const minTarget = Number((calculateStoreMinTargetHours(empCount) * monthCount).toFixed(2));
+          return `${idx + 1}. *${s.store}*\n   • Store Trainer: ${s.storeTrainers.join(', ')}\n   • Trainer Region: ${s.trainerRegion}\n   • Emp: ${empCount} | Min Target: ${minTarget} Jam`;
+        }),
+        ``,
+        `Mohon segera melakukan input *Plan And Result* sesuai jadwal pelatihan bulan berjalan. Terima kasih.`
+      ];
+
+      const waText = lines.join('\n');
+
+      const copyWithTextareaFallback = (text) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {}
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(waText)
+          .then(() => {
+            openWaCopyModal(
+              'Berhasil Disalin ke Clipboard!',
+              `${zeroActivityStores.length} store tanpa aktivitas siap ditempel (paste) ke WhatsApp.`,
+              waText,
+              zeroActivityStores.length,
+              false
+            );
+          })
+          .catch(() => {
+            copyWithTextareaFallback(waText);
+            openWaCopyModal(
+              'Berhasil Disalin ke Clipboard!',
+              `${zeroActivityStores.length} store tanpa aktivitas siap ditempel (paste) ke WhatsApp.`,
+              waText,
+              zeroActivityStores.length,
+              false
+            );
+          });
+      } else {
+        copyWithTextareaFallback(waText);
+        openWaCopyModal(
+          'Berhasil Disalin ke Clipboard!',
+          `${zeroActivityStores.length} store tanpa aktivitas siap ditempel (paste) ke WhatsApp.`,
+          waText,
+          zeroActivityStores.length,
+          false
+        );
       }
-
-      const rowsHtml = new Array(scopedStores.length);
-      for (let idx = 0; idx < scopedStores.length; idx++) {
-        const storeInfo = scopedStores[idx];
-        const bucket = storeDayMap.get(storeInfo._bucketKey);
-        const storeRecCount = bucket ? bucket.recs.length : 0;
-        const byDay = bucket ? bucket.byDay : null;
-
-        const escapedStore = escapeHtml(storeInfo.store);
-        const escapedCode = escapeHtml(storeInfo.storeCode || '');
-
-        const dayCellsHtml = new Array(daysInMonth);
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dayEntry = byDay ? byDay.get(d) : null;
-          if (!dayEntry) {
-            dayCellsHtml[d - 1] = emptyDayCells[d];
-          } else {
-            const cellBg = dayEntry.hasM
-              ? 'bg-emerald-500 text-white hover:bg-emerald-600'
-              : (dayEntry.hasR ? 'bg-orange-500 text-white hover:bg-orange-600' : 'bg-sky-500 text-white hover:bg-sky-600');
-            const badgeText = Array.from(dayEntry.codes).join('+');
-            const badgeSizeClass = badgeText.length > 1 ? 'px-1 h-5 rounded text-[9px]' : 'w-5 h-5 rounded text-[10px]';
-            dayCellsHtml[d - 1] = `<td class="py-1 px-0.5 text-center border-l border-slate-200 w-[28px]"><button type="button" data-disc-store="${escapedStore}" data-disc-code="${escapedCode}" data-disc-day="${d}" class="discipline-day-btn inline-flex items-center justify-center font-extrabold leading-none shadow-2xs cursor-pointer ${badgeSizeClass} ${cellBg}">${badgeText}</button></td>`;
-          }
-        }
-
-        const hasTrainer = storeInfo.storeTrainers.length > 0;
-        const trainerPrimaryText = hasTrainer
-          ? storeInfo.storeTrainers.join(', ')
-          : 'Belum ada Store Trainer';
-        const trainerPrimaryClass = hasTrainer
-          ? 'font-extrabold text-slate-900 text-[11px] leading-tight truncate'
-          : 'font-extrabold text-pink-700 text-[11px] leading-tight truncate';
-
-        const storeHours = bucket ? Number(bucket.hoursRaw.toFixed(2)) : 0;
-        const empForTarget = storeInfo.headcount > 0 ? storeInfo.headcount : (bucket ? bucket.latestEmp : 0);
-        const minTargetHours = hasTrainer ? calculateStoreMinTargetHours(empForTarget) : 0;
-        const rawGaugePct = minTargetHours > 0
-          ? Math.round((storeHours / minTargetHours) * 100)
-          : (storeRecCount > 0 ? 100 : 0);
-        const clampedGaugeWidth = Math.max(0, Math.min(100, rawGaugePct));
-        const gaugeBarClass = rawGaugePct >= 100
-          ? 'bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500'
-          : (rawGaugePct >= 50
-            ? 'bg-gradient-to-r from-amber-400 to-orange-500'
-            : (rawGaugePct > 0 ? 'bg-gradient-to-r from-pink-500 to-orange-500' : 'bg-slate-200'));
-        const gaugeTextClass = rawGaugePct >= 100
-          ? 'text-emerald-700'
-          : (rawGaugePct >= 50 ? 'text-amber-700' : (rawGaugePct > 0 ? 'text-pink-700' : 'text-slate-400'));
-        const gaugeSubLabel = minTargetHours > 0
-          ? `${storeHours}/${minTargetHours}j`
-          : `${storeHours}j`;
-
-        rowsHtml[idx] = `
-          <tr class="hover:bg-sky-50/50">
-            <td class="sticky-col-no bg-white py-1 px-1 text-center font-extrabold text-[10px] text-slate-700 w-[34px] min-w-[34px]">${idx + 1}</td>
-            <td class="sticky-col-store bg-white py-1 px-2 border-r border-slate-200 w-[185px] min-w-[185px] max-w-[185px]">
-              <div class="${trainerPrimaryClass}" title="${escapeHtml(trainerPrimaryText)}">${escapeHtml(trainerPrimaryText)}</div>
-              <div class="text-[9.5px] font-semibold text-slate-500 leading-tight truncate" title="${escapedStore}">${escapedStore}</div>
-            </td>
-            <td class="py-1 px-1.5 text-center w-[78px] min-w-[78px] ${storeRecCount > 0 ? 'bg-emerald-50/40' : ''}">
-              <div class="flex items-center justify-center gap-1 leading-none">
-                <span class="font-extrabold text-[11px] ${storeRecCount > 0 ? 'text-slate-900' : 'text-slate-400'}">${storeRecCount}</span>
-                <span class="text-[9px] font-extrabold ${gaugeTextClass}">${rawGaugePct}%</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-200/90 overflow-hidden mt-0.5 border border-slate-300/60">
-                <div class="h-full rounded-full ${gaugeBarClass}" style="width: ${clampedGaugeWidth}%;"></div>
-              </div>
-              <div class="text-[8.5px] font-bold text-slate-500 mt-0.5 leading-none tabular-nums">${escapeHtml(gaugeSubLabel)}</div>
-            </td>
-            ${dayCellsHtml.join('')}
-          </tr>
-        `;
-      }
-
-      tbody.innerHTML = rowsHtml.join('');
     }
 
-    function openDisciplineCellDetail(storeName, dayNum, explicitCode = '') {
-      const selectedMonth = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
-      const actFilter = document.getElementById('disciplineFilterActivityType').value;
-      const statusFilter = document.getElementById('disciplineFilterStatus')?.value || 'Delivered';
-      const { monthIdx, year } = parseMonthYearFromLabel(selectedMonth);
-      const storeCode = String(explicitCode || extractStoreCode(storeName) || '').trim().toUpperCase();
-      const storeInfo = { store: storeName, storeCode, storeTrainers: [] };
+    let currentDisciplineCellsMap = new Map();
 
-      const matches = pnrRecords.filter((rec) => {
-        if (!doesRecordMatchStoreEntry(rec, storeInfo)) return false;
-        if (statusFilter !== 'ALL' && String(rec.status || '').trim().toLowerCase() !== statusFilter.toLowerCase()) return false;
+    function getDaysInIndonesianMonth(monthLabel) {
+      const { monthIdx, year } = parseMonthYearFromLabel(monthLabel);
+      return new Date(year, monthIdx + 1, 0).getDate();
+    }
+
+    function renderDisciplineMatrix() {
+      const monthLabel = document.getElementById('disciplineFilterMonth').value || getCurrentCalendarMonthLabel();
+      const trRegFilter = document.getElementById('disciplineFilterTrainerRegion').value;
+      const trStatusFilter = document.getElementById('disciplineFilterTrainerStatus').value;
+      const actTypeFilter = document.getElementById('disciplineFilterActivityType').value;
+      const statusFilter = document.getElementById('disciplineFilterStatus')?.value || 'Delivered';
+      const searchQ = (document.getElementById('disciplineSearchStore').value || '').trim().toLowerCase();
+
+      const { monthIdx, year } = parseMonthYearFromLabel(monthLabel);
+      const daysInMonth = getDaysInIndonesianMonth(monthLabel);
+      document.getElementById('disciplineActivePeriodTitle').textContent = `${monthLabel} (01 - ${String(daysInMonth).padStart(2, '0')})`;
+
+      const storeDir = buildStoreDirectory();
+      let storesList = Array.from(storeDir.values()).sort((a, b) => a.store.localeCompare(b.store));
+
+      if (trRegFilter !== 'ALL') {
+        storesList = storesList.filter((s) => s.trainerRegion === trRegFilter);
+      }
+      if (trStatusFilter === 'NO_TRAINER') {
+        storesList = storesList.filter((s) => s.storeTrainers.length === 0);
+      } else if (trStatusFilter === 'HAS_TRAINER') {
+        storesList = storesList.filter((s) => s.storeTrainers.length > 0);
+      }
+      if (searchQ) {
+        storesList = storesList.filter((s) =>
+          s.store.toLowerCase().includes(searchQ) ||
+          (s.storeCode && s.storeCode.toLowerCase().includes(searchQ)) ||
+          s.storeTrainers.join(' ').toLowerCase().includes(searchQ) ||
+          s.trainerRegion.toLowerCase().includes(searchQ)
+        );
+      }
+
+      const monthRecords = pnrRecords.filter((rec) => {
         const parts = extractDatePartsFromRecord(rec);
-        if (parts.day !== Number(dayNum) || parts.monthIdx !== monthIdx || parts.year !== year) return false;
-        const cat = classifyTopicCategory(rec);
-        if (actFilter !== 'ALL' && cat !== actFilter) return false;
+        if (parts.monthIdx !== monthIdx || parts.year !== year) return false;
+        if (statusFilter !== 'ALL' && String(rec.status || '').trim().toLowerCase() !== statusFilter.toLowerCase()) return false;
+        if (actTypeFilter !== 'ALL' && classifyTopicCategory(rec) !== actTypeFilter) return false;
         return true;
       });
 
-      if (!matches.length) return;
+      const recordsByStoreBucket = new Map();
+      monthRecords.forEach((rec) => {
+        const bKey = getStoreBucketKeyForRecord(rec);
+        if (!recordsByStoreBucket.has(bKey)) recordsByStoreBucket.set(bKey, []);
+        recordsByStoreBucket.get(bKey).push(rec);
+      });
 
-      const dd = String(dayNum).padStart(2, '0');
-      document.getElementById('disciplinePopupTitle').textContent = `${storeCode ? `[${storeCode}] ` : ''}${storeName} — Tanggal ${dd} ${selectedMonth}`;
-      document.getElementById('disciplinePopupSubtitle').textContent = `${matches.length} Kegiatan Pelatihan / Roleplay tercatat pada tanggal ini`;
+      const thead = document.getElementById('disciplineMatrixHead');
+      let headHtml = `
+        <tr class="bg-sky-900 text-white">
+          <th class="sticky-corner-no bg-sky-900 py-1.5 px-1.5 text-center font-extrabold border-r border-sky-700 w-[34px] min-w-[34px]">No</th>
+          <th class="sticky-corner-store bg-sky-900 py-1.5 px-2 text-left font-extrabold border-r border-sky-700 min-w-[205px]">Store &amp; Store Trainer</th>
+      `;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dd = String(d).padStart(2, '0');
+        const dateObj = new Date(year, monthIdx, d);
+        const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+        headHtml += `<th class="sticky-top-header py-1 px-0.5 text-center font-extrabold border-r border-sky-700 min-w-[32px] ${isWeekend ? 'bg-sky-800 text-amber-200' : 'bg-sky-900 text-white'}">${dd}</th>`;
+      }
+      headHtml += `
+          <th class="sticky-top-header bg-emerald-800 py-1.5 px-1.5 text-center font-extrabold border-l border-sky-700 min-w-[44px]">Hari</th>
+          <th class="sticky-top-header bg-orange-700 py-1.5 px-1.5 text-center font-extrabold border-l border-sky-700 min-w-[44px]">Sesi</th>
+          <th class="sticky-top-header bg-amber-700 py-1.5 px-1.5 text-center font-extrabold border-l border-sky-700 min-w-[54px]">Hours</th>
+        </tr>
+      `;
+      thead.innerHTML = headHtml;
 
-      document.getElementById('disciplinePopupList').innerHTML = matches.map((rec) => {
-        const cat = classifyTopicCategory(rec);
-        const badgeLabel = cat === 'MANDATORY' ? 'Mandatory (M)' : (cat === 'ROLEPLAY' ? 'Other Roleplay (R)' : 'Other Training (T)');
-        const badgeColor = cat === 'MANDATORY'
-          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-          : (cat === 'ROLEPLAY' ? 'bg-orange-100 text-orange-800 border-orange-300' : 'bg-sky-100 text-sky-800 border-sky-300');
+      currentDisciplineCellsMap = new Map();
+      const tbody = document.getElementById('disciplineMatrixBody');
+      if (!storesList.length) {
+        tbody.innerHTML = `<tr><td colspan="${daysInMonth + 5}" class="py-8 text-center text-xs font-bold text-slate-500">Tidak ada toko yang sesuai dengan filter kedisiplinan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = storesList.map((s, idx) => {
+        const hasTrainer = s.storeTrainers.length > 0;
+        const rowBg = hasTrainer ? 'bg-white' : 'bg-pink-50/40';
+        const storeRecs = recordsByStoreBucket.get(s._bucketKey) || [];
+
+        const dayMap = new Map();
+        storeRecs.forEach((rec) => {
+          const { day } = extractDatePartsFromRecord(rec);
+          if (!dayMap.has(day)) dayMap.set(day, []);
+          dayMap.get(day).push(rec);
+        });
+
+        let totalActiveDays = 0;
+        let totalSessions = 0;
+        let totalHours = 0;
+        let cellsHtml = '';
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dayRecs = dayMap.get(d) || [];
+          const dateObj = new Date(year, monthIdx, d);
+          const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+
+          if (!dayRecs.length) {
+            cellsHtml += `<td class="py-1 px-0.5 text-center border-r border-slate-100 ${isWeekend ? 'bg-slate-50/80' : ''}"></td>`;
+          } else {
+            totalActiveDays += 1;
+            totalSessions += dayRecs.length;
+            dayRecs.forEach((r) => { totalHours += Number(r.hours) || 0; });
+
+            const cellKey = `${idx}_${d}`;
+            currentDisciplineCellsMap.set(cellKey, {
+              store: s.store,
+              trainers: hasTrainer ? s.storeTrainers.join(', ') : 'Belum Ada Store Trainer',
+              dateLabel: `${String(d).padStart(2, '0')} ${monthLabel}`,
+              records: dayRecs
+            });
+
+            const cats = new Set(dayRecs.map(classifyTopicCategory));
+            const letters = [];
+            if (cats.has('MANDATORY')) letters.push('M');
+            if (cats.has('TRAINING')) letters.push('T');
+            if (cats.has('ROLEPLAY')) letters.push('R');
+            const labelCode = letters.join('+');
+
+            const isAllDelivered = dayRecs.every((r) => r.status === 'Delivered');
+            let badgeColor = isAllDelivered
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-orange-400 text-white border-orange-500';
+            if (isAllDelivered && cats.size === 1) {
+              if (cats.has('MANDATORY')) badgeColor = 'bg-emerald-600 text-white border-emerald-700';
+              else if (cats.has('TRAINING')) badgeColor = 'bg-sky-600 text-white border-sky-700';
+              else if (cats.has('ROLEPLAY')) badgeColor = 'bg-indigo-600 text-white border-indigo-700';
+            }
+
+            cellsHtml += `
+              <td class="py-0.5 px-0.5 text-center border-r border-slate-100 ${isWeekend ? 'bg-slate-50/80' : ''}">
+                <button
+                  type="button"
+                  data-cell-key="${cellKey}"
+                  title="Klik untuk melihat detail kegiatan (${dayRecs.length} sesi)"
+                  class="discipline-day-btn w-full min-w-[24px] py-0.5 px-0.5 rounded border text-[9px] font-extrabold leading-tight shadow-2xs hover:scale-105 transition cursor-pointer ${badgeColor}">
+                  ${escapeHtml(labelCode)}${dayRecs.length > 1 ? `<span class="block text-[8px] opacity-90">${dayRecs.length}x</span>` : ''}
+                </button>
+              </td>
+            `;
+          }
+        }
+
+        totalHours = Number(totalHours.toFixed(2));
+        const trainerBadge = hasTrainer
+          ? `<span class="text-[10px] font-bold text-emerald-700 truncate block">${escapeHtml(s.storeTrainers.join(', '))}</span>`
+          : `<span class="inline-block px-1.5 py-0.2 rounded bg-pink-100 text-pink-800 border border-pink-300 text-[9px] font-extrabold">Belum Ada Store Trainer</span>`;
+
         return `
-          <div class="rounded-2xl bg-orange-50/60 border border-orange-200 p-3.5 text-xs space-y-1">
+          <tr class="${rowBg} hover:bg-sky-50/70 transition">
+            <td class="sticky-col-no ${hasTrainer ? 'bg-white' : 'bg-pink-50'} py-1 px-1 text-center font-bold text-slate-600 border-r border-slate-200">${idx + 1}</td>
+            <td class="sticky-col-store ${hasTrainer ? 'bg-white' : 'bg-pink-50'} py-1 px-2 border-r border-slate-200 max-w-[215px]">
+              <div class="font-extrabold text-slate-900 text-[11px] truncate" title="${escapeHtml(s.store)}">${escapeHtml(s.store)}</div>
+              <div class="flex items-center justify-between gap-1 mt-0.5">
+                <div class="min-w-0 flex-1">${trainerBadge}</div>
+                <span class="text-[9px] font-bold text-slate-500 shrink-0">${escapeHtml(s.trainerRegion)}</span>
+              </div>
+            </td>
+            ${cellsHtml}
+            <td class="py-1 px-1.5 text-center font-extrabold text-emerald-700 bg-emerald-50/50 border-l border-slate-200">${totalActiveDays}</td>
+            <td class="py-1 px-1.5 text-center font-extrabold text-sky-700 bg-sky-50/50 border-l border-slate-200">${totalSessions}</td>
+            <td class="py-1 px-1.5 text-center font-extrabold text-orange-700 bg-orange-50/50 border-l border-slate-200 whitespace-nowrap">${totalHours}j</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDisciplineCellDetail(cellKey) {
+      const info = currentDisciplineCellsMap.get(cellKey);
+      if (!info) return;
+      document.getElementById('disciplinePopupTitle').textContent = `${info.store} — ${info.dateLabel}`;
+      document.getElementById('disciplinePopupSubtitle').textContent = `Store Trainer: ${info.trainers} • ${info.records.length} Sesi Pelatihan`;
+
+      document.getElementById('disciplinePopupList').innerHTML = info.records.map((r) => {
+        const cat = classifyTopicCategory(r);
+        const catBadge = cat === 'MANDATORY'
+          ? 'bg-emerald-600 text-white'
+          : (cat === 'ROLEPLAY' ? 'bg-indigo-600 text-white' : 'bg-sky-600 text-white');
+        const hasPhoto = recordHasAnyRealPhoto(r);
+        return `
+          <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/40 p-3.5 text-xs space-y-1.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${badgeColor}">${badgeLabel}</span>
-              <span class="font-extrabold text-slate-700">${escapeHtml(rec.status)} • ${rec.hours} Jam</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${catBadge}">${cat}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.status === 'Delivered' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-orange-100 text-orange-800 border border-orange-300'}">${escapeHtml(r.status)}</span>
+              </div>
+              <span class="font-extrabold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-lg">${r.session} Sesi (${r.hours} Jam)</span>
             </div>
-            <p class="font-extrabold text-slate-900 text-sm">${escapeHtml(rec.topic)}</p>
-            <p class="text-slate-700">Trainer: <strong>${escapeHtml(rec.trainerName)}</strong> • Metode: ${escapeHtml(rec.trainingType)}</p>
-            <p class="text-slate-600">Peserta (${rec.totalStaffTrained}/${rec.totalEmployee}): ${escapeHtml((rec.participants || []).join(', ') || '-')}</p>
-            ${rec.comment ? `<p class="text-slate-600 italic">Catatan: ${escapeHtml(rec.comment)}</p>` : ''}
+            <p class="font-extrabold text-slate-900 text-sm">${escapeHtml(r.topic)}</p>
+            <p class="text-slate-700"><strong>Trainer Pengisi:</strong> ${escapeHtml(r.trainerName)} • <strong>Metode:</strong> ${escapeHtml(r.trainingType)}</p>
+            <p class="text-slate-700"><strong>Waktu Input:</strong> ${escapeHtml(r.timestamp)}</p>
+            <p class="text-slate-700"><strong>Peserta (${r.totalStaffTrained}/${r.totalEmployee}):</strong> ${escapeHtml((r.participants || []).join(', ') || '-')}</p>
+            <p class="text-slate-700"><strong>Evaluasi Skor:</strong> Pre ${escapeHtml(String(r.preScore))} → Post ${escapeHtml(String(r.postScore))}</p>
+            ${r.comment ? `<p class="text-slate-600 bg-white border border-orange-200 rounded-xl px-2.5 py-1.5 italic">“${escapeHtml(r.comment)}”</p>` : ''}
+            ${hasPhoto ? `
+              <div class="pt-1">
+                <button type="button" data-open-lightbox-from-popup="${escapeHtml(r.id)}" class="btn-popup-open-photo px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-white text-[11px] font-extrabold shadow-xs cursor-pointer">
+                  🖼 Lihat Foto Dokumentasi
+                </button>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
 
-      document.getElementById('disciplineCellDetailCard')?.classList.add('hidden');
       document.getElementById('disciplinePopupModal').classList.remove('hidden');
     }
 
-    function closeDisciplinePopupModal() {
-      document.getElementById('disciplinePopupModal')?.classList.add('hidden');
-    }
+    function exportExcelMatrixQuarter() {
+      const quarterKey = document.getElementById('summaryQuarterSelect')?.value || getCurrentQuarterKey();
+      const monthIndices = QUARTER_MONTH_MAP[quarterKey] || [9, 10, 11];
+      const records = getFilteredSummaryRecords();
+      const targetYear = records.length ? extractDatePartsFromRecord(records[0]).year : new Date().getFullYear();
 
-    function buildZeroActivityWaText(zeroStores) {
-      const periodVal = document.getElementById('summaryFilterMonth')?.value || getCurrentCalendarMonthLabel();
-      const trRegVal = document.getElementById('summaryFilterTrainerRegion')?.value || 'ALL';
-      const storeVal = document.getElementById('summaryFilterStore')?.value || 'ALL';
-      const modVal = document.getElementById('summaryFilterModule')?.value || 'ALL';
-
-      const filterParts = [
-        `Periode: ${periodVal === 'ALL' ? 'Semua Periode' : periodVal}`,
-        `Trainer Region: ${trRegVal === 'ALL' ? 'Semua' : trRegVal}`,
-        `Store: ${storeVal === 'ALL' ? 'Semua' : storeVal}`,
-        `Modul: ${modVal === 'ALL' ? 'Semua' : modVal}`
-      ];
-
-      const lines = [
-        `📋 *Store dengan Store Trainer Tanpa Aktivitas Pada Periode Ini*`,
-        `🗓️ ${filterParts.join(' | ')}`,
-        `📊 Total: *${zeroStores.length} Store*`,
-        ``
-      ];
-
-      if (!zeroStores.length) {
-        lines.push(`✅ Seluruh Store dengan Store Trainer sudah memiliki aktivitas pada periode dan filter ini.`);
-      } else {
-        zeroStores.forEach((s, i) => {
-          const trainers = (s.storeTrainers && s.storeTrainers.length) ? s.storeTrainers.join(', ') : '-';
-          lines.push(`${i + 1}. *${s.store}* — Trainer: ${trainers}`);
+      const buildMatrixRowCells = (topicName, defaultType, isMandatory) => {
+        const matched = records.filter((r) => {
+          const catMatch = isMandatory ? r.modules === 'Mandatory' : r.modules !== 'Mandatory';
+          return catMatch && normalizeKeyText(r.topic) === normalizeKeyText(topicName);
         });
-      }
 
-      return lines.join('\n');
+        const distinctTypes = Array.from(new Set(matched.map((r) => r.trainingType).filter(Boolean)));
+        const typeDisplay = distinctTypes.length ? distinctTypes.join(', ') : defaultType;
+
+        let quarterSessions = 0;
+        let quarterHours = 0;
+        const monthColsHtml = monthIndices.map((mIdx) => {
+          const mRecs = matched.filter((r) => extractMonthIndexFromRecord(r) === mIdx);
+          const sCount = mRecs.length;
+          const hSum = Number(mRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
+          quarterSessions += sCount;
+          quarterHours = Number((quarterHours + hSum).toFixed(2));
+          return `
+            <td style="text-align:center;">${sCount > 0 ? sCount : ''}</td>
+            <td style="text-align:center;">${hSum > 0 ? hSum : ''}</td>
+          `;
+        }).join('');
+
+        return `
+          <tr>
+            <td>${escapeHtml(topicName)}</td>
+            <td style="text-align:center;">${escapeHtml(typeDisplay)}</td>
+            ${monthColsHtml}
+            <td style="text-align:center;font-weight:bold;background:#f8fafc;">${quarterSessions > 0 ? quarterSessions : ''}</td>
+            <td style="text-align:center;font-weight:bold;background:#f8fafc;">${quarterHours > 0 ? quarterHours : ''}</td>
+          </tr>
+        `;
+      };
+
+      const monthHeadersTop = monthIndices.map((mIdx) => `<th colspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">${ENGLISH_MONTHS[mIdx]}</th>`).join('');
+      const monthHeadersSub = monthIndices.map(() => `<th style="background:#000000;color:#ffffff;font-weight:bold;">Session</th><th style="background:#000000;color:#ffffff;font-weight:bold;">Hours</th>`).join('');
+
+      const mandatoryRowsHtml = MATRIX_MANDATORY_TOPICS.map((item) => buildMatrixRowCells(item.topic, item.defaultType, true)).join('');
+      const otherRowsHtml = MATRIX_OTHER_TOPICS.map((item) => buildMatrixRowCells(item.topic, item.defaultType, false)).join('');
+
+      const htmlDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt;">
+            <tr>
+              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;min-width:260px;">Mandatory</th>
+              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;min-width:110px;">Type</th>
+              ${monthHeadersTop}
+              <th colspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Total ${quarterKey}</th>
+            </tr>
+            <tr>
+              ${monthHeadersSub}
+              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Session</th>
+              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Hours</th>
+            </tr>
+            ${mandatoryRowsHtml}
+            <tr>
+              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Other</th>
+              <th rowspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Type</th>
+              ${monthHeadersTop}
+              <th colspan="2" style="background:#000000;color:#ffffff;font-weight:bold;">Total ${quarterKey}</th>
+            </tr>
+            <tr>
+              ${monthHeadersSub}
+              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Session</th>
+              <th style="background:#000000;color:#ffffff;font-weight:bold;">Total Hours</th>
+            </tr>
+            ${otherRowsHtml}
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      triggerBlobDownload(blob, `PlanAndResult_Matrix_Recap_${quarterKey}_${targetYear}.xls`);
+      showBanner('success', `Export Excel Matrix (${quarterKey}) Berhasil`, 'Format Matrix Recap Mandatory & Other telah diunduh.');
     }
 
-    async function copyTextWithFallback(text) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (e) {}
-      }
+    function exportSummaryToPptx() {
+      if (typeof PptxGenJS === 'undefined') return;
+      const records = getFilteredSummaryRecords();
+      const pptx = new PptxGenJS();
+      pptx.layout = 'LAYOUT_16x9';
+      pptx.title = 'Laporan Ringkasan Plan And Result';
 
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      ta.style.left = '-9999px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        ta.setSelectionRange(0, ta.value.length);
-      } catch (e) {}
+      const slide1 = pptx.addSlide();
+      slide1.background = { color: 'ECFDF5' };
+      slide1.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 1.4, fill: { color: '0F172A' } });
+      slide1.addText('PLAN AND RESULT — RINGKASAN KINERJA PELATIHAN', {
+        x: 0.6, y: 0.35, w: 12.1, h: 0.7, fontSize: 22, bold: true, color: 'FFFFFF'
+      });
 
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (e) {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      return ok;
+      const totalHours = records.reduce((a, b) => a + (Number(b.hours) || 0), 0);
+      const mandC = records.filter((r) => classifyTopicCategory(r) === 'MANDATORY').length;
+      const trainC = records.filter((r) => classifyTopicCategory(r) === 'TRAINING').length;
+      const roleC = records.filter((r) => classifyTopicCategory(r) === 'ROLEPLAY').length;
+
+      const cards = [
+        { title: 'TOTAL SESSIONS', val: String(records.length), color: '0284C7' },
+        { title: 'MANDATORY', val: String(mandC), color: '059669' },
+        { title: 'OTHER TRAINING', val: String(trainC), color: '0D9488' },
+        { title: 'OTHER ROLEPLAY', val: String(roleC), color: '4F46E5' },
+        { title: 'TOTAL HOURS', val: `${totalHours} Jam`, color: 'EA580C' }
+      ];
+      cards.forEach((c, idx) => {
+        const xPos = 0.5 + idx * 2.5;
+        slide1.addShape(pptx.ShapeType.roundRect, { x: xPos, y: 1.8, w: 2.3, h: 1.6, fill: { color: 'FFFFFF' }, line: { color: c.color, width: 2 } });
+        slide1.addText(c.title, { x: xPos + 0.1, y: 1.95, w: 2.1, h: 0.3, fontSize: 10, bold: true, color: '475569' });
+        slide1.addText(c.val, { x: xPos + 0.1, y: 2.35, w: 2.1, h: 0.7, fontSize: 22, bold: true, color: c.color });
+      });
+
+      pptx.writeFile({ fileName: `PlanAndResult_Summary_${new Date().toISOString().slice(0, 10)}.pptx` });
+      showBanner('success', 'Export PPTX Berhasil', 'File presentasi PowerPoint telah diunduh.');
     }
 
-    async function handleCopyZeroActivityWa() {
-      const zeroStores = Array.isArray(window.__latestZeroActivityStores) ? window.__latestZeroActivityStores : [];
-      const waText = buildZeroActivityWaText(zeroStores);
-      const copied = await copyTextWithFallback(waText);
-      const btn = document.getElementById('btnCopyZeroActivityWa');
-
-      if (copied && btn) {
-        const origHtml = btn.innerHTML;
-        btn.innerHTML = '<span>✓ Tersalin</span>';
-        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-        btn.classList.add('bg-teal-700');
-        setTimeout(() => {
-          btn.innerHTML = origHtml;
-          btn.classList.remove('bg-teal-700');
-          btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-        }, 1800);
-      }
-
-      openWaCopyPopupModal(copied, zeroStores.length, waText);
-    }
-
-    function showBanner(type, title, htmlMessage) {
+    function showBanner(type, title, htmlMsg) {
       const banner = document.getElementById('statusBanner');
       const icon = document.getElementById('statusBannerIcon');
-      document.getElementById('statusBannerTitle').textContent = title;
-      document.getElementById('statusBannerMessage').innerHTML = htmlMessage;
+      const titleEl = document.getElementById('statusBannerTitle');
+      const msgEl = document.getElementById('statusBannerMessage');
+      banner.classList.remove('hidden', 'bg-red-50', 'border-red-500', 'text-red-950', 'bg-emerald-50', 'border-emerald-500', 'text-emerald-950', 'bg-sky-50', 'border-sky-500', 'text-sky-950');
 
-      banner.className = 'rounded-2xl p-4 border-2 shadow-md transition-all block';
-      if (type === 'success') {
-        banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
-        icon.className = 'w-7 h-7 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
-        icon.textContent = '✓';
-      } else if (type === 'error') {
-        banner.classList.add('bg-pink-50', 'border-pink-500', 'text-pink-950');
-        icon.className = 'w-7 h-7 rounded-xl bg-pink-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
+      if (type === 'error') {
+        banner.classList.add('bg-red-50', 'border-red-500', 'text-red-950');
+        icon.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-white shrink-0 mt-0.5 bg-red-600';
         icon.textContent = '!';
+      } else if (type === 'success') {
+        banner.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-950');
+        icon.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-white shrink-0 mt-0.5 bg-emerald-600';
+        icon.textContent = '✓';
       } else {
-        banner.classList.add('bg-sky-50', 'border-sky-400', 'text-sky-950');
-        icon.className = 'w-7 h-7 rounded-xl bg-sky-600 text-white font-extrabold flex items-center justify-center shrink-0 mt-0.5';
+        banner.classList.add('bg-sky-50', 'border-sky-500', 'text-sky-950');
+        icon.className = 'w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-white shrink-0 mt-0.5 bg-sky-600';
         icon.textContent = 'i';
       }
+
+      titleEl.textContent = title;
+      msgEl.innerHTML = htmlMsg;
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function bindAllEvents() {
+    function setupPhotoDropzone(kind) {
+      const zoneId = kind === 'training' ? 'trainingPhotoDropzone' : (kind === 'pre' ? 'prePhotoDropzone' : 'postPhotoDropzone');
+      const inputId = kind === 'training' ? 'trainingPhotoInput' : (kind === 'pre' ? 'prePhotoInput' : 'postPhotoInput');
+      const zone = document.getElementById(zoneId);
+      const input = document.getElementById(inputId);
+
+      input.addEventListener('change', (e) => {
+        if (e.target.files?.[0]) handlePhotoSelected(e.target.files[0], kind);
+      });
+
+      zone.addEventListener('click', (e) => {
+        if (e.target.closest('[data-clear-kind]')) return;
+        input.click();
+      });
+
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('drag-active');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drag-active'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-active');
+        if (e.dataTransfer?.files?.[0]) handlePhotoSelected(e.dataTransfer.files[0], kind);
+      });
+    }
+
+    function setDefaultTrainingDateInput() {
+      const trainDateEl = document.getElementById('trainingDateInput');
+      if (!trainDateEl) return;
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      trainDateEl.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function initApp() {
+      masterEmployees = loadCachedEmployees().map((emp, i) => normalizeMasterEmployeeRow(emp, i));
+      pnrRecords = loadCachedRecords();
+
+      setDefaultTrainingDateInput();
+      calculateHoursFormula();
+      updateScoreGainPreview();
+      refreshAllDynamicViews();
+      refreshNeonHighlights();
+
       document.querySelectorAll('.nav-view-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
       });
 
-      const syncBtn = document.getElementById('btnSyncNowUnified');
-      if (syncBtn) syncBtn.addEventListener('click', () => syncWithGasBackend());
+      document.getElementById('btnSyncNowUnified').addEventListener('click', () => syncWithGasBackend(false));
 
-      const openTnc = () => document.getElementById('tncModal').classList.remove('hidden');
-      const closeTnc = () => document.getElementById('tncModal').classList.add('hidden');
-      document.getElementById('btnOpenTncHeader').addEventListener('click', openTnc);
-      document.getElementById('btnOpenTncInline').addEventListener('click', openTnc);
-      document.getElementById('btnCloseTncModal').addEventListener('click', closeTnc);
-      document.getElementById('btnAcceptTncModal').addEventListener('click', () => {
-        document.getElementById('tncAgreeCheckbox').checked = true;
-        closeTnc();
-        refreshNeonHighlights();
+      document.getElementById('btnSplashEnterApp').addEventListener('click', () => {
+        dismissSplashGateToApp();
       });
 
-      document.getElementById('btnCloseBanner').addEventListener('click', () => {
-        document.getElementById('statusBanner').classList.add('hidden');
+      document.getElementById('btnSplashRetry').addEventListener('click', () => {
+        syncWithGasBackend(true);
+      });
+      document.getElementById('btnSplashContinueOffline').addEventListener('click', () => {
+        dismissSplashGateToApp();
       });
 
       const emailInput = document.getElementById('trainerEmailInput');
-      emailInput.addEventListener('input', () => { handleEmailInput(); refreshNeonHighlights(); });
+      emailInput.addEventListener('input', handleEmailInput);
       emailInput.addEventListener('focus', handleEmailInput);
       document.getElementById('btnToggleEmailList').addEventListener('click', () => {
         const dd = document.getElementById('emailSuggestDropdown');
         if (dd.classList.contains('hidden')) handleEmailInput();
         else dd.classList.add('hidden');
       });
+
       document.getElementById('emailSuggestDropdown').addEventListener('click', (e) => {
         const btn = e.target.closest('.email-suggest-item');
         if (!btn) return;
-        applySelectedEmployee(btn.getAttribute('data-select-email'), btn.getAttribute('data-select-nama'), btn.getAttribute('data-select-store'));
+        applySelectedEmployee(
+          btn.getAttribute('data-select-email'),
+          btn.getAttribute('data-select-nama'),
+          btn.getAttribute('data-select-store')
+        );
       });
+
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('#trainerEmailInput') && !e.target.closest('#emailSuggestDropdown') && !e.target.closest('#btnToggleEmailList')) {
-          document.getElementById('emailSuggestDropdown').classList.add('hidden');
+        const dropdown = document.getElementById('emailSuggestDropdown');
+        if (!dropdown.contains(e.target) && e.target !== emailInput && e.target.id !== 'btnToggleEmailList') {
+          dropdown.classList.add('hidden');
         }
       });
 
       document.getElementById('participantsGrid').addEventListener('change', (e) => {
-        if (e.target.classList.contains('participant-checkbox')) syncCheckedParticipants(e.target);
+        if (e.target.classList.contains('participant-checkbox')) {
+          syncCheckedParticipants(e.target);
+        }
       });
+
       document.getElementById('btnSelectAllParticipants').addEventListener('click', () => {
-        document.querySelectorAll('.participant-item-card:not(.hidden) .participant-checkbox').forEach((cb) => { cb.checked = true; });
+        const checkboxes = Array.from(document.querySelectorAll('.participant-checkbox'));
+        if (!checkboxes.length) return;
+        if (isRoleplaySelectionActive()) {
+          checkboxes.forEach((cb, i) => { cb.checked = (i === 0); });
+          syncCheckedParticipants(checkboxes[0]);
+          showBanner('info', 'Mode Roleplay 1-on-1', `Materi Roleplay wajib dilakukan 1-on-1 (1 karyawan per sesi, batas maksimal ${MAX_ROLEPLAY_HOURS_PER_PERSON} jam/orang per bulan).`);
+          return;
+        }
+        checkboxes.forEach((cb) => { cb.checked = true; });
         syncCheckedParticipants();
       });
+
       document.getElementById('btnClearParticipants').addEventListener('click', () => {
         document.querySelectorAll('.participant-checkbox').forEach((cb) => { cb.checked = false; });
         syncCheckedParticipants();
       });
+
       document.getElementById('participantSearchFilter').addEventListener('input', (e) => {
         const q = (e.target.value || '').trim().toLowerCase();
         document.querySelectorAll('.participant-item-card').forEach((card) => {
-          card.classList.toggle('hidden', Boolean(q && !card.dataset.searchText.includes(q)));
+          card.classList.toggle('hidden', q && !(card.dataset.searchText || '').includes(q));
         });
       });
-      document.getElementById('btnAddCustomParticipant').addEventListener('click', addCustomParticipant);
-      document.getElementById('customParticipantInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); addCustomParticipant(); }
-      });
 
-      document.getElementById('trainingDateInput')?.addEventListener('change', () => refreshNeonHighlights());
+      document.getElementById('btnAddCustomParticipant').addEventListener('click', addCustomParticipant);
       document.getElementById('modulesSelect').addEventListener('change', handleModuleChange);
       document.getElementById('topicSelect').addEventListener('change', handleTopicChange);
+      document.getElementById('customTopicInput').addEventListener('input', () => {
+        syncCheckedParticipants();
+        refreshNeonHighlights();
+      });
+      document.getElementById('trainingDateInput').addEventListener('change', () => refreshNeonHighlights());
       document.getElementById('totalSessionSelect').addEventListener('change', calculateHoursFormula);
       document.getElementById('statusSelect').addEventListener('change', handleStatusChange);
 
-      ['pre', 'post'].forEach((which) => {
-        const sel = document.getElementById(which === 'pre' ? 'preScoreSelect' : 'postScoreSelect');
-        const cus = document.getElementById(which === 'pre' ? 'preScoreCustomInput' : 'postScoreCustomInput');
-        sel.addEventListener('change', () => {
-          cus.classList.toggle('hidden', sel.value !== 'custom');
-          if (sel.value === 'custom') cus.focus();
+      ['preScoreSelect', 'postScoreSelect'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          const isPre = id === 'preScoreSelect';
+          const cus = document.getElementById(isPre ? 'preScoreCustomInput' : 'postScoreCustomInput');
+          cus.classList.toggle('hidden', e.target.value !== 'custom');
           updateScoreGainPreview();
         });
-        cus.addEventListener('input', updateScoreGainPreview);
+      });
+
+      ['preScoreCustomInput', 'postScoreCustomInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateScoreGainPreview);
       });
 
       document.getElementById('anyCommentSelect').addEventListener('change', handleCommentSelectChange);
       document.getElementById('anyCommentInput').addEventListener('input', () => refreshNeonHighlights());
+      document.getElementById('totalEmployeeManual').addEventListener('input', () => refreshNeonHighlights());
+      document.getElementById('totalStaffTrainedManual').addEventListener('input', () => refreshNeonHighlights());
 
-      [
-        { kind: 'training', inputId: 'trainingPhotoInput', zoneId: 'trainingPhotoDropzone' },
-        { kind: 'pre', inputId: 'prePhotoInput', zoneId: 'prePhotoDropzone' },
-        { kind: 'post', inputId: 'postPhotoInput', zoneId: 'postPhotoDropzone' }
-      ].forEach(({ kind, inputId, zoneId }) => {
-        const inp = document.getElementById(inputId);
-        const zone = document.getElementById(zoneId);
-        inp.addEventListener('change', (e) => {
-          if (e.target.files && e.target.files[0]) handlePhotoSelected(e.target.files[0], kind);
-        });
-        zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('drag-active'); });
-        zone.addEventListener('dragleave', () => zone.classList.remove('drag-active'));
-        zone.addEventListener('drop', (e) => {
-          e.preventDefault();
-          zone.classList.remove('drag-active');
-          if (e.dataTransfer.files && e.dataTransfer.files[0]) handlePhotoSelected(e.dataTransfer.files[0], kind);
+      setupPhotoDropzone('training');
+      setupPhotoDropzone('pre');
+      setupPhotoDropzone('post');
+
+      document.querySelectorAll('[data-clear-kind]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearUploadedPhoto(btn.getAttribute('data-clear-kind'));
         });
       });
 
-      document.addEventListener('click', (e) => {
-        const trig = e.target.closest('[data-trigger-file]');
-        if (trig) {
-          const tInp = document.getElementById(trig.getAttribute('data-trigger-file'));
-          if (tInp) tInp.click();
-          return;
-        }
-        const clr = e.target.closest('[data-clear-kind]');
-        if (clr) { clearUploadedPhoto(clr.getAttribute('data-clear-kind')); return; }
-
-        const lbBtn = e.target.closest('.btn-open-lightbox');
-        if (lbBtn) { openCollageLightbox(lbBtn.getAttribute('data-open-lightbox')); return; }
-
-        const pngBtn = e.target.closest('.btn-download-png');
-        if (pngBtn) { downloadCollageAsPng(pngBtn.getAttribute('data-download-png')); return; }
-
-        const discDayBtn = e.target.closest('.discipline-day-btn');
-        if (discDayBtn) {
-          openDisciplineCellDetail(
-            discDayBtn.getAttribute('data-disc-store'),
-            discDayBtn.getAttribute('data-disc-day'),
-            discDayBtn.getAttribute('data-disc-code') || ''
-          );
-        }
+      document.getElementById('pnrSubmitForm').addEventListener('submit', handleFormSubmit);
+      document.getElementById('btnCloseBanner').addEventListener('click', () => {
+        document.getElementById('statusBanner').classList.add('hidden');
       });
 
-      document.getElementById('btnCloseLightbox').addEventListener('click', () => {
-        document.getElementById('collageLightboxModal').classList.add('hidden');
-      });
-
-      document.getElementById('btnCloseDisciplineDetail')?.addEventListener('click', () => {
-        document.getElementById('disciplineCellDetailCard')?.classList.add('hidden');
-      });
-
-      document.getElementById('btnCloseDisciplinePopup')?.addEventListener('click', closeDisciplinePopupModal);
-      document.getElementById('disciplinePopupModal')?.addEventListener('click', (e) => {
-        if (e.target.id === 'disciplinePopupModal') closeDisciplinePopupModal();
-      });
-
-      document.getElementById('btnCopyZeroActivityWa')?.addEventListener('click', handleCopyZeroActivityWa);
-      document.getElementById('btnCloseWaCopyModal')?.addEventListener('click', closeWaCopyPopupModal);
-      document.getElementById('btnConfirmWaCopyModal')?.addEventListener('click', closeWaCopyPopupModal);
-      document.getElementById('waCopyPopupModal')?.addEventListener('click', (e) => {
-        if (e.target.id === 'waCopyPopupModal') closeWaCopyPopupModal();
-      });
-
-      const galleryMonthSel = document.getElementById('galleryFilterMonth');
-      galleryMonthSel.addEventListener('change', () => {
-        galleryMonthSel.dataset.userSelectedAll = galleryMonthSel.value === 'ALL' ? '1' : '0';
+      document.getElementById('galleryFilterMonth').addEventListener('change', (e) => {
+        e.target.dataset.userSelectedAll = e.target.value === 'ALL' ? '1' : '0';
         renderCollageGallery();
       });
       ['galleryFilterModuleTopic', 'galleryFilterStore', 'gallerySortOrder', 'galleryFilterStatus'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderCollageGallery);
       });
       document.getElementById('gallerySearchInput').addEventListener('input', debounceFn(renderCollageGallery, 140));
+
       document.getElementById('btnResetGalleryFilters').addEventListener('click', () => {
-        galleryMonthSel.value = getCurrentCalendarMonthLabel();
-        galleryMonthSel.dataset.userSelectedAll = '0';
+        const mSel = document.getElementById('galleryFilterMonth');
+        mSel.dataset.userSelectedAll = '0';
+        mSel.value = getCurrentCalendarMonthLabel();
         document.getElementById('galleryFilterModuleTopic').value = 'ALL';
         document.getElementById('galleryFilterStore').value = 'ALL';
         document.getElementById('gallerySortOrder').value = 'NEWEST';
@@ -5981,22 +5457,51 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         renderCollageGallery();
       });
 
-      const summaryMonthSel = document.getElementById('summaryFilterMonth');
-      summaryMonthSel.addEventListener('change', () => {
-        summaryMonthSel.dataset.userSelectedAll = summaryMonthSel.value === 'ALL' ? '1' : '0';
+      document.getElementById('collageGalleryGrid').addEventListener('click', (e) => {
+        const openBtn = e.target.closest('.btn-open-lightbox');
+        if (openBtn) {
+          openCollageLightbox(openBtn.getAttribute('data-open-lightbox'));
+          return;
+        }
+        const dlBtn = e.target.closest('.btn-download-png');
+        if (dlBtn) {
+          downloadCollageAsPng(dlBtn.getAttribute('data-download-png'));
+        }
+      });
+
+      document.getElementById('btnCloseLightbox').addEventListener('click', () => {
+        document.getElementById('collageLightboxModal').classList.add('hidden');
+      });
+
+      document.getElementById('summaryFilterMonth').addEventListener('change', (e) => {
+        e.target.dataset.userSelectedAll = e.target.value === 'ALL' ? '1' : '0';
         renderSummaryDashboard();
       });
       ['summaryFilterTrainerRegion', 'summaryFilterStore', 'summaryFilterModule', 'summaryFilterStatus'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderSummaryDashboard);
       });
 
+      document.getElementById('btnCopyZeroActivityWa')?.addEventListener('click', copyZeroActivityStoresForWhatsApp);
+
+      document.getElementById('btnCloseWaCopyModal')?.addEventListener('click', () => {
+        document.getElementById('waCopyPopupModal').classList.add('hidden');
+      });
+      document.getElementById('btnConfirmWaCopyModal')?.addEventListener('click', () => {
+        document.getElementById('waCopyPopupModal').classList.add('hidden');
+      });
+      document.getElementById('waCopyPopupModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'waCopyPopupModal') {
+          document.getElementById('waCopyPopupModal').classList.add('hidden');
+        }
+      });
+
       document.getElementById('summaryExportDropdown').addEventListener('change', (e) => {
-        const mode = e.target.value;
+        const val = e.target.value;
+        if (!val) return;
+        if (val === 'excel_matrix') exportExcelMatrixQuarter();
+        else if (val === 'ppt') exportSummaryToPptx();
+        else if (val === 'pdf') window.print();
         e.target.value = '';
-        if (!mode) return;
-        if (mode === 'excel_matrix') exportSummaryExcelMatrix();
-        else if (mode === 'ppt') exportSummaryPptPresentation();
-        else if (mode === 'pdf') window.print();
       });
 
       ['disciplineFilterMonth', 'disciplineFilterTrainerRegion', 'disciplineFilterTrainerStatus', 'disciplineFilterActivityType', 'disciplineFilterStatus'].forEach((id) => {
@@ -6004,51 +5509,50 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       });
       document.getElementById('disciplineSearchStore').addEventListener('input', debounceFn(renderDisciplineMatrix, 140));
 
-      document.getElementById('pnrSubmitForm').addEventListener('submit', handleFormSubmit);
-    }
-
-    function getTodayIsoLocalDate() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function setDefaultTrainingDateInput() {
-      const dateInp = document.getElementById('trainingDateInput');
-      if (dateInp && !dateInp.value) {
-        dateInp.value = getTodayIsoLocalDate();
-      }
-    }
-
-    function initApp() {
-      masterEmployees = loadCachedEmployees().map((emp, i) => normalizeMasterEmployeeRow(emp, i));
-      pnrRecords = loadCachedRecords().map((rec, i) => ({
-        ...rec,
-        storeCode: rec.storeCode || extractStoreCode(rec.store)
-      }));
-
-      document.getElementById('btnSplashRetry')?.addEventListener('click', () => {
-        syncWithGasBackend(true);
+      document.getElementById('disciplineMatrixBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('.discipline-day-btn');
+        if (!btn) return;
+        openDisciplineCellDetail(btn.getAttribute('data-cell-key'));
       });
-      document.getElementById('btnSplashContinueOffline')?.addEventListener('click', () => {
-        openAppFromSplashGate();
-      });
-      document.getElementById('btnSplashEnter')?.addEventListener('click', closeSplashAndEnterApp);
 
-      bindAllEvents();
-      setDefaultTrainingDateInput();
-      handleModuleChange();
-      handleStatusChange();
-      calculateHoursFormula();
-      updateScoreGainPreview();
-      refreshNeonHighlights();
-      refreshAllDynamicViews();
+      document.getElementById('btnCloseDisciplineDetail').addEventListener('click', () => {
+        document.getElementById('disciplineCellDetailCard').classList.add('hidden');
+      });
+
+      document.getElementById('btnCloseDisciplinePopup').addEventListener('click', () => {
+        document.getElementById('disciplinePopupModal').classList.add('hidden');
+      });
+      document.getElementById('disciplinePopupModal').addEventListener('click', (e) => {
+        if (e.target.id === 'disciplinePopupModal') {
+          document.getElementById('disciplinePopupModal').classList.add('hidden');
+          return;
+        }
+        const photoBtn = e.target.closest('.btn-popup-open-photo');
+        if (photoBtn) {
+          document.getElementById('disciplinePopupModal').classList.add('hidden');
+          openCollageLightbox(photoBtn.getAttribute('data-open-lightbox-from-popup'));
+        }
+      });
+
+      document.getElementById('btnOpenTncHeader').addEventListener('click', () => {
+        document.getElementById('tncModal').classList.remove('hidden');
+      });
+      document.getElementById('btnOpenTncInline').addEventListener('click', () => {
+        document.getElementById('tncModal').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseTncModal').addEventListener('click', () => {
+        document.getElementById('tncModal').classList.add('hidden');
+      });
+      document.getElementById('btnAcceptTncModal').addEventListener('click', () => {
+        document.getElementById('tncAgreeCheckbox').checked = true;
+        document.getElementById('tncModal').classList.add('hidden');
+        refreshNeonHighlights();
+      });
+
       syncWithGasBackend(true);
     }
 
-    document.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
