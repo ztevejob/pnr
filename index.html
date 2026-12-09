@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -987,7 +988,7 @@
             class="pnr-orange-field px-3 py-1.5 pr-8 text-xs font-extrabold text-slate-900 shadow-2xs cursor-pointer !rounded-xl">
             <option value="" selected>⬇ Export Laporan...</option>
             <option value="excel_matrix">📗 Export Excel Matrix Recap (.xls)</option>
-            <option value="ppt">📊 Export PPT Presentasi (.ppt)</option>
+            <option value="ppt">📊 Export PPTX Presentasi (.pptx)</option>
             <option value="pdf">🖨 Cetak / PDF</option>
           </select>
         </div>
@@ -4450,9 +4451,36 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
     }
 
     /**
-     * Hasilkan file presentasi Office yang bersih dan valid tanpa karakter kontrol atau kesalahan sintaks XML.
+     * Helper menangkap canvas Chart.js menjadi gambar PNG Data URL beresolusi tinggi dengan latar belakang putih bersih.
      */
-    function exportSummaryPptPresentation() {
+    function captureChartCanvasAsPng(canvasId) {
+      try {
+        const srcCanvas = document.getElementById(canvasId);
+        if (!srcCanvas || !srcCanvas.width || !srcCanvas.height) return null;
+        const tmpCanvas = document.createElement('canvas');
+        tmpCanvas.width = srcCanvas.width;
+        tmpCanvas.height = srcCanvas.height;
+        const ctx = tmpCanvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, tmpCanvas.width, tmpCanvas.height);
+        ctx.drawImage(srcCanvas, 0, 0);
+        return tmpCanvas.toDataURL('image/png');
+      } catch (err) {
+        console.warn('Gagal menangkap canvas chart:', canvasId, err);
+        return null;
+      }
+    }
+
+    /**
+     * Hasilkan file presentasi PowerPoint asli (.pptx) menggunakan PptxGenJS dengan layout widescreen 16:9,
+     * tangkapan 4 grafik Chart.js pada Slide 1, serta paginasi otomatis untuk tabel Rekap Store & Matriks Harian.
+     */
+    async function exportSummaryPptPresentation() {
+      if (typeof PptxGenJS === 'undefined') {
+        showBanner('error', 'Library PPTX Belum Siap', 'Library PptxGenJS belum termuat. Periksa koneksi internet Anda lalu muat ulang halaman.');
+        return;
+      }
+
       const baseRecords = getScopedSummaryBaseRecords();
       const records = getFilteredSummaryRecords();
       const rawPeriodVal = document.getElementById('summaryFilterMonth').value || getCurrentCalendarMonthLabel();
@@ -4573,6 +4601,288 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         return true;
       });
 
+      const cleanText = (val) => String(val ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+
+      const scopeSummaryText = [
+        `Periode: ${rawPeriodVal === 'ALL' ? 'Semua Periode' : rawPeriodVal}`,
+        `Status: ${statusVal === 'ALL' ? 'Semua Status' : statusVal}`,
+        `Trainer Region: ${trRegVal === 'ALL' ? 'Semua' : trRegVal}`,
+        `Store: ${storeVal === 'ALL' ? 'Semua' : storeVal}`,
+        `Modul: ${modVal === 'ALL' ? 'Semua' : modVal}`
+      ].join('  |  ');
+
+      // Pastikan grafik sudah ter-render sebelum diambil tangkapan gambarnya
+      if (!summaryChartInstances.regionTarget || !summaryChartInstances.monthlyTrend) {
+        renderSummaryCharts(records, baseRecords, scopedStoresWithTrainer, targetPeriodLabel);
+      }
+      const chartImg1 = captureChartCanvasAsPng('chartRegionTargetCanvas');
+      const chartImg2 = captureChartCanvasAsPng('chartMonthlyTrendCanvas');
+      const chartImg3 = captureChartCanvasAsPng('chartCategoryMixCanvas');
+      const chartImg4 = captureChartCanvasAsPng('chartScoreEffectivenessCanvas');
+
+      const pptx = new PptxGenJS();
+      pptx.layout = 'LAYOUT_WIDE'; // 13.333 in x 7.5 in
+      pptx.author = 'Plan And Result 2026 - Training Department';
+      pptx.company = 'Digimap - MAPTECH';
+      pptx.subject = `Laporan Pelatihan Ritel - ${targetPeriodLabel}`;
+      pptx.title = `Plan And Result 2026 (${targetPeriodLabel})`;
+
+      const addSlideFooter = (slide, pageLabel) => {
+        slide.addText(`Plan And Result 2026 — Training & Experience Department  |  ${cleanText(targetPeriodLabel)}`, {
+          x: 0.35, y: 7.16, w: 9.5, h: 0.24,
+          fontSize: 8, color: '64748B', fontFace: 'Calibri'
+        });
+        slide.addText(pageLabel, {
+          x: 10.3, y: 7.16, w: 2.68, h: 0.24,
+          fontSize: 8, bold: true, color: '475569', align: 'right', fontFace: 'Calibri'
+        });
+      };
+
+      // =========================================================================
+      // SLIDE 1: RINGKASAN EKSEKUTIF (7 KPI + 4 CHART.JS + 3 KOTAK AUDIT)
+      // =========================================================================
+      const slide1 = pptx.addSlide();
+      slide1.background = { color: 'F8FAFC' };
+
+      // Header Banner Slide 1
+      slide1.addShape(pptx.ShapeType.rect, {
+        x: 0.35, y: 0.22, w: 12.63, h: 0.72,
+        fill: { color: '059669' }, line: { color: '047857', width: 1 }
+      });
+      slide1.addText('RINGKASAN EKSEKUTIF KINERJA PELATIHAN RITEL', {
+        x: 0.52, y: 0.28, w: 8.6, h: 0.32,
+        fontSize: 15, bold: true, color: 'FFFFFF', fontFace: 'Calibri'
+      });
+      slide1.addText(cleanText(scopeSummaryText), {
+        x: 0.52, y: 0.60, w: 9.2, h: 0.24,
+        fontSize: 8.5, color: 'ECFDF5', fontFace: 'Calibri'
+      });
+      slide1.addText(`Delivered: ${delivered.length}  •  Planning: ${planned.length}  •  Peserta: ${totalTrained}`, {
+        x: 9.4, y: 0.38, w: 3.4, h: 0.36,
+        fontSize: 9.5, bold: true, color: 'FFFFFF', align: 'right', fontFace: 'Calibri'
+      });
+
+      // 7 Kartu KPI Utama (Baris y: 1.04, h: 0.92)
+      const kpiItems = [
+        { label: 'TOTAL SESSIONS', value: `${totalSessionsCount}`, sub: `${delivered.length} Delivered / ${planned.length} Plan`, accent: '0284C7', valColor: '0369A1' },
+        { label: 'TOPIC MANDATORY', value: `${uniqueMandatoryTopics}`, sub: `${mandatoryRecs.length} sesi terlaksana`, accent: '10B981', valColor: '047857' },
+        { label: 'OTHER TRAINING', value: `${uniqueOtherTrainingTopics}`, sub: `${otherTrainingRecs.length} sesi terlaksana`, accent: '0D9488', valColor: '0F766E' },
+        { label: 'OTHER ROLEPLAY', value: `${uniqueOtherRoleplayTopics}`, sub: `${otherRoleplayRecs.length} sesi 1-on-1`, accent: '6366F1', valColor: '4338CA' },
+        { label: 'TOTAL HOURS', value: `${totalHours} j`, sub: `${totalTrained} peserta terlatih`, accent: 'F97316', valColor: 'C2410C' },
+        { label: 'MIN TARGET / MO', value: `${totalMinTargetHours} j`, sub: `Max Target: ${totalMaxTargetHours} j`, accent: 'D97706', valColor: 'B45309' },
+        { label: 'ACHIEVEMENT', value: `${achievementPct}%`, sub: 'Core Target Bulanan', accent: achievementPct >= 100 ? '059669' : 'E11D48', valColor: achievementPct >= 100 ? '047857' : 'BE123C' }
+      ];
+
+      const kpiStartX = 0.35;
+      const kpiGap = 0.11;
+      const kpiW = (12.63 - kpiGap * 6) / 7;
+      kpiItems.forEach((kpi, idx) => {
+        const kx = kpiStartX + idx * (kpiW + kpiGap);
+        slide1.addShape(pptx.ShapeType.rect, {
+          x: kx, y: 1.04, w: kpiW, h: 0.92,
+          fill: { color: 'FFFFFF' }, line: { color: 'CBD5E1', width: 0.75 }
+        });
+        slide1.addShape(pptx.ShapeType.rect, {
+          x: kx, y: 1.04, w: kpiW, h: 0.06,
+          fill: { color: kpi.accent }, line: { color: kpi.accent, width: 0 }
+        });
+        slide1.addText(kpi.label, {
+          x: kx + 0.06, y: 1.13, w: kpiW - 0.12, h: 0.2,
+          fontSize: 7.2, bold: true, color: '475569', align: 'center', fontFace: 'Calibri'
+        });
+        slide1.addText(kpi.value, {
+          x: kx + 0.06, y: 1.33, w: kpiW - 0.12, h: 0.36,
+          fontSize: 16, bold: true, color: kpi.valColor, align: 'center', fontFace: 'Calibri'
+        });
+        slide1.addText(kpi.sub, {
+          x: kx + 0.06, y: 1.70, w: kpiW - 0.12, h: 0.2,
+          fontSize: 7, color: '64748B', align: 'center', fontFace: 'Calibri'
+        });
+      });
+
+      // 4 Grafik Chart.js (2x2 Grid: y: 2.06 .. 5.42)
+      const chartCards = [
+        { title: '1. Realisasi Jam vs Min Target per Trainer Region', img: chartImg1, x: 0.35, y: 2.06, w: 6.22, h: 1.63, border: '7DD3FC', hdrBg: 'E0F2FE', hdrColor: '0369A1' },
+        { title: '2. Tren Bulanan Aktivitas & Jam Pelatihan', img: chartImg2, x: 6.76, y: 2.06, w: 6.22, h: 1.63, border: '6EE7B7', hdrBg: 'D1FAE5', hdrColor: '047857' },
+        { title: '3. Komposisi Kategori Pelatihan (M / T / R)', img: chartImg3, x: 0.35, y: 3.77, w: 6.22, h: 1.63, border: 'FDBA74', hdrBg: 'FFEDD5', hdrColor: 'C2410C' },
+        { title: '4. Efektivitas Pembelajaran (Avg Pre-Test vs Post-Test)', img: chartImg4, x: 6.76, y: 3.77, w: 6.22, h: 1.63, border: 'A5B4FC', hdrBg: 'E0E7FF', hdrColor: '4338CA' }
+      ];
+
+      chartCards.forEach((cc) => {
+        slide1.addShape(pptx.ShapeType.rect, {
+          x: cc.x, y: cc.y, w: cc.w, h: cc.h,
+          fill: { color: 'FFFFFF' }, line: { color: cc.border, width: 1 }
+        });
+        slide1.addShape(pptx.ShapeType.rect, {
+          x: cc.x, y: cc.y, w: cc.w, h: 0.25,
+          fill: { color: cc.hdrBg }, line: { color: cc.border, width: 0.5 }
+        });
+        slide1.addText(cc.title, {
+          x: cc.x + 0.1, y: cc.y + 0.02, w: cc.w - 0.2, h: 0.21,
+          fontSize: 8.5, bold: true, color: cc.hdrColor, fontFace: 'Calibri'
+        });
+        if (cc.img) {
+          slide1.addImage({
+            data: cc.img,
+            x: cc.x + 0.08,
+            y: cc.y + 0.28,
+            w: cc.w - 0.16,
+            h: cc.h - 0.32,
+            sizing: { type: 'contain', w: cc.w - 0.16, h: cc.h - 0.32 }
+          });
+        } else {
+          slide1.addText('Grafik tidak tersedia pada filter saat ini', {
+            x: cc.x + 0.1, y: cc.y + 0.65, w: cc.w - 0.2, h: 0.4,
+            fontSize: 8.5, color: '94A3B8', align: 'center', fontFace: 'Calibri'
+          });
+        }
+      });
+
+      // 3 Kotak Audit (y: 5.50, h: 1.56)
+      const formatAuditList = (items, emptyMsg, maxLines = 7) => {
+        if (!items.length) return emptyMsg;
+        const shown = items.slice(0, maxLines);
+        const extra = items.length - shown.length;
+        const lines = shown.map((item) => `• ${cleanText(item)}`);
+        if (extra > 0) lines.push(`... dan ${extra} lainnya`);
+        return lines.join('\n');
+      };
+
+      const auditBoxes = [
+        {
+          title: `Sesi Berstatus Planning (${planned.length})`,
+          body: formatAuditList(
+            planned.map((p) => `${p.store} — ${p.topic}`),
+            'Semua sesi pada cakupan ini sudah Delivered.'
+          ),
+          x: 0.35, w: 4.11, hdrBg: 'FFEDD5', hdrColor: '9A3412', border: 'FDBA74'
+        },
+        {
+          title: `Store Trainer Tanpa Aktivitas (${zeroStores.length})`,
+          body: formatAuditList(
+            zeroStores.map((s) => `${s.store} (${s.storeTrainers.join(', ')})`),
+            'Seluruh Store Trainer sudah memiliki aktivitas.'
+          ),
+          x: 4.61, w: 4.11, hdrBg: 'D1FAE5', hdrColor: '065F46', border: '6EE7B7'
+        },
+        {
+          title: `Toko Tanpa Store Trainer (${storesWithoutTrainer.length})`,
+          body: formatAuditList(
+            storesWithoutTrainer.map((s) => `${s.store} (${s.headcount} Emp)`),
+            'Semua toko pada cakupan memiliki Store Trainer.'
+          ),
+          x: 8.87, w: 4.11, hdrBg: 'FCE7F3', hdrColor: '9D174D', border: 'F9A8D4'
+        }
+      ];
+
+      auditBoxes.forEach((ab) => {
+        slide1.addShape(pptx.ShapeType.rect, {
+          x: ab.x, y: 5.50, w: ab.w, h: 1.56,
+          fill: { color: 'FFFFFF' }, line: { color: ab.border, width: 1 }
+        });
+        slide1.addShape(pptx.ShapeType.rect, {
+          x: ab.x, y: 5.50, w: ab.w, h: 0.26,
+          fill: { color: ab.hdrBg }, line: { color: ab.border, width: 0.5 }
+        });
+        slide1.addText(ab.title, {
+          x: ab.x + 0.1, y: 5.52, w: ab.w - 0.2, h: 0.22,
+          fontSize: 8.5, bold: true, color: ab.hdrColor, fontFace: 'Calibri'
+        });
+        slide1.addText(ab.body, {
+          x: ab.x + 0.1, y: 5.80, w: ab.w - 0.2, h: 1.20,
+          fontSize: 7.5, color: '1E293B', valign: 'top', fontFace: 'Calibri', lineSpacingMultiple: 1.12
+        });
+      });
+
+      // =========================================================================
+      // SLIDE REKAPITULASI PER STORE (PAGINASI OTOMATIS PER 15 STORE PER SLIDE)
+      // =========================================================================
+      const RECAP_PAGE_SIZE = 15;
+      const recapChunks = [];
+      if (recapRows.length === 0) {
+        recapChunks.push([]);
+      } else {
+        for (let i = 0; i < recapRows.length; i += RECAP_PAGE_SIZE) {
+          recapChunks.push(recapRows.slice(i, i + RECAP_PAGE_SIZE));
+        }
+      }
+
+      recapChunks.forEach((chunk, pageIdx) => {
+        const slideRecap = pptx.addSlide();
+        slideRecap.background = { color: 'F8FAFC' };
+
+        const pageSuffix = recapChunks.length > 1 ? ` (Bagian ${pageIdx + 1} dari ${recapChunks.length})` : '';
+        slideRecap.addShape(pptx.ShapeType.rect, {
+          x: 0.35, y: 0.22, w: 12.63, h: 0.66,
+          fill: { color: '0F766E' }, line: { color: '115E59', width: 1 }
+        });
+        slideRecap.addText(`REKAPITULASI KINERJA PER STORE & STORE TRAINER${pageSuffix}`, {
+          x: 0.52, y: 0.28, w: 9.8, h: 0.30,
+          fontSize: 14, bold: true, color: 'FFFFFF', fontFace: 'Calibri'
+        });
+        slideRecap.addText(`${cleanText(scopeSummaryText)}  |  Total ${recapRows.length} Store`, {
+          x: 0.52, y: 0.58, w: 11.5, h: 0.22,
+          fontSize: 8.5, color: 'CCFBF1', fontFace: 'Calibri'
+        });
+
+        const tableRows = [
+          [
+            { text: 'NO', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
+            { text: 'LOKASI STORE', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'left' } },
+            { text: 'STORE TRAINER', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'left' } },
+            { text: 'EMP', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
+            { text: 'SESI', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
+            { text: 'KOMPOSISI (M / T / R)', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
+            { text: 'TOTAL HOURS', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
+            { text: 'MIN TARGET', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
+            { text: 'MAX TARGET', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } },
+            { text: 'ACHIEVEMENT', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center' } }
+          ]
+        ];
+
+        if (!chunk.length) {
+          tableRows.push([
+            { text: 'Belum ada data rekapitulasi store pada filter yang dipilih.', options: { colspan: 10, align: 'center', color: '64748B', fill: 'FFFFFF' } }
+          ]);
+        } else {
+          chunk.forEach((row, idx) => {
+            const globalNo = pageIdx * RECAP_PAGE_SIZE + idx + 1;
+            const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
+            const rowBg = idx % 2 === 0 ? 'FFFFFF' : 'F1F5F9';
+            const achColor = ach >= 100 ? '047857' : (ach > 0 ? 'C2410C' : 'BE123C');
+            const achBg = ach >= 100 ? 'DCFCE7' : (ach > 0 ? 'FFEDD5' : 'FFE4E6');
+
+            tableRows.push([
+              { text: String(globalNo), options: { fill: rowBg, align: 'center', bold: true, color: '334155' } },
+              { text: cleanText(row.store), options: { fill: rowBg, align: 'left', bold: true, color: '0F172A' } },
+              { text: cleanText(row.trainerName), options: { fill: rowBg, align: 'left', color: '334155' } },
+              { text: String(row.empCount), options: { fill: rowBg, align: 'center', color: '334155' } },
+              { text: String(row.sessions), options: { fill: rowBg, align: 'center', bold: true, color: '0369A1' } },
+              { text: `${row.mandatoryCount}M  •  ${row.otherTrainCount}T  •  ${row.roleplayCount}R`, options: { fill: rowBg, align: 'center', color: '475569' } },
+              { text: `${row.hours} Jam`, options: { fill: rowBg, align: 'center', bold: true, color: 'C2410C' } },
+              { text: `${row.minTargetHours} Jam`, options: { fill: rowBg, align: 'center', color: '334155' } },
+              { text: `${row.maxTargetHours} Jam`, options: { fill: rowBg, align: 'center', color: '334155' } },
+              { text: `${ach}%`, options: { fill: achBg, align: 'center', bold: true, color: achColor } }
+            ]);
+          });
+        }
+
+        slideRecap.addTable(tableRows, {
+          x: 0.35,
+          y: 0.98,
+          w: 12.63,
+          colW: [0.48, 3.05, 2.35, 0.62, 0.65, 1.68, 0.98, 0.95, 0.95, 0.92],
+          rowH: 0.37,
+          fontSize: 8.5,
+          fontFace: 'Calibri',
+          valign: 'middle',
+          border: { pt: 0.5, color: 'CBD5E1' }
+        });
+      });
+
+      // =========================================================================
+      // SLIDE MATRIKS KEDISIPLINAN HARIAN (01–31, PAGINASI PER 18 STORE PER SLIDE)
+      // =========================================================================
       const { monthIdx, year } = parseMonthYearFromLabel(targetPeriodLabel);
       const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
       const disciplineStores = Array.from(storeDir.values())
@@ -4590,232 +4900,153 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         return true;
       });
 
-      let dayHeaderCells = '';
-      for (let d = 1; d <= daysInMonth; d++) {
-        dayHeaderCells += `<th style="background:#0369a1;color:#ffffff;font-size:8pt;padding:3px 2px;text-align:center;width:22px;">${String(d).padStart(2, '0')}</th>`;
+      const MATRIX_PAGE_SIZE = 18;
+      const matrixChunks = [];
+      if (disciplineStores.length === 0) {
+        matrixChunks.push([]);
+      } else {
+        for (let i = 0; i < disciplineStores.length; i += MATRIX_PAGE_SIZE) {
+          matrixChunks.push(disciplineStores.slice(i, i + MATRIX_PAGE_SIZE));
+        }
       }
 
-      const disciplineMatrixRowsHtml = disciplineStores.map((storeInfo, idx) => {
-        const storeRecs = monthDisciplineRecords.filter((r) => doesRecordMatchStoreEntry(r, storeInfo));
-        const byDay = new Map();
-        storeRecs.forEach((r) => {
-          const { day } = extractDatePartsFromRecord(r);
-          if (!byDay.has(day)) byDay.set(day, []);
-          byDay.get(day).push(r);
+      // Lebar kolom total 12.63 in: NO (0.36) + STORE/TRAINER (2.55) + SESI & ACH (0.92) + daysInMonth * dayColW (8.80)
+      const fixedLeftW = 0.36 + 2.55 + 0.92;
+      const dayColW = Number(((12.63 - fixedLeftW) / daysInMonth).toFixed(4));
+      const matrixColW = [0.36, 2.55, 0.92];
+      for (let d = 1; d <= daysInMonth; d++) {
+        matrixColW.push(dayColW);
+      }
+
+      matrixChunks.forEach((storeChunk, mPageIdx) => {
+        const slideMatrix = pptx.addSlide();
+        slideMatrix.background = { color: 'F8FAFC' };
+
+        const pageSuffix = matrixChunks.length > 1 ? ` (Bagian ${mPageIdx + 1} dari ${matrixChunks.length})` : '';
+        slideMatrix.addShape(pptx.ShapeType.rect, {
+          x: 0.35, y: 0.22, w: 12.63, h: 0.66,
+          fill: { color: '0284C7' }, line: { color: '0369A1', width: 1 }
+        });
+        slideMatrix.addText(`MATRIKS KEDISIPLINAN PELATIHAN HARIAN — ${cleanText(targetPeriodLabel.toUpperCase())}${pageSuffix}`, {
+          x: 0.52, y: 0.28, w: 10.5, h: 0.30,
+          fontSize: 13.5, bold: true, color: 'FFFFFF', fontFace: 'Calibri'
+        });
+        slideMatrix.addText(`Legenda Kode Warna:  [M] Mandatory (Hijau)   |   [T] Other Training (Biru)   |   [R] Other Roleplay (Oranye)   •   Menampilkan ${disciplineStores.length} Store`, {
+          x: 0.52, y: 0.58, w: 12.0, h: 0.22,
+          fontSize: 8.2, color: 'E0F2FE', fontFace: 'Calibri'
         });
 
-        const storeHours = Number(storeRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
-        const latestEmpRec = storeRecs.find((r) => Number(r.totalEmployee) > 0);
-        const empForTarget = storeInfo.headcount > 0 ? storeInfo.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
-        const minTarget = storeInfo.storeTrainers.length > 0 ? calculateStoreMinTargetHours(empForTarget) : 0;
-        const pct = minTarget > 0 ? Math.round((storeHours / minTarget) * 100) : (storeRecs.length > 0 ? 100 : 0);
-
-        let dayCells = '';
+        const headerRow = [
+          { text: 'NO', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center', fontSize: 7.5 } },
+          { text: 'STORE TRAINER / LOKASI STORE', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'left', fontSize: 7.5 } },
+          { text: 'SESI & ACH', options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center', fontSize: 7.5 } }
+        ];
         for (let d = 1; d <= daysInMonth; d++) {
-          const dayRecs = byDay.get(d) || [];
-          if (!dayRecs.length) {
-            dayCells += `<td style="text-align:center;font-size:8pt;color:#cbd5e1;padding:2px;">·</td>`;
-          } else {
-            const codes = Array.from(new Set(dayRecs.map((r) => {
-              const c = classifyTopicCategory(r);
-              return c === 'MANDATORY' ? 'M' : (c === 'ROLEPLAY' ? 'R' : 'T');
-            })));
-            const bg = codes.includes('M') ? '#10b981' : (codes.includes('R') ? '#f97316' : '#0ea5e9');
-            dayCells += `<td style="background:${bg};color:#ffffff;font-weight:bold;font-size:8pt;text-align:center;padding:2px;">${codes.join('+')}</td>`;
-          }
+          headerRow.push({
+            text: String(d).padStart(2, '0'),
+            options: { fill: '0369A1', color: 'FFFFFF', bold: true, align: 'center', fontSize: 7 }
+          });
         }
 
-        const trainerLabel = storeInfo.storeTrainers.length > 0 ? storeInfo.storeTrainers.join(', ') : 'Belum ada Store Trainer';
-        return `
-          <tr>
-            <td style="text-align:center;font-size:8.5pt;font-weight:bold;padding:3px;">${idx + 1}</td>
-            <td style="font-size:8.5pt;padding:3px 5px;">
-              <strong>${escapeHtml(trainerLabel)}</strong><br/>
-              <span style="color:#64748b;font-size:7.5pt;">${escapeHtml(storeInfo.store)}</span>
-            </td>
-            <td style="text-align:center;font-size:8.5pt;font-weight:bold;padding:3px;">
-              ${storeRecs.length} Sesi (${pct}%)<br/>
-              <span style="color:#0369a1;font-size:7.5pt;">${minTarget > 0 ? `${storeHours}/${minTarget}j` : `${storeHours}j`}</span>
-            </td>
-            ${dayCells}
-          </tr>
-        `;
-      }).join('');
+        const matrixRows = [headerRow];
 
-      const scopeSummaryText = [
-        `Periode: ${rawPeriodVal === 'ALL' ? 'Semua Periode' : rawPeriodVal}`,
-        `Status: ${statusVal === 'ALL' ? 'Semua Status' : statusVal}`,
-        `Trainer Region: ${trRegVal === 'ALL' ? 'Semua' : trRegVal}`,
-        `Store: ${storeVal === 'ALL' ? 'Semua' : storeVal}`,
-        `Modul: ${modVal === 'ALL' ? 'Semua' : modVal}`
-      ].join(' | ');
+        if (!storeChunk.length) {
+          matrixRows.push([
+            { text: 'Tidak ada data kedisiplinan pada periode dan filter yang dipilih.', options: { colspan: 3 + daysInMonth, align: 'center', color: '64748B', fill: 'FFFFFF' } }
+          ]);
+        } else {
+          storeChunk.forEach((storeInfo, idx) => {
+            const globalNo = mPageIdx * MATRIX_PAGE_SIZE + idx + 1;
+            const storeRecs = monthDisciplineRecords.filter((r) => doesRecordMatchStoreEntry(r, storeInfo));
+            const byDay = new Map();
+            storeRecs.forEach((r) => {
+              const { day } = extractDatePartsFromRecord(r);
+              if (!byDay.has(day)) byDay.set(day, []);
+              byDay.get(day).push(r);
+            });
 
-      const escapeXmlSafe = (val) => String(val ?? '')
-        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+            const storeHours = Number(storeRecs.reduce((acc, r) => acc + (Number(r.hours) || 0), 0).toFixed(2));
+            const latestEmpRec = storeRecs.find((r) => Number(r.totalEmployee) > 0);
+            const empForTarget = storeInfo.headcount > 0 ? storeInfo.headcount : (latestEmpRec ? Number(latestEmpRec.totalEmployee) : 0);
+            const minTarget = storeInfo.storeTrainers.length > 0 ? calculateStoreMinTargetHours(empForTarget) : 0;
+            const pct = minTarget > 0 ? Math.round((storeHours / minTarget) * 100) : (storeRecs.length > 0 ? 100 : 0);
 
-      const pptHtml = `<!DOCTYPE html>
-<html xmlns:v="urn:schemas-microsoft-com:vml"
-      xmlns:o="urn:schemas-microsoft-com:office:office"
-      xmlns:p="urn:schemas-microsoft-com:office:powerpoint"
-      xmlns:w="urn:schemas-microsoft-com:office:word"
-      xmlns="http://www.w3.org/TR/REC-html40">
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <meta name="ProgId" content="PowerPoint.Slide" />
-  <meta name="Generator" content="Microsoft PowerPoint 15" />
-  <title>Presentasi Plan And Result - ${escapeXmlSafe(targetPeriodLabel)}</title>
-  <!--[if gte mso 9]>
-  <xml>
-    <o:OfficeDocumentSettings>
-      <o:AllowPNG/>
-    </o:OfficeDocumentSettings>
-  </xml>
-  <![endif]-->
-  <style>
-    @page {
-      size: 11in 8.5in;
-      mso-page-orientation: landscape;
-      margin: 0.4in 0.4in 0.4in 0.4in;
+            const trainerLabel = storeInfo.storeTrainers.length > 0 ? storeInfo.storeTrainers.join(', ') : 'Belum ada Store Trainer';
+            const rowBg = idx % 2 === 0 ? 'FFFFFF' : 'F8FAFC';
+
+            const rowCells = [
+              { text: String(globalNo), options: { fill: rowBg, align: 'center', bold: true, color: '334155', fontSize: 7.5 } },
+              {
+                text: [
+                  { text: `${cleanText(trainerLabel)}\n`, options: { bold: true, color: '0F172A', fontSize: 7.5 } },
+                  { text: cleanText(storeInfo.store), options: { color: '64748B', fontSize: 6.8 } }
+                ],
+                options: { fill: rowBg, align: 'left' }
+              },
+              {
+                text: [
+                  { text: `${storeRecs.length} Sesi (${pct}%)\n`, options: { bold: true, color: pct >= 100 ? '047857' : '0369A1', fontSize: 7.2 } },
+                  { text: minTarget > 0 ? `${storeHours}/${minTarget}j` : `${storeHours}j`, options: { color: '475569', fontSize: 6.8 } }
+                ],
+                options: { fill: rowBg, align: 'center' }
+              }
+            ];
+
+            for (let d = 1; d <= daysInMonth; d++) {
+              const dayRecs = byDay.get(d) || [];
+              if (!dayRecs.length) {
+                rowCells.push({
+                  text: '·',
+                  options: { fill: rowBg, align: 'center', color: 'CBD5E1', fontSize: 7.5 }
+                });
+              } else {
+                const codes = Array.from(new Set(dayRecs.map((r) => {
+                  const c = classifyTopicCategory(r);
+                  return c === 'MANDATORY' ? 'M' : (c === 'ROLEPLAY' ? 'R' : 'T');
+                })));
+                const cellBg = codes.includes('M') ? '10B981' : (codes.includes('R') ? 'F97316' : '0EA5E9');
+                rowCells.push({
+                  text: codes.join('+'),
+                  options: { fill: cellBg, color: 'FFFFFF', bold: true, align: 'center', fontSize: codes.length > 1 ? 6 : 7 }
+                });
+              }
+            }
+
+            matrixRows.push(rowCells);
+          });
+        }
+
+        slideMatrix.addTable(matrixRows, {
+          x: 0.35,
+          y: 0.96,
+          w: 12.63,
+          colW: matrixColW,
+          rowH: 0.315,
+          fontFace: 'Calibri',
+          valign: 'middle',
+          margin: [1, 1, 1, 1],
+          border: { pt: 0.4, color: 'CBD5E1' }
+        });
+      });
+
+      // Tambahkan nomor halaman total di footer setiap slide
+      const totalSlideCount = pptx.slides.length;
+      pptx.slides.forEach((s, idx) => {
+        addSlideFooter(s, `Slide ${idx + 1} dari ${totalSlideCount}`);
+      });
+
+      const safePeriodSlug = cleanText(targetPeriodLabel).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      const safeStatusSlug = cleanText(statusVal).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      const filename = `PlanAndResult_Presentasi_${safePeriodSlug}_${safeStatusSlug}.pptx`;
+
+      try {
+        await pptx.writeFile({ fileName: filename });
+        showBanner('success', 'Export PPTX Presentasi Berhasil', `File presentasi <strong>${escapeHtml(filename)}</strong> (${totalSlideCount} slide) berhasil diunduh dan siap dibuka di PowerPoint / Keynote / Google Slides.`);
+      } catch (err) {
+        console.error('Gagal menghasilkan PPTX:', err);
+        showBanner('error', 'Gagal Export PPTX', `Terjadi kesalahan saat menyusun file PPTX: ${escapeHtml(err.message || String(err))}`);
+      }
     }
-    body {
-      font-family: Calibri, Arial, sans-serif;
-      color: #0f172a;
-      margin: 0;
-      padding: 12px;
-      background-color: #ffffff;
-    }
-    div.Section1 {
-      page: Section1;
-    }
-    .slide-break {
-      page-break-before: always;
-      mso-break-type: section-break;
-    }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-    }
-    th, td {
-      border: 1px solid #94a3b8;
-    }
-  </style>
-</head>
-<body>
-  <div class="Section1">
-    <table cellpadding="12" cellspacing="0" style="width:100%;margin-bottom:10px;border:none;">
-      <tr>
-        <td style="background-color:#059669;color:#ffffff;border:none;padding:14px 18px;">
-          <div style="font-size:18pt;font-weight:bold;margin:0;">SLIDE 1: RINGKASAN KINERJA PELATIHAN RITEL</div>
-          <div style="font-size:10pt;margin-top:4px;">${escapeXmlSafe(scopeSummaryText)} | Delivered: ${delivered.length} | Planning: ${planned.length} | Peserta Terlatih: ${totalTrained}</div>
-        </td>
-      </tr>
-    </table>
-
-    <table cellpadding="6" cellspacing="0" style="margin-bottom:12px;">
-      <tr style="background-color:#e0f2fe;font-size:9pt;">
-        <th>Total Sessions</th>
-        <th>Topic Mandatory</th>
-        <th>Topic Other Training</th>
-        <th>Topic Other Roleplay</th>
-        <th>Total Hours</th>
-        <th>Min Target / Mo</th>
-        <th>Max Target / Mo</th>
-        <th>Achievement (%)</th>
-      </tr>
-      <tr style="text-align:center;font-weight:bold;font-size:13pt;">
-        <td>${totalSessionsCount}</td>
-        <td style="color:#047857;">${uniqueMandatoryTopics} <span style="font-size:8.5pt;font-weight:normal;">(${mandatoryRecs.length} sesi)</span></td>
-        <td style="color:#0f766e;">${uniqueOtherTrainingTopics} <span style="font-size:8.5pt;font-weight:normal;">(${otherTrainingRecs.length} sesi)</span></td>
-        <td style="color:#4338ca;">${uniqueOtherRoleplayTopics} <span style="font-size:8.5pt;font-weight:normal;">(${otherRoleplayRecs.length} sesi)</span></td>
-        <td style="color:#c2410c;">${totalHours} Jam</td>
-        <td style="color:#b45309;">${totalMinTargetHours} Jam</td>
-        <td style="color:#0369a1;">${totalMaxTargetHours} Jam</td>
-        <td style="color:#047857;">${achievementPct}%</td>
-      </tr>
-    </table>
-
-    <table cellpadding="5" cellspacing="0" style="font-size:8.5pt;margin-bottom:12px;">
-      <tr style="background-color:#f8fafc;">
-        <th style="width:33%;text-align:left;color:#9a3412;">Sesi Berstatus Planning (${planned.length})</th>
-        <th style="width:34%;text-align:left;color:#065f46;">Store Trainer Tanpa Aktivitas (${zeroStores.length})</th>
-        <th style="width:33%;text-align:left;color:#9d174d;">Toko Belum Memiliki Store Trainer (${storesWithoutTrainer.length})</th>
-      </tr>
-      <tr style="vertical-align:top;">
-        <td>${planned.length ? planned.map((p) => `• ${escapeXmlSafe(p.store)} (${escapeXmlSafe(p.topic)})`).join('<br/>') : 'Semua sesi sudah Delivered.'}</td>
-        <td>${zeroStores.length ? zeroStores.map((s) => `• ${escapeXmlSafe(s.store)} (${escapeXmlSafe(s.storeTrainers.join(', '))})`).join('<br/>') : 'Seluruh Store Trainer aktif.'}</td>
-        <td>${storesWithoutTrainer.length ? storesWithoutTrainer.map((s) => `• ${escapeXmlSafe(s.store)} (${s.headcount} Emp)`).join('<br/>') : 'Semua toko memiliki Store Trainer.'}</td>
-      </tr>
-    </table>
-
-    <div style="font-size:11.5pt;font-weight:bold;color:#0369a1;margin:0 0 6px;">Rekapitulasi Per Store &amp; Store Trainer</div>
-    <table cellpadding="4" cellspacing="0" style="font-size:8.5pt;">
-      <tr style="background-color:#fff7ed;">
-        <th>Lokasi Store</th>
-        <th>Store Trainer</th>
-        <th>Emp</th>
-        <th>Total Sesi</th>
-        <th>M / T / R</th>
-        <th>Total Hours</th>
-        <th>Min Target / Mo</th>
-        <th>Max Target / Mo</th>
-        <th>Achievement</th>
-      </tr>
-      ${recapRows.length ? recapRows.map((row) => {
-        const ach = row.minTargetHours > 0 ? Math.round((row.hours / row.minTargetHours) * 100) : 0;
-        return `
-          <tr>
-            <td><strong>${escapeXmlSafe(row.store)}</strong></td>
-            <td>${escapeXmlSafe(row.trainerName)}</td>
-            <td style="text-align:center;">${row.empCount}</td>
-            <td style="text-align:center;font-weight:bold;">${row.sessions}</td>
-            <td style="text-align:center;">${row.mandatoryCount}M • ${row.otherTrainCount}T • ${row.roleplayCount}R</td>
-            <td style="text-align:center;font-weight:bold;color:#c2410c;">${row.hours} Jam</td>
-            <td style="text-align:center;">${row.minTargetHours} Jam</td>
-            <td style="text-align:center;">${row.maxTargetHours} Jam</td>
-            <td style="text-align:center;font-weight:bold;color:${ach >= 100 ? '#047857' : '#be185d'};">${ach}%</td>
-          </tr>
-        `;
-      }).join('') : `<tr><td colspan="9" style="text-align:center;padding:8px;">Belum ada data pada filter yang dipilih.</td></tr>`}
-    </table>
-
-    <br clear="all" class="slide-break" />
-    <table cellpadding="12" cellspacing="0" style="width:100%;margin-bottom:10px;border:none;">
-      <tr>
-        <td style="background-color:#0284c7;color:#ffffff;border:none;padding:12px 18px;">
-          <div style="font-size:17pt;font-weight:bold;margin:0;">SLIDE 2: KEDISIPLINAN PELATIHAN HARIAN — ${escapeXmlSafe(targetPeriodLabel.toUpperCase())}</div>
-          <div style="font-size:9.5pt;margin-top:4px;">Legenda: <strong>M</strong> = Mandatory | <strong>T</strong> = Other Training | <strong>R</strong> = Other Roleplay | Menampilkan ${disciplineStores.length} Store</div>
-        </td>
-      </tr>
-    </table>
-
-    <table cellpadding="2" cellspacing="0">
-      <thead>
-        <tr>
-          <th style="background-color:#0369a1;color:#ffffff;font-size:8pt;padding:4px;width:28px;">NO</th>
-          <th style="background-color:#0369a1;color:#ffffff;font-size:8pt;padding:4px;text-align:left;width:185px;">STORE TRAINER / KODE STORE</th>
-          <th style="background-color:#0369a1;color:#ffffff;font-size:8pt;padding:4px;width:85px;">SESI &amp; ACH</th>
-          ${dayHeaderCells}
-        </tr>
-      </thead>
-      <tbody>
-        ${disciplineMatrixRowsHtml || `<tr><td colspan="${3 + daysInMonth}" style="text-align:center;padding:10px;">Tidak ada data kedisiplinan pada periode ini.</td></tr>`}
-      </tbody>
-    </table>
-  </div>
-</body>
-</html>`;
-
-      const bom = '\uFEFF';
-      const blob = new Blob([bom + pptHtml], { type: 'application/vnd.ms-powerpoint;charset=utf-8' });
-      const filename = `PlanAndResult_Presentasi_${targetPeriodLabel.replace(/\s+/g, '_')}_${statusVal}.ppt`;
-      triggerBlobDownload(blob, filename);
-      showBanner('success', 'Export PPT Presentasi Berhasil', `File presentasi <strong>${escapeXmlSafe(filename)}</strong> berhasil diunduh dan siap dibuka tanpa error.`);
-    }
-
     function openWaCopyPopupModal(copied, zeroCount, waText) {
       const modal = document.getElementById('waCopyPopupModal');
       const iconEl = document.getElementById('waCopyModalBadgeIcon');
