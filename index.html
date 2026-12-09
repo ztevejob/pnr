@@ -591,7 +591,19 @@
             />
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
+            <div>
+              <label for="trainingDateInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+                Tanggal Training <span class="text-orange-600">*</span>
+              </label>
+              <input
+                id="trainingDateInput"
+                type="date"
+                class="w-full pnr-orange-field px-3.5 py-2 text-xs sm:text-sm font-bold !rounded-xl"
+                required
+              />
+            </div>
+
             <div>
               <label for="totalSessionSelect" class="block text-xs font-extrabold text-slate-800 mb-1">
                 Jumlah Sesi <span class="text-orange-600">*</span>
@@ -1497,6 +1509,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         'iPhone Apa Yang Baru 2026'
       ],
       Other: [
+        'Other Topic',
         'SA Assessment',
         'Apple Watch & AirPods What\'s New 2026',
         'iPhone Apa Yang Baru 2026',
@@ -1734,6 +1747,29 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
      * Ekstrak hari, monthIdx, dan tahun dari timestamp record secara andal untuk berbagai format tanggal.
      */
     function extractDatePartsFromRecord(rec) {
+      const rawTrainingDate = rec && rec.trainingDate !== undefined && rec.trainingDate !== null ? String(rec.trainingDate).trim() : '';
+      if (rawTrainingDate) {
+        const tdIso = rawTrainingDate.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+        if (tdIso) {
+          const year = parseInt(tdIso[1], 10);
+          const monthIdx = parseInt(tdIso[2], 10) - 1;
+          const day = parseInt(tdIso[3], 10);
+          if (day >= 1 && day <= 31 && monthIdx >= 0 && monthIdx < 12) {
+            return { day, monthIdx, year };
+          }
+        }
+        const tdDmy = rawTrainingDate.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        if (tdDmy) {
+          const day = parseInt(tdDmy[1], 10);
+          const monthIdx = parseInt(tdDmy[2], 10) - 1;
+          let year = parseInt(tdDmy[3], 10);
+          if (year < 100) year += 2000;
+          if (day >= 1 && day <= 31 && monthIdx >= 0 && monthIdx < 12) {
+            return { day, monthIdx, year };
+          }
+        }
+      }
+
       const rawTs = rec && rec.timestamp !== undefined && rec.timestamp !== null ? rec.timestamp : '';
       const ts = String(rawTs).trim();
 
@@ -2189,8 +2225,12 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
 
       const rowIndexVal = pickNormalizedField(row, ['_rowindex', 'rowindex', 'row_index']);
       const tsVal = String(pickNormalizedField(row, ['timestamp']) ?? '').trim();
+      const rawTrainingDateVal = String(
+        pickNormalizedField(row, ['training date', 'trainingdate', 'training_date', 'tanggal training', 'tanggal']) ?? ''
+      ).trim();
 
       return {
+        trainingDate: rawTrainingDateVal,
         id: rowIndexVal ? `ROW-${rowIndexVal}` : `PNR-${String(idx + 1).padStart(3, '0')}-${Math.random().toString(36).slice(2, 6)}`,
         timestamp: tsVal,
         store: storeVal,
@@ -2791,6 +2831,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       const trainerEl = document.getElementById('trainerNameInput');
       const empEl = document.getElementById('totalEmployeeManual');
       const trainedEl = document.getElementById('totalStaffTrainedManual');
+      const trainDateEl = document.getElementById('trainingDateInput');
       const modEl = document.getElementById('modulesSelect');
       const topicEl = document.getElementById('topicSelect');
       const commentSelEl = document.getElementById('anyCommentSelect');
@@ -2801,6 +2842,9 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       setNeonState(trainerEl, warningIds.has('trainerNameInput') ? 'warning' : (trainerEl.value.trim() ? 'filled' : null));
       setNeonState(empEl, warningIds.has('totalEmployeeManual') ? 'warning' : (Number(empEl.value) > 0 ? 'filled' : null));
       setNeonState(trainedEl, warningIds.has('totalStaffTrainedManual') ? 'warning' : (getCheckedParticipants().length > 0 || Number(trainedEl.value) > 0 ? 'filled' : null));
+      if (trainDateEl) {
+        setNeonState(trainDateEl, warningIds.has('trainingDateInput') ? 'warning' : (trainDateEl.value ? 'filled' : null));
+      }
       setNeonState(modEl, warningIds.has('modulesSelect') ? 'warning' : (modEl.value ? 'filled' : null));
       setNeonState(topicEl, warningIds.has('topicSelect') ? 'warning' : (topicEl.value ? 'filled' : null));
       setNeonState(commentSelEl, commentSelEl.value ? 'filled' : null);
@@ -2893,6 +2937,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       if (topic === 'Custom Topic (Ketik Manual)') {
         topic = (document.getElementById('customTopicInput').value || '').trim();
       }
+      const trainingDate = (document.getElementById('trainingDateInput')?.value || '').trim();
       const trainingType = document.getElementById('trainingTypeSelect').value;
       const session = parseFloat(document.getElementById('totalSessionSelect').value || '1');
       const hours = Number((session * 3).toFixed(2));
@@ -2913,6 +2958,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       }
       if (!totalEmpVal || Number(totalEmpVal) <= 0) { missing.push('Total Karyawan Toko'); warnIds.add('totalEmployeeManual'); }
       if (totalTrainedVal === '' || Number(totalTrainedVal) < 0) { missing.push('Total Peserta Terlatih'); warnIds.add('totalStaffTrainedManual'); }
+      if (!trainingDate) { missing.push('Tanggal Training'); warnIds.add('trainingDateInput'); }
       if (!modules) { missing.push('Kategori Modul'); warnIds.add('modulesSelect'); }
       if (!topic) { missing.push('Topik Materi'); warnIds.add('topicSelect'); }
       if (!comment) {
@@ -2957,6 +3003,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       const storedPreScore = (preVal === null || preVal === 'None') ? (preVal === 'None' ? 'None' : 0) : preVal;
       const storedPostScore = (postVal === null || postVal === 'None') ? (postVal === 'None' ? 'None' : 0) : postVal;
       const payload = {
+        trainingDate,
         locationOfTraining: store,
         trainerName,
         participantsName: checkedParticipants,
@@ -3001,6 +3048,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       pnrRecords.unshift({
         id: `PNR-${Date.now().toString().slice(-4)}`,
         timestamp: new Date().toLocaleString('id-ID'),
+        trainingDate,
         store,
         storeCode: extractStoreCode(store),
         trainerName,
@@ -3057,6 +3105,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       document.getElementById('totalEmployeeManual').value = '';
       document.getElementById('totalStaffTrainedManual').value = '';
 
+      setDefaultTrainingDateInput();
       document.getElementById('modulesSelect').value = '';
       document.getElementById('customTopicInput').value = '';
       document.getElementById('customTopicWrapper').classList.add('hidden');
@@ -5154,6 +5203,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
         if (e.key === 'Enter') { e.preventDefault(); addCustomParticipant(); }
       });
 
+      document.getElementById('trainingDateInput')?.addEventListener('change', () => refreshNeonHighlights());
       document.getElementById('modulesSelect').addEventListener('change', handleModuleChange);
       document.getElementById('topicSelect').addEventListener('change', handleTopicChange);
       document.getElementById('totalSessionSelect').addEventListener('change', calculateHoursFormula);
@@ -5284,6 +5334,21 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       document.getElementById('pnrSubmitForm').addEventListener('submit', handleFormSubmit);
     }
 
+    function getTodayIsoLocalDate() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function setDefaultTrainingDateInput() {
+      const dateInp = document.getElementById('trainingDateInput');
+      if (dateInp && !dateInp.value) {
+        dateInp.value = getTodayIsoLocalDate();
+      }
+    }
+
     function initApp() {
       masterEmployees = loadCachedEmployees().map((emp, i) => normalizeMasterEmployeeRow(emp, i));
       pnrRecords = loadCachedRecords().map((rec, i) => ({
@@ -5292,6 +5357,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwskYZvZ35m8waw
       }));
 
       bindAllEvents();
+      setDefaultTrainingDateInput();
       handleModuleChange();
       handleStatusChange();
       calculateHoursFormula();
