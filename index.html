@@ -348,7 +348,6 @@
             <h2 class="font-display font-extrabold text-sm sm:text-base tracking-tight text-emerald-950 leading-snug">
               Hola. Visitors.
             </h2>
-            </p>
           </div>
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-900/10 text-[10px] font-extrabold text-emerald-900 shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
@@ -406,7 +405,7 @@
             <span id="splashStatusLabel" class="truncate">Menyiapkan koneksi ke server...</span>
           </span>
           <div class="flex items-center gap-1.5 shrink-0 tabular-nums">
-            <span id="splashCountdownText" class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-amber-300 text-[10px] font-extrabold">~6d</span>
+            <span id="splashCountdownText" class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-amber-300 text-[10px] font-extrabold">~6s</span>
             <span id="splashPercentText" class="text-emerald-300 font-extrabold min-w-[34px] text-right">4%</span>
           </div>
         </div>
@@ -4645,7 +4644,6 @@
         if (monthVal !== 'ALL' && extractMonthLabelFromRecord(rec) !== monthVal) return false;
         const matchedStore = allStores.find((s) => doesRecordMatchStoreEntry(rec, s));
         if (trRegVal !== 'ALL' && (matchedStore?.trainerRegion || 'Unassigned') !== trRegVal) return false;
-        if (trNameVal !== 'ALL' && normalizeKeyText(rec.trainerName) !== normalizeKeyText(trNameVal)) return;
         if (storeVal !== 'ALL') {
           const matchesSelected = selectedStoreObj
             ? doesRecordMatchStoreEntry(rec, selectedStoreObj)
@@ -6782,7 +6780,7 @@
           exportData.map((r) => `<tr>${headers.map((h) => `<td>${escapeHtml(String(r[h] ?? ''))}</td>`).join('')}</tr>`).join(''),
           '</tbody></table></body></html>'
         ].join('');
-        const blob = new Blob(['﻿', tableHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const blob = new Blob(['\uFEFF', tableHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
         triggerBlobDownload(blob, fileName.replace(/\.xlsx$/, '.xls'));
       }
 
