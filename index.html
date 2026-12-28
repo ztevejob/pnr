@@ -159,6 +159,19 @@
       }
     }
 
+
+    /* Kartu Ringkasan Visitor bergaya compact emerald (referensi gambar) */
+    .visitor-compact-card {
+      background: linear-gradient(180deg, rgba(220, 252, 231, 0.96) 0%, rgba(209, 250, 229, 0.94) 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 18px 42px -14px rgba(6, 78, 59, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+      color: #064e3b;
+      text-align: left;
+    }
+    .visitor-metric-divider {
+      border-top: 1px solid rgba(6, 78, 59, 0.14);
+    }
+
     /* App Splash Screen / Preloader Gate */
     #appSplashGate {
       position: fixed;
@@ -328,11 +341,55 @@
         Sistem Perencanaan &amp; Pelaporan Pelatihan Ritel
       </p>
 
-      <!-- Badge Total Visitor (Hanya tampil di Splash Screen) -->
-      <div id="splashVisitorBadge" class="mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-[11px] font-bold text-slate-100 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Total Visitor:</span>
-        <span id="splashVisitorCount" class="font-extrabold text-emerald-300 tabular-nums">Memuat...</span>
+      <!-- Kartu Ringkasan Visitor (Hanya tampil di Splash Screen) -->
+      <div id="splashVisitorCard" class="visitor-compact-card mt-4 w-full rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-sm sm:text-base tracking-tight text-emerald-950 leading-snug">
+              Hola. Visitors.
+            </h2>
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-900/10 text-[10px] font-extrabold text-emerald-900 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+            LIVE
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 mt-3 pt-2.5 visitor-metric-divider">
+          <div>
+            <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-900/75">
+              TOTAL VISITORS
+            </div>
+            <div id="splashVisitorCount" class="font-display font-extrabold text-lg sm:text-xl text-emerald-950 tabular-nums leading-tight mt-0.5">
+              Memuat...
+            </div>
+          </div>
+          <div>
+            <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-900/75">
+              TODAY'S VISITORS
+            </div>
+            <div id="splashTodayVisitors" class="font-display font-extrabold text-lg sm:text-xl text-emerald-950 tabular-nums leading-tight mt-0.5">
+              Memuat...
+            </div>
+          </div>
+          <div class="pt-2 visitor-metric-divider">
+            <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-900/75">
+              THIS WEEK'S VISITORS
+            </div>
+            <div id="splashWeekVisitors" class="font-display font-extrabold text-lg sm:text-xl text-emerald-950 tabular-nums leading-tight mt-0.5">
+              Memuat...
+            </div>
+          </div>
+          <div class="pt-2 visitor-metric-divider">
+            <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-900/75">
+              THIS MONTH'S VISITORS
+            </div>
+            <div id="splashMonthVisitors" class="font-display font-extrabold text-lg sm:text-xl text-emerald-950 tabular-nums leading-tight mt-0.5">
+              Memuat...
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Progress Bar, Countdown & Status Fetch -->
@@ -1827,7 +1884,7 @@
   </div>
 
   <script>
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxEWBTkp-T4EetweH8MdyhXJHNalvaoWWV_qOL0ZJGxC_6-wd4A8OYRTCnDSrrZOnVYyw/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxoG8wnzCWZ7RjsBM_YB3qcnoIkC7v6Qv9I0kVO3szt5lZ4xDRnwZWEDD4svELRh3rPtw/exec';
     const STORAGE_KEYS = {
       RECORDS: 'pnr2027_records_clean_v13',
       EMPLOYEES: 'pnr2027_employees_clean_v13'
@@ -2943,9 +3000,92 @@
     /**
      * Ambil total visitor terakhir dari Google Apps Script (GET) untuk ditampilkan hanya di splash screen.
      */
+    function parseVisitorStatsFromPayload(data) {
+      if (!data || typeof data !== 'object') return null;
+      const vObj = (data.visitors && typeof data.visitors === 'object' && !Array.isArray(data.visitors))
+        ? data.visitors
+        : data;
+      const statsObj = (data.visitorStats && typeof data.visitorStats === 'object')
+        ? data.visitorStats
+        : vObj;
+
+      const pickNum = (keys) => {
+        for (const k of keys) {
+          const val = statsObj[k] !== undefined ? statsObj[k] : data[k];
+          if (val !== null && val !== undefined && val !== '' && !isNaN(Number(val))) {
+            return Number(val);
+          }
+        }
+        return null;
+      };
+
+      const total = pickNum(['totalVisitors', 'total', 'count', 'allTime']);
+      const today = pickNum(['todayVisitors', 'today', 'todayCount', 'daily']);
+      const week = pickNum(['weekVisitors', 'thisWeekVisitors', 'thisWeek', 'week', 'weekly']);
+      const month = pickNum(['monthVisitors', 'thisMonthVisitors', 'thisMonth', 'month', 'monthly']);
+
+      const logs = Array.isArray(data.visitorLogs)
+        ? data.visitorLogs
+        : (Array.isArray(data.logs) ? data.logs : (Array.isArray(data.visitors) ? data.visitors : null));
+
+      if (logs && logs.length > 0) {
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const dayOfWeek = (now.getDay() + 6) % 7;
+        const startOfWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek).getTime();
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+        let cTotal = logs.length;
+        let cToday = 0;
+        let cWeek = 0;
+        let cMonth = 0;
+
+        logs.forEach((entry) => {
+          const rawDate = entry?.timestamp || entry?.tanggal || entry?.date || entry?.[0] || '';
+          const parsed = new Date(rawDate);
+          const ms = !isNaN(parsed.getTime()) ? parsed.getTime() : null;
+          if (ms !== null) {
+            if (ms >= startOfToday) cToday += 1;
+            if (ms >= startOfWeek) cWeek += 1;
+            if (ms >= startOfMonth) cMonth += 1;
+          }
+        });
+
+        return {
+          total: total ?? cTotal,
+          today: today ?? cToday,
+          week: week ?? cWeek,
+          month: month ?? cMonth
+        };
+      }
+
+      if (total !== null || today !== null || week !== null || month !== null) {
+        return {
+          total: total ?? 0,
+          today: today ?? 0,
+          week: week ?? 0,
+          month: month ?? 0
+        };
+      }
+      return null;
+    }
+
+    function applyVisitorStatsToSplash(stats) {
+      if (!stats) return;
+      const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+      const elTotal = document.getElementById('splashVisitorCount');
+      const elToday = document.getElementById('splashTodayVisitors');
+      const elWeek = document.getElementById('splashWeekVisitors');
+      const elMonth = document.getElementById('splashMonthVisitors');
+
+      if (elTotal && stats.total !== null && stats.total !== undefined) elTotal.textContent = fmt(stats.total);
+      if (elToday && stats.today !== null && stats.today !== undefined) elToday.textContent = fmt(stats.today);
+      if (elWeek && stats.week !== null && stats.week !== undefined) elWeek.textContent = fmt(stats.week);
+      if (elMonth && stats.month !== null && stats.month !== undefined) elMonth.textContent = fmt(stats.month);
+    }
+
     async function fetchSplashVisitorCount() {
-      const countEl = document.getElementById('splashVisitorCount');
-      if (!countEl) return;
+      const ids = ['splashVisitorCount', 'splashTodayVisitors', 'splashWeekVisitors', 'splashMonthVisitors'];
       try {
         const sep = DEFAULT_GAS_URL.includes('?') ? '&' : '?';
         const res = await fetch(`${DEFAULT_GAS_URL}${sep}action=visitors&_ts=${Date.now()}`, {
@@ -2954,16 +3094,17 @@
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const total = data?.totalVisitors ?? data?.total ?? data?.count ?? data?.visitors?.total ?? (Array.isArray(data?.visitors) ? data.visitors.length : null);
-        if (total !== null && total !== undefined && !isNaN(Number(total))) {
-          countEl.textContent = `${Number(total).toLocaleString('id-ID')} kunjungan`;
+        const stats = parseVisitorStatsFromPayload(data);
+        if (stats) {
+          applyVisitorStatsToSplash(stats);
         } else {
-          countEl.textContent = '0 kunjungan';
+          applyVisitorStatsToSplash({ total: 0, today: 0, week: 0, month: 0 });
         }
       } catch (err) {
-        if (countEl.textContent === 'Memuat...') {
-          countEl.textContent = '-';
-        }
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.textContent === 'Memuat...') el.textContent = '-';
+        });
       }
     }
 
@@ -3002,16 +3143,17 @@
       if (visitorLoggedInSession) return;
       visitorLoggedInSession = true;
 
-      const countEl = document.getElementById('splashVisitorCount');
-      if (countEl) {
-        const match = String(countEl.textContent || '').match(/([\d.,]+)/);
+      ['splashVisitorCount', 'splashTodayVisitors', 'splashWeekVisitors', 'splashMonthVisitors'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const match = String(el.textContent || '').match(/([\d,]+)/);
         if (match) {
-          const currentNum = parseInt(match[1].replace(/[.,]/g, ''), 10);
+          const currentNum = parseInt(match[1].replace(/,/g, ''), 10);
           if (Number.isFinite(currentNum)) {
-            countEl.textContent = `${(currentNum + 1).toLocaleString('id-ID')} kunjungan`;
+            el.textContent = (currentNum + 1).toLocaleString('en-US');
           }
         }
-      }
+      });
 
       const payload = {
         action: 'logVisitor',
@@ -3097,10 +3239,15 @@
         if (!data || data.ok === false) throw new Error('Respons tidak valid');
 
         if (isInitialGate) {
-          const initVisitors = data.totalVisitors ?? data.visitorCount ?? data.visitors?.total;
-          const countEl = document.getElementById('splashVisitorCount');
-          if (countEl && initVisitors !== undefined && initVisitors !== null && !isNaN(Number(initVisitors))) {
-            countEl.textContent = `${Number(initVisitors).toLocaleString('id-ID')} kunjungan`;
+          const initStats = parseVisitorStatsFromPayload(data);
+          if (initStats) {
+            applyVisitorStatsToSplash(initStats);
+          } else {
+            const initVisitors = data.totalVisitors ?? data.visitorCount ?? data.visitors?.total;
+            const countEl = document.getElementById('splashVisitorCount');
+            if (countEl && initVisitors !== undefined && initVisitors !== null && !isNaN(Number(initVisitors))) {
+              countEl.textContent = Number(initVisitors).toLocaleString('en-US');
+            }
           }
           splashTargetPct = 95;
           updateSplashProgress(95, 'Menyusun dashboard & matriks toko...');
